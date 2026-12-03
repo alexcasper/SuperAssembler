@@ -12,8 +12,17 @@
 # *_VOP_DPP16 maps onto the CDNA3 DPP (32-bit control) selectors.
 
 from types import FunctionType
+import inspect
 
 from . import cdna3
+from .cdna3 import (
+    to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    to_div_mod, to_mul_mod, to_quadperm_mod, to_rowhalfmirror_mod,
+    to_rowmirror_mod, to_rownewbcast_mod, to_rowror_mod, to_rowshl_mod,
+    to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
+)
+from ..function import Function
+from ..regs import VReg, to_opr
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -150,9 +159,73 @@ def VOP2_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
         return None, instruction
 
 
-def VOP3_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): VOP3+DPP16 combined encoding (vop3 sel-modifiers + dpp)
-    return _not_impl(instruction)
+def _vop3_e64_dpp_2src(instruction: str, context: Function, vdst: VReg, src0, src1,
+                       quad_perm=None, row_mirror=None, row_half_mirror=None,
+                       row_bcast=None, wave_shl=None, wave_rol=None,
+                       wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                       row_ror=None, row_newbcast=None, row_mask=None,
+                       bank_mask=None, bound_ctrl=None) -> VReg:
+    # VOP3+DPP16 (2-src): llvm mnemonic <base>_e64_dpp, dpp16 ctrl modifiers.
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1),
+                     to_quadperm_mod(quad_perm), cdna3.to_rowmirror_mod(row_mirror),
+                     to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     to_boundctrl_mod(bound_ctrl))
+    return vdst
+
+
+def _vop3_e64_dpp_3src(instruction: str, context: Function, vdst: VReg, src0, src1, src2,
+                       clamp: int | None = None, mul: int | None = None,
+                       div: int | None = None,
+                       quad_perm=None, row_mirror=None, row_half_mirror=None,
+                       row_bcast=None, wave_shl=None, wave_rol=None,
+                       wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                       row_ror=None, row_newbcast=None, row_mask=None,
+                       bank_mask=None, bound_ctrl=None) -> VReg:
+    # VOP3+DPP16 (3-src, clamp/omod variants): base modifiers passed through.
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1), cdna3.to_opr(src2),
+                     to_clamp_mod(clamp), cdna3.to_mul_mod(mul), cdna3.to_div_mod(div),
+                     to_quadperm_mod(quad_perm), cdna3.to_rowmirror_mod(row_mirror),
+                     to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     to_boundctrl_mod(bound_ctrl))
+    return vdst
+
+
+def VOP3_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    """VOP3+DPP16 combined form: llvm mnemonic <base>_e64_dpp. Dispatch on the
+    base VOP3 impl's modifier signature (plain / clamp / clamp+omod, 2- or
+    3-src); opsel/neg variants are skipped for now."""
+    try:
+        base_impl, llvm = cdna3.VOP3(instruction=instruction)
+    except Exception:
+        return None, instruction
+    if base_impl is None:
+        return None, instruction
+    name = getattr(base_impl, "__name__", "")
+    n_src = len([p for p in inspect.signature(base_impl).parameters
+                 if p.startswith("src")])
+    has_omod = "_omod" in name
+    has_clamp = "_clamp" in name or has_omod
+    if "_opsel" in name or "_neg" in name:
+        return None, instruction  # TODO(rdna3.5): opsel/neg VOP3-DPP16 variants
+    if n_src == 3:
+        if has_omod:
+            return _vop3_e64_dpp_3src, llvm + "_e64_dpp"
+        if has_clamp:
+            return _tolerant(_vop3_e64_dpp_3src), llvm + "_e64_dpp"
+        return _vop3_e64_dpp_3src, llvm + "_e64_dpp"
+    if n_src == 2:
+        return _vop3_e64_dpp_2src, llvm + "_e64_dpp"
+    return None, instruction
 
 
 def VOP3P_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
