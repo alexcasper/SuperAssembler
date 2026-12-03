@@ -134,11 +134,20 @@ MTBUF = _tolerant(cdna3.MTBUF)
 
 
 def VOP1_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
-    return cdna3.VOP1_dpp(instruction=instruction)
+    # gfx11 DPP16 for VOP1 = llvm mnemonic <base>_dpp, DPP32 control — the
+    # CDNA3 dpp selectors accept that mnemonic via their base fallback.
+    try:
+        return cdna3.VOP1_dpp(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
 def VOP2_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
-    return cdna3.VOP2_VOP_DPP(instruction=instruction)
+    # gfx11 DPP16 for VOP2 = llvm mnemonic <base>_dpp, DPP32 control
+    try:
+        return cdna3.VOP2_VOP_DPP(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
 def VOP3_VOP_DPP16(instruction: str) -> tuple[None, str]:
@@ -146,8 +155,13 @@ def VOP3_VOP_DPP16(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
-def VOP3P_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    return _not_impl(instruction)
+def VOP3P_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    # gfx11 DPP16 for VOP3P = llvm mnemonic <base>_dpp (VOP3P base selector
+    # accepts it via its fallback)
+    try:
+        return cdna3.VOP3P(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
 def VOP3_SDST_ENC_VOP_DPP16(instruction: str) -> tuple[None, str]:
