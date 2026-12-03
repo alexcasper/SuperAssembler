@@ -68,9 +68,54 @@ def _tolerant(selector):
     return sel
 
 
-DS = _tolerant(cdna3.DS)
-EXP = ENC_EXP
+def DS(instruction: str):
+    """gfx11 DS selector. RDNA renames CDNA's ds_write_* to ds_store_* and
+    ds_read_* to ds_load_*, and adds cmpstore/storexchg/2addr/stride64
+    variants. Match the gfx11 families first (returning the shared CDNA3
+    encoding impl for each operand shape), then fall back to cdna3.DS
+    (which covers atomics, rtn forms, gws, swizzle, bpermute, permute)."""
+    if instruction.startswith("ds_store_"):
+        if instruction.startswith(("ds_store_2addr_", "ds_store_2addr_stride64_")):
+            if instruction.endswith("_b64"):
+                return cdna3.DS_vaddr_vdata0_vdata1_64, instruction
+            return cdna3.DS_vaddr_vdata0_vdata1_32, instruction
+        if instruction.endswith("_b128"):
+            return cdna3.DS_vaddr4_vdata, instruction
+        if instruction.endswith("_b96"):
+            return cdna3.DS_vaddr3_vdata, instruction
+        if instruction.endswith("_b64"):
+            return cdna3.DS_vaddr2_vdata, instruction
+        return cdna3.DS_vaddr_vdata, instruction  # b8/b16/b32/addtid
+    if instruction.startswith("ds_storexchg_"):
+        if "2addr" in instruction:
+            return cdna3.DS_vdst2_vaddr_vdata2_offset_gds, instruction
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds, instruction
+    if instruction.startswith("ds_cmpstore_"):
+        if instruction.startswith("ds_cmpstore_rtn"):
+            if instruction.endswith(("_b64", "_f64")):
+                return cdna3.DS_vdst_vaddr_vdata0_vdata1_64, instruction
+            return cdna3.DS_vdst_vaddr_vdata0_vdata1_32, instruction
+        if instruction.endswith(("_b64", "_f64")):
+            return cdna3.DS_vaddr_vdata0_vdata1_64, instruction
+        return cdna3.DS_vaddr_vdata0_vdata1_32, instruction
+    if instruction.startswith("ds_load_"):
+        if instruction.endswith("_b128"):
+            return cdna3.DS_vdst4_vaddr, instruction
+        if instruction.endswith("_b96"):
+            return cdna3.DS_vdst3_vaddr, instruction
+        if instruction.endswith("_b64") or "2addr" in instruction:
+            return cdna3.DS_vdst2_vaddr, instruction
+        return cdna3.DS_vdst_vaddr, instruction  # b32/i8/u8/i16/u16/d16/addtid
+    if instruction == "ds_ordered_count":
+        return cdna3.DS_vdst_vaddr, instruction
+    if instruction == "ds_bvh_stack_rtn_b32":
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds, instruction
+    return cdna3.DS(instruction=instruction)
+
+
+DS = _tolerant(DS)
 FLAT = _tolerant(cdna3.FLAT)
+EXP = ENC_EXP
 FLAT_GLBL_SCRATCH = _tolerant(cdna3.FLAT_GLBL_SCRATCH)
 SOP1 = _tolerant(cdna3.SOP1)
 SOP2 = _tolerant(cdna3.SOP2)

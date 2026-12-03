@@ -57,6 +57,36 @@ class RDNA3_5:
     def ds_mskor_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
         return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_mskor_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_store_b32(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 32 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b32, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b32(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b32
+        """[ENC_DS] Store 32 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b32, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_2addr_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_store_2addr_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_write2_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_b32
+        """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_write2_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_store_2addr_stride64_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_store_2addr_stride64_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_write2st64_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_stride64_b32
+        """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_write2st64_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_b32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_b32
+        """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_b32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_f32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_f32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_f32(self, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_f32
+        """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_f32, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
     def ds_min_f32(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
         return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_min_f32, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -87,6 +117,18 @@ class RDNA3_5:
     def ds_gws_barrier(self, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] GDS Only: The GWS resource indicated processes this opcode by queueing it until barrier is satisfied. The number of waves needed is passed in as DATA of first valid thread."""
         return cdna3.DS_vdata(instruction=Instructions.ds_gws_barrier, context=self._function, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_b8(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 8 bits of data from a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b8, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b8(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b8
+        """[ENC_DS] Store 8 bits of data from a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b8, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_b16(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 16 bits of data from a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b16, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b16(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b16
+        """[ENC_DS] Store 16 bits of data from a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b16, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
     def ds_add_rtn_u32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
         return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_add_rtn_u32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -126,6 +168,36 @@ class RDNA3_5:
     def ds_mskor_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
         return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_mskor_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_storexchg_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_storexchg_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_rtn_b32
+        """[ENC_DS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_wrxchg_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_storexchg_2addr_rtn_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg2_rtn_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_rtn_b32
+        """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_storexchg_2addr_stride64_rtn_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg2st64_rtn_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_stride64_rtn_b32
+        """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_cmpstore_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_b32
+        """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_rtn_f32(self, vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_rtn_f32, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_rtn_f32(self, vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_f32
+        """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_rtn_f32, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
     def ds_min_rtn_f32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
         return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_min_rtn_f32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -138,12 +210,57 @@ class RDNA3_5:
     def ds_swizzle_b32(self, vdst: VReg | AccReg, vaddr: VReg, pattern: DsSwizzlePatternMod, gds: int | None = None): 
         """[ENC_DS] Dword swizzle, no data is written to LDS memory."""
         return cdna3.DS_vdst_vaddr_swizzle(instruction=Instructions.ds_swizzle_b32, context=self._function, vdst=vdst, vaddr=vaddr, pattern=pattern, gds=gds)
+    def ds_load_b32(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 32 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_b32(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b32
+        """[ENC_DS] Load 32 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_2addr_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read2_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_b32
+        """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_2addr_stride64_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_stride64_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read2st64_b32(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_stride64_b32
+        """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2st64_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_i8(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_i8(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_u8(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u8(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_i16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_i16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i16
+        """[ENC_DS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_u16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16
+        """[ENC_DS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
     def ds_consume(self, vdst: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] LDS & GDS. Subtract (count_bits(exec_mask)) from the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS. Return the pre-operation value to VGPRs."""
         return cdna3.DS_vdst(instruction=Instructions.ds_consume, context=self._function, vdst=vdst, offset16=offset16, gds=gds)
     def ds_append(self, vdst: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] LDS & GDS. Add (count_bits(exec_mask)) to the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS. Return the pre-operation value to VGPRs."""
         return cdna3.DS_vdst(instruction=Instructions.ds_append, context=self._function, vdst=vdst, offset16=offset16, gds=gds)
+    def ds_ordered_count(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] GDS-only: Intercepted by GDS and processed by ordered append module. The ordered append module queues request until this request wave is the oldest in the queue at which time the oldest wave request is dispatched to the DS with an atomic opcode indicated by OFFSET1[5:4]."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_ordered_count, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
     def ds_add_u64(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share."""
         return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_add_u64, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -183,6 +300,36 @@ class RDNA3_5:
     def ds_mskor_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
         return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_mskor_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_store_b64(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 64 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_store_b64, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b64(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b64
+        """[ENC_DS] Store 64 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_write_b64, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_2addr_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_store_2addr_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_write2_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_b64
+        """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_write2_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_store_2addr_stride64_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_store_2addr_stride64_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_write2st64_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_stride64_b64
+        """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_write2st64_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_b64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_b64
+        """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_b64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_f64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_f64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_f64(self, vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_f64
+        """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_f64, context=self._function, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
     def ds_min_f64(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
         return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_min_f64, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -228,12 +375,60 @@ class RDNA3_5:
     def ds_mskor_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
         return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_mskor_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_storexchg_rtn_b64(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_storexchg_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg_rtn_b64(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_rtn_b64
+        """[ENC_DS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_wrxchg_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_storexchg_2addr_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg2_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_rtn_b64
+        """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_storexchg_2addr_stride64_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_wrxchg2st64_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_stride64_rtn_b64
+        """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_cmpstore_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_b64
+        """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpstore_rtn_f64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_rtn_f64, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+    def ds_cmpst_rtn_f64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_f64
+        """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+        return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_rtn_f64, context=self._function, vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
     def ds_min_rtn_f64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
         return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_min_rtn_f64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
     def ds_max_rtn_f64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
         return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_max_rtn_f64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_load_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 64 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b64
+        """[ENC_DS] Load 64 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_2addr_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read2_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_b64
+        """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_2addr_stride64_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_stride64_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read2st64_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_stride64_b64
+        """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+        return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2st64_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
     def ds_add_rtn_f32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Add two single-precision float values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
         return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_add_rtn_f32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -246,12 +441,99 @@ class RDNA3_5:
     def ds_condxchg32_rtn_b64(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
         """[ENC_DS] Perform 2 conditional write exchanges, where each conditional write exchange writes a 32 bit value from a data register to a location in data share iff the most significant bit of the data value is set."""
         return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_condxchg32_rtn_b64, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_b8_d16_hi(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 8 bits of data from the high bits of a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b8_d16_hi, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b8_d16_hi(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b8_d16_hi
+        """[ENC_DS] Store 8 bits of data from the high bits of a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b8_d16_hi, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_b16_d16_hi(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 16 bits of data from the high bits of a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b16_d16_hi, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b16_d16_hi(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b16_d16_hi
+        """[ENC_DS] Store 16 bits of data from the high bits of a vector register into a data share."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b16_d16_hi, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_load_u8_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u8_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8_d16
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_u8_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u8_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8_d16_hi
+        """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_i8_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_i8_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8_d16
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_i8_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_i8_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8_d16_hi
+        """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_u16_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u16_d16(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16_d16
+        """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_u16_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_u16_d16_hi(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16_d16_hi
+        """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_bvh_stack_rtn_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
+        return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_bvh_stack_rtn_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_addtid_b32(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_addtid_b32, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_addtid_b32(self, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_addtid_b32
+        """[ENC_DS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+        return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_addtid_b32, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_load_addtid_b32(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_addtid_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_addtid_b32(self, vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_addtid_b32
+        """[ENC_DS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+        return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_addtid_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
     def ds_permute_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None): 
         """[ENC_DS] Forward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS to implement an arbitrary swizzle across threads in a wavefront."""
         return cdna3.DS_vdst_vaddr_vdata_offset(instruction=Instructions.ds_permute_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16)
     def ds_bpermute_b32(self, vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None): 
         """[ENC_DS] Backward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
         return cdna3.DS_vdst_vaddr_vdata_offset(instruction=Instructions.ds_bpermute_b32, context=self._function, vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16)
+    def ds_store_b96(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 96 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr3_vdata(instruction=Instructions.ds_store_b96, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b96(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b96
+        """[ENC_DS] Store 96 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr3_vdata(instruction=Instructions.ds_write_b96, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_store_b128(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Store 128 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr4_vdata(instruction=Instructions.ds_store_b128, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_write_b128(self, vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b128
+        """[ENC_DS] Store 128 bits of data from a vector input register into a data share."""
+        return cdna3.DS_vaddr4_vdata(instruction=Instructions.ds_write_b128, context=self._function, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+    def ds_load_b96(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 96 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst3_vaddr(instruction=Instructions.ds_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_b96(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b96
+        """[ENC_DS] Load 96 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst3_vaddr(instruction=Instructions.ds_read_b96, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_load_b128(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+        """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def ds_read_b128(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b128
+        """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
+        return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_read_b128, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
     def flat_load_u8(self, vdst: VReg | AccReg, vaddr: Sequence[VReg], offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
         """[ENC_FLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
         return cdna3.FLAT_vdst_fa7dbd_vaddr_9f7133(instruction=Instructions.flat_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
@@ -4667,6 +4949,36 @@ def ds_xor_b32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, g
 def ds_mskor_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
     return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_mskor_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_store_b32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 32 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b32, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b32
+    """[ENC_DS] Store 32 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b32, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_2addr_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_store_2addr_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_write2_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_b32
+    """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_write2_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_store_2addr_stride64_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_store_2addr_stride64_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_write2st64_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_stride64_b32
+    """[ENC_DS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_write2st64_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_b32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_b32
+    """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_b32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_f32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_f32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_f32(vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_f32
+    """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_f32, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
 def ds_min_f32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
     return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_min_f32, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4697,6 +5009,18 @@ def ds_gws_sema_p(offset16: int | None = None, gds: int | None = None):
 def ds_gws_barrier(vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] GDS Only: The GWS resource indicated processes this opcode by queueing it until barrier is satisfied. The number of waves needed is passed in as DATA of first valid thread."""
     return cdna3.DS_vdata(instruction=Instructions.ds_gws_barrier, context=Context.get(), vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_b8(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 8 bits of data from a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b8, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b8(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b8
+    """[ENC_DS] Store 8 bits of data from a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b8, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_b16(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 16 bits of data from a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b16, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b16(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b16
+    """[ENC_DS] Store 16 bits of data from a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b16, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
 def ds_add_rtn_u32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
     return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_add_rtn_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4736,6 +5060,36 @@ def ds_xor_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offse
 def ds_mskor_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
     return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_mskor_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_storexchg_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
+    return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_storexchg_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_rtn_b32
+    """[ENC_DS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
+    return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_wrxchg_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_storexchg_2addr_rtn_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg2_rtn_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_rtn_b32
+    """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_storexchg_2addr_stride64_rtn_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg2st64_rtn_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_stride64_rtn_b32
+    """[ENC_DS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_cmpstore_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_b32
+    """[ENC_DS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_rtn_f32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpstore_rtn_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_rtn_f32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vdata1: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_f32
+    """[ENC_DS] Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_32(instruction=Instructions.ds_cmpst_rtn_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
 def ds_min_rtn_f32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
     return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_min_rtn_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4748,12 +5102,57 @@ def ds_wrap_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata0: VReg | AccReg, vda
 def ds_swizzle_b32(vdst: VReg | AccReg, vaddr: VReg, pattern: DsSwizzlePatternMod, gds: int | None = None): 
     """[ENC_DS] Dword swizzle, no data is written to LDS memory."""
     return cdna3.DS_vdst_vaddr_swizzle(instruction=Instructions.ds_swizzle_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, pattern=pattern, gds=gds)
+def ds_load_b32(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 32 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_b32(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b32
+    """[ENC_DS] Load 32 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_2addr_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read2_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_b32
+    """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_2addr_stride64_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_stride64_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read2st64_b32(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_stride64_b32
+    """[ENC_DS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2st64_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_i8(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_i8(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_u8(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u8(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_i16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_i16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i16
+    """[ENC_DS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_u16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16
+    """[ENC_DS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
 def ds_consume(vdst: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] LDS & GDS. Subtract (count_bits(exec_mask)) from the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS. Return the pre-operation value to VGPRs."""
     return cdna3.DS_vdst(instruction=Instructions.ds_consume, context=Context.get(), vdst=vdst, offset16=offset16, gds=gds)
 def ds_append(vdst: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] LDS & GDS. Add (count_bits(exec_mask)) to the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS. Return the pre-operation value to VGPRs."""
     return cdna3.DS_vdst(instruction=Instructions.ds_append, context=Context.get(), vdst=vdst, offset16=offset16, gds=gds)
+def ds_ordered_count(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] GDS-only: Intercepted by GDS and processed by ordered append module. The ordered append module queues request until this request wave is the oldest in the queue at which time the oldest wave request is dispatched to the DS with an atomic opcode indicated by OFFSET1[5:4]."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_ordered_count, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
 def ds_add_u64(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share."""
     return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_add_u64, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4793,6 +5192,36 @@ def ds_xor_b64(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: 
 def ds_mskor_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
     return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_mskor_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_store_b64(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 64 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_store_b64, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b64(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b64
+    """[ENC_DS] Store 64 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_write_b64, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_2addr_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_store_2addr_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_write2_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_b64
+    """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_write2_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_store_2addr_stride64_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_store_2addr_stride64_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_write2st64_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_2addr_stride64_b64
+    """[ENC_DS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_write2st64_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_b64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_b64
+    """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_b64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_f64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_f64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_f64(vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_f64
+    """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_f64, context=Context.get(), vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
 def ds_min_f64(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
     return cdna3.DS_vaddr2_vdata(instruction=Instructions.ds_min_f64, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4838,12 +5267,60 @@ def ds_xor_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: 
 def ds_mskor_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
     return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_mskor_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_storexchg_rtn_b64(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
+    return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_storexchg_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg_rtn_b64(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_rtn_b64
+    """[ENC_DS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
+    return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_wrxchg_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_storexchg_2addr_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg2_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_rtn_b64
+    """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_storexchg_2addr_stride64_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_wrxchg2st64_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_storexchg_2addr_stride64_rtn_b64
+    """[ENC_DS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_cmpstore_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_b64
+    """[ENC_DS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpstore_rtn_f64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpstore_rtn_f64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
+def ds_cmpst_rtn_f64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata0: Sequence[VReg] | Sequence[AccReg], vdata1: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_cmpstore_rtn_f64
+    """[ENC_DS] Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
+    return cdna3.DS_vdst_vaddr_vdata0_vdata1_64(instruction=Instructions.ds_cmpst_rtn_f64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata0=vdata0, vdata1=vdata1, offset16=offset16, gds=gds)
 def ds_min_rtn_f64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
     return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_min_rtn_f64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
 def ds_max_rtn_f64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
     return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_max_rtn_f64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_load_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 64 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b64
+    """[ENC_DS] Load 64 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_2addr_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read2_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_b64
+    """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_2addr_stride64_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_load_2addr_stride64_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read2st64_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_2addr_stride64_b64
+    """[ENC_DS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
+    return cdna3.DS_vdst2_vaddr(instruction=Instructions.ds_read2st64_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
 def ds_add_rtn_f32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Add two single-precision float values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
     return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_add_rtn_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
@@ -4856,12 +5333,99 @@ def ds_sub_gs_reg_rtn(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = 
 def ds_condxchg32_rtn_b64(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
     """[ENC_DS] Perform 2 conditional write exchanges, where each conditional write exchange writes a 32 bit value from a data register to a location in data share iff the most significant bit of the data value is set."""
     return cdna3.DS_vdst2_vaddr_vdata2_offset_gds(instruction=Instructions.ds_condxchg32_rtn_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_b8_d16_hi(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 8 bits of data from the high bits of a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b8_d16_hi, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b8_d16_hi(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b8_d16_hi
+    """[ENC_DS] Store 8 bits of data from the high bits of a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b8_d16_hi, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_b16_d16_hi(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 16 bits of data from the high bits of a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_b16_d16_hi, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b16_d16_hi(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b16_d16_hi
+    """[ENC_DS] Store 16 bits of data from the high bits of a vector register into a data share."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_b16_d16_hi, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_load_u8_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u8_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8_d16
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_u8_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u8_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u8_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u8_d16_hi
+    """[ENC_DS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u8_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_i8_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_i8_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8_d16
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_i8_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_i8_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_i8_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_i8_d16_hi
+    """[ENC_DS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_i8_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_u16_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u16_d16(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16_d16
+    """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_u16_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_u16_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_u16_d16_hi(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_u16_d16_hi
+    """[ENC_DS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_u16_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_bvh_stack_rtn_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
+    return cdna3.DS_vdst_vaddr_vdata_offset_gds(instruction=Instructions.ds_bvh_stack_rtn_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_addtid_b32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_store_addtid_b32, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_addtid_b32(vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_store_addtid_b32
+    """[ENC_DS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+    return cdna3.DS_vaddr_vdata(instruction=Instructions.ds_write_addtid_b32, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_load_addtid_b32(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_load_addtid_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_addtid_b32(vdst: VReg | AccReg, vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_addtid_b32
+    """[ENC_DS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
+    return cdna3.DS_vdst_vaddr(instruction=Instructions.ds_read_addtid_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
 def ds_permute_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None): 
     """[ENC_DS] Forward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS to implement an arbitrary swizzle across threads in a wavefront."""
     return cdna3.DS_vdst_vaddr_vdata_offset(instruction=Instructions.ds_permute_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16)
 def ds_bpermute_b32(vdst: VReg | AccReg, vaddr: VReg, vdata: VReg | AccReg, offset16: int | None = None): 
     """[ENC_DS] Backward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
     return cdna3.DS_vdst_vaddr_vdata_offset(instruction=Instructions.ds_bpermute_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vdata=vdata, offset16=offset16)
+def ds_store_b96(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 96 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr3_vdata(instruction=Instructions.ds_store_b96, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b96(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b96
+    """[ENC_DS] Store 96 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr3_vdata(instruction=Instructions.ds_write_b96, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_store_b128(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Store 128 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr4_vdata(instruction=Instructions.ds_store_b128, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_write_b128(vaddr: VReg, vdata: Sequence[VReg] | Sequence[AccReg], offset16: int | None = None, gds: int | None = None): # Alias of ds_store_b128
+    """[ENC_DS] Store 128 bits of data from a vector input register into a data share."""
+    return cdna3.DS_vaddr4_vdata(instruction=Instructions.ds_write_b128, context=Context.get(), vaddr=vaddr, vdata=vdata, offset16=offset16, gds=gds)
+def ds_load_b96(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 96 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst3_vaddr(instruction=Instructions.ds_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_b96(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b96
+    """[ENC_DS] Load 96 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst3_vaddr(instruction=Instructions.ds_read_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_load_b128(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): 
+    """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def ds_read_b128(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b128
+    """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
+    return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_read_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
 def flat_load_u8(vdst: VReg | AccReg, vaddr: Sequence[VReg], offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
     """[ENC_FLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
     return cdna3.FLAT_vdst_fa7dbd_vaddr_9f7133(instruction=Instructions.flat_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
