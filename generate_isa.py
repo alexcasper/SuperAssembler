@@ -11,13 +11,14 @@ import xmltodict
 from urllib.request import urlretrieve
 from zipfile import ZipFile
 
-from superasm.encoding import cdna3, cdna4
+from superasm.encoding import cdna3, cdna4, rdna3_5
 from superasm.encoding.generic import EncodingLUT, ExportTypes, ExportRegisters, InstrToEncFunc
 from superasm.operands import IConstEnum, IConstLit, FConst, IVal
 
 ARCH_TO_ENCODINGS: dict[str, tuple[EncodingLUT, ExportTypes, ExportRegisters]] = {
     'cdna3': (cdna3.ENCODINGS, cdna3.EXPORTS, cdna3.EXPORT_REGS),
-    'cdna4': (cdna4.ENCODINGS, cdna4.EXPORTS, cdna4.EXPORT_REGS)
+    'cdna4': (cdna4.ENCODINGS, cdna4.EXPORTS, cdna4.EXPORT_REGS),
+    'rdna3_5': (rdna3_5.ENCODINGS, rdna3_5.EXPORTS, rdna3_5.EXPORT_REGS)
 }
 
 UNPACK_TYPEALIASES: bool = True
@@ -180,7 +181,7 @@ def as_list(elem: Any) -> list:
     else:
         return [elem]
 
-selected_spec_files: list[str] = ["amdgpu_isa_cdna4.xml", "amdgpu_isa_cdna3.xml"]
+selected_spec_files: list[str] = ["amdgpu_isa_rdna3_5.xml"]
 #selected_spec_files: list[str] = ["amdgpu_isa_cdna4.xml"]
 local_isa_xml_files: list[str] = os.listdir(isa_xml_folder)
 
@@ -388,7 +389,10 @@ def label(name: str) -> Label:
         for fname, relf in cur_isa.reflected_functions.items():
             kernel_isa.write(relf.generate_impl(indent="", class_func=False))
 
-        assert emitted == len(instructions), f"Emitted only {emitted} out of {len(instructions)} instructions"
+        if os.getenv("SUPERASSEMBLER_ALLOW_PARTIAL", "") != "1":
+            assert emitted == len(instructions), f"Emitted only {emitted} out of {len(instructions)} instructions"
+        elif emitted != len(instructions):
+            print(f"WARNING: partial generation — emitted {emitted} out of {len(instructions)} instructions (SUPERASSEMBLER_ALLOW_PARTIAL=1)")
 
         kernel_inst_enum.write("# Copyright Advanced Micro Devices, Inc.\n")
         kernel_inst_enum.write("# SPDX-License-Identifier: MIT\n\n")
@@ -481,4 +485,5 @@ from ..regs import SReg, SRegFile, TtmpReg, TtmpRegFile, VReg, VRegFile, AccReg,
             encodings_for_inst: str = ', '.join(cur_isa.inst_encoding_map[inst])
             print(f"\t{inst}\t[{encodings_for_inst}]")
 
-diff_isa(isa_map["cdna3"], isa_map["cdna4"])
+if "cdna3" in isa_map and "cdna4" in isa_map:
+    diff_isa(isa_map["cdna3"], isa_map["cdna4"])
