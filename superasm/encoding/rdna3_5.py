@@ -12,6 +12,7 @@
 # *_VOP_DPP16 maps onto the CDNA3 DPP (32-bit control) selectors.
 
 from types import FunctionType
+from typing import Sequence
 import inspect
 
 from . import cdna3
@@ -22,6 +23,7 @@ from .cdna3 import (
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
+from ..operands import Mod
 from ..regs import VReg, Vcc, to_opr
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
@@ -59,8 +61,79 @@ def VOPDXY(instruction: str) -> tuple[None, str]:
 
 
 def _dpp8(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): DPP8 (8-bit dpp_ctrl) — distinct bit layout from DPP32
+    # fallback: DPP8 forms whose base family has no dpp8 impl yet
     return _not_impl(instruction)
+
+
+class Dpp8Mod(Mod):
+    """DPP8 control: dpp8:[s0..s7] (8 one-bit-per-lane selection values)."""
+
+    def __init__(self, sel8: Sequence[int]) -> None:
+        super().__init__("dpp8")
+        assert len(sel8) == 8, f"Dpp8Sel needs 8 values, got {sel8}"
+        self.sel8: Sequence[int] = sel8
+
+    def eval(self) -> str:
+        return "dpp8:[" + ", ".join(str(v) for v in self.sel8) + "]"
+
+
+def _vop1_dpp8(instruction: str, context: Function, vdst: VReg, vsrc: VReg,
+               dpp8: Sequence[int]) -> VReg:
+    # gfx11 DPP8 for VOP1 = llvm mnemonic <base>_dpp + dpp8:[...] modifier
+    context.add_inst(instruction, vdst, vsrc, Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vop2_dpp8(instruction: str, context: Function, vdst: VReg, src0: VReg, src1: VReg,
+               dpp8: Sequence[int]) -> VReg:
+    context.add_inst(instruction, vdst, src0, src1, Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vop3_e64_dpp8(instruction: str, context: Function, vdst: VReg, src0, src1, src2,
+                   dpp8: Sequence[int]) -> VReg:
+    # VOP3+DPP8: llvm mnemonic <base>_e64_dpp (int-style; no clamp/omod here)
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1),
+                     cdna3.to_opr(src2), Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vopc_dpp8_vcc(instruction: str, context: Function, dst: Vcc, src0: VReg, src1: VReg,
+                   dpp8: Sequence[int]) -> Vcc:
+    context.add_inst(instruction, dst, src0, src1, Dpp8Mod(dpp8))
+    return dst
+
+
+def _vopc_dpp8_exec(instruction: str, context: Function, src0: VReg, src1: VReg,
+                    dpp8: Sequence[int]) -> None:
+    # v_cmpx_*_dpp8: exec is the implicit destination
+    context.add_inst(instruction, src0, src1, Dpp8Mod(dpp8))
+
+
+def VOP1_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop1_dpp8, instruction + "_dpp"
+
+
+def VOP2_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop2_dpp8, instruction + "_dpp"
+
+
+def VOP3_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop3_e64_dpp8, instruction + "_e64_dpp"
+
+
+def VOP3_SDST_ENC_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop3_e64_dpp8, instruction + "_e64_dpp"
+
+
+def VOP3P_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop2_dpp8, instruction + "_dpp"
+
+
+def VOPC_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    if instruction.startswith("v_cmpx"):
+        return _vopc_dpp8_exec, instruction
+    return _vopc_dpp8_vcc, instruction
 
 
 def _tolerant(selector):
@@ -311,27 +384,27 @@ ENCODINGS: EncodingLUT = {
     'ENC_VOP1': VOP1,
     'VOP1_INST_LITERAL': VOP1,
     'VOP1_VOP_DPP16': VOP1_VOP_DPP16,
-    'VOP1_VOP_DPP8': _dpp8,
+    'VOP1_VOP_DPP8': VOP1_VOP_DPP8,
     'ENC_VOP2': VOP2_BASE,
     'VOP2_INST_LITERAL': VOP2_BASE,
     'VOP2_VOP_DPP16': VOP2_VOP_DPP16,
-    'VOP2_VOP_DPP8': _dpp8,
+    'VOP2_VOP_DPP8': VOP2_VOP_DPP8,
     'ENC_VOP3': VOP3,
     'VOP3_INST_LITERAL': VOP3,
     'VOP3_VOP_DPP16': VOP3_VOP_DPP16,
-    'VOP3_VOP_DPP8': _dpp8,
+    'VOP3_VOP_DPP8': VOP3_VOP_DPP8,
     'VOP3_SDST_ENC': VOP3_SDST,
     'VOP3_SDST_ENC_INST_LITERAL': VOP3_SDST,
     'VOP3_SDST_ENC_VOP_DPP16': VOP3_SDST_ENC_VOP_DPP16,
-    'VOP3_SDST_ENC_VOP_DPP8': _dpp8,
+    'VOP3_SDST_ENC_VOP_DPP8': VOP3_SDST_ENC_VOP_DPP8,
     'ENC_VOP3P': VOP3P,
     'VOP3P_INST_LITERAL': VOP3P,
     'VOP3P_VOP_DPP16': VOP3P_VOP_DPP16,
-    'VOP3P_VOP_DPP8': _dpp8,
+    'VOP3P_VOP_DPP8': VOP3P_VOP_DPP8,
     'ENC_VOPC': VOPC,
     'VOPC_INST_LITERAL': VOPC,
     'VOPC_VOP_DPP16': VOPC_VOP_DPP16,
-    'VOPC_VOP_DPP8': _dpp8,
+    'VOPC_VOP_DPP8': VOPC_VOP_DPP8,
     'MIMG_NSA1': MIMG_NSA1,
     'VOPDXY': VOPDXY,
     'VOPDXY_INST_LITERAL': VOPDXY,
