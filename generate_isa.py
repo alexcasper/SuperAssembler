@@ -11,14 +11,15 @@ import xmltodict
 from urllib.request import urlretrieve
 from zipfile import ZipFile
 
-from superasm.encoding import cdna3, cdna4, rdna3_5
+from superasm.encoding import cdna3, cdna4, rdna3_5, rdna4
 from superasm.encoding.generic import EncodingLUT, ExportTypes, ExportRegisters, InstrToEncFunc
 from superasm.operands import IConstEnum, IConstLit, FConst, IVal
 
 ARCH_TO_ENCODINGS: dict[str, tuple[EncodingLUT, ExportTypes, ExportRegisters]] = {
     'cdna3': (cdna3.ENCODINGS, cdna3.EXPORTS, cdna3.EXPORT_REGS),
     'cdna4': (cdna4.ENCODINGS, cdna4.EXPORTS, cdna4.EXPORT_REGS),
-    'rdna3_5': (rdna3_5.ENCODINGS, rdna3_5.EXPORTS, rdna3_5.EXPORT_REGS)
+    'rdna3_5': (rdna3_5.ENCODINGS, rdna3_5.EXPORTS, rdna3_5.EXPORT_REGS),
+    'rdna4': (rdna4.ENCODINGS, rdna4.EXPORTS, rdna4.EXPORT_REGS)
 }
 
 UNPACK_TYPEALIASES: bool = True
@@ -181,7 +182,7 @@ def as_list(elem: Any) -> list:
     else:
         return [elem]
 
-selected_spec_files: list[str] = ["amdgpu_isa_rdna3_5.xml"]
+selected_spec_files: list[str] = ["amdgpu_isa_rdna4.xml"]
 #selected_spec_files: list[str] = ["amdgpu_isa_cdna4.xml"]
 local_isa_xml_files: list[str] = os.listdir(isa_xml_folder)
 
