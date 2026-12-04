@@ -22,7 +22,7 @@ from .cdna3 import (
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
-from ..regs import VReg, to_opr
+from ..regs import VReg, Vcc, to_opr
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -228,6 +228,52 @@ def VOP3_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
     return None, instruction
 
 
+def _vopc_dpp16_vcc(instruction: str, context: Function, dst: Vcc, src0: VReg, src1: VReg,
+                    quad_perm=None, row_mirror=None, row_half_mirror=None,
+                    row_bcast=None, wave_shl=None, wave_rol=None,
+                    wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                    row_ror=None, row_newbcast=None, row_mask=None,
+                    bank_mask=None, bound_ctrl=None) -> Vcc:
+    # VOPC+DPP16: llvm keeps the base mnemonic (dst is vcc, implied by the
+    # mnemonic family); dpp16 ctrl + row/bank masks appended.
+    context.add_inst(instruction, dst, src0, src1,
+                     to_quadperm_mod(quad_perm), to_rowmirror_mod(row_mirror),
+                     cdna3.to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     cdna3.to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     cdna3.to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     cdna3.to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     cdna3.to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     cdna3.to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     cdna3.to_boundctrl_mod(bound_ctrl))
+    return dst
+
+
+def _vopc_dpp16_exec(instruction: str, context: Function, src0: VReg, src1: VReg,
+                     quad_perm=None, row_mirror=None, row_half_mirror=None,
+                     row_bcast=None, wave_shl=None, wave_rol=None,
+                     wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                     row_ror=None, row_newbcast=None, row_mask=None,
+                     bank_mask=None, bound_ctrl=None) -> None:
+    # v_cmpx_*_dpp: exec is the implicit destination (no dst operand).
+    context.add_inst(instruction, src0, src1,
+                     to_quadperm_mod(quad_perm), to_rowmirror_mod(row_mirror),
+                     cdna3.to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     cdna3.to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     cdna3.to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     cdna3.to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     cdna3.to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     cdna3.to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     cdna3.to_boundctrl_mod(bound_ctrl))
+
+
+def VOPC_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    """VOPC+DPP16: llvm keeps the base mnemonic. v_cmpx_* writes exec
+    implicitly (no dst operand); other v_cmp_* write vcc (explicit dst)."""
+    if instruction.startswith("v_cmpx"):
+        return _vopc_dpp16_exec, instruction
+    return _vopc_dpp16_vcc, instruction
+
+
 def VOP3P_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
     # gfx11 DPP16 for VOP3P = llvm mnemonic <base>_dpp (VOP3P base selector
     # accepts it via its fallback)
@@ -238,10 +284,6 @@ def VOP3P_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
 
 
 def VOP3_SDST_ENC_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    return _not_impl(instruction)
-
-
-def VOPC_VOP_DPP16(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
