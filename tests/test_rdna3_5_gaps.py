@@ -339,5 +339,28 @@ def test_e1_mubuf_rejects_wrong_width():
         _assemble(_emit(lambda I: I.buffer_load_b128(VReg(0), VReg(8), srd, SReg(5), offen=1)))
 
 
+# v_permlane16_b32 / v_permlanex16_b32. OPSEL is overloaded as [FI, BOUND_CTRL]
+# per the ISA, and exposed as fi= / bound_ctrl=.
+def test_permlane16():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_permlane16_b32(v(5), v(1), s(2), s(3))
+        I.v_permlane16_b32(v(5), v(1), s(2), s(3), fi=1)
+        I.v_permlanex16_b32(v(5), v(1), s(2), s(3), bound_ctrl=1)
+        I.v_permlanex16_b32(v(5), v(1), s(2), 7, fi=1, bound_ctrl=1)
+    _check(body, [
+        "v_permlane16_b32 v5, v1, s2, s3",
+        "v_permlane16_b32 v5, v1, s2, s3 op_sel:[1, 0]",
+        "v_permlanex16_b32 v5, v1, s2, s3 op_sel:[0, 1]",
+        "v_permlanex16_b32 v5, v1, s2, 0x7 op_sel:[1, 1]",
+    ])
+
+
+def test_permlane16_rejects_vgpr_selects():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_permlane16_b32(VReg(5), VReg(1), VReg(2), SReg(3)))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

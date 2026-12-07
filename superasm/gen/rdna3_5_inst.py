@@ -1478,6 +1478,8 @@ class Instructions(StrEnum):
     v_mad_u32_u16 = "v_mad_u32_u16" #VOP3_INST_LITERAL
     v_mad_i32_i16_e64_dpp = "v_mad_i32_i16_e64_dpp" #VOP3_VOP_DPP8
     v_mad_i32_i16 = "v_mad_i32_i16" #VOP3_INST_LITERAL
+    v_permlane16_b32 = "v_permlane16_b32" #VOP3_INST_LITERAL
+    v_permlanex16_b32 = "v_permlanex16_b32" #VOP3_INST_LITERAL
     v_cndmask_b16_e64_dpp = "v_cndmask_b16_e64_dpp" #VOP3_VOP_DPP8
     v_cndmask_b16 = "v_cndmask_b16" #VOP3_INST_LITERAL
     v_maxmin_f32_e64_dpp = "v_maxmin_f32_e64_dpp" #VOP3_VOP_DPP8
