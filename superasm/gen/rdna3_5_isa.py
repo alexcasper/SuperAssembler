@@ -2446,6 +2446,9 @@ class RDNA3_5:
     def s_movk_i32(self, sdst: SReg | FlatScratchLo | FlatScratchHi | XNackMaskLo | XNackMaskHi | VccLo | VccHi | TtmpReg | M0 | ExecLo | ExecHi, simm16: SImm16 | int): 
         """[ENC_SOPK] Sign extend a literal 16-bit constant and store the result into a scalar register."""
         return cdna3.SOPK_sdst32_06b266_simm16_0533c2(instruction=Instructions.s_movk_i32, context=self._function, sdst=sdst, simm16=simm16)
+    def s_version(self, simm16: UImm16 | int): 
+        """[ENC_SOPK] Do nothing. This opcode is used to specify the microcode version for tools that interpret shader microcode."""
+        return rdna3_5._sopk_version(instruction=Instructions.s_version, context=self._function, simm16=simm16)
     def s_cmovk_i32(self, sdst: SReg | FlatScratchLo | FlatScratchHi | XNackMaskLo | XNackMaskHi | VccLo | VccHi | TtmpReg | M0 | ExecLo | ExecHi, simm16: SImm16 | int): 
         """[ENC_SOPK] Move the sign extension of a literal 16-bit constant into a scalar register iff SCC is nonzero."""
         return cdna3.SOPK_sdst32_06b266_simm16_0533c2(instruction=Instructions.s_cmovk_i32, context=self._function, sdst=sdst, simm16=simm16)
@@ -2503,6 +2506,18 @@ class RDNA3_5:
     def s_call_b64(self, sdst: Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec, label: Label | str | int): 
         """[ENC_SOPK] Store the address of the next instruction to a scalar register and then jump to a constant offset relative to the current PC."""
         return cdna3.SOPK_sdst64_a319e6_label(instruction=Instructions.s_call_b64, context=self._function, sdst=sdst, label=label)
+    def s_waitcnt_vscnt(self, sdst: Null, simm16: UImm16 | int): 
+        """[ENC_SOPK] Wait for the VSCNT counter to be at or below the specified level. The VSCNT counter tracks the number of outstanding vector memory stores and atomics that do not return data. This counter is not used in 'all-in-order' mode."""
+        return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_vscnt, context=self._function, sdst=sdst, simm16=simm16)
+    def s_waitcnt_vmcnt(self, sdst: Null, simm16: UImm16 | int): 
+        """[ENC_SOPK] Wait for the VMCNT counter to be at or below the specified level. The VMCNT counter tracks the number of outstanding vector memory loads and atomics that do return data. When in 'all-in-order' mode, wait for all load and store vector memory events."""
+        return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_vmcnt, context=self._function, sdst=sdst, simm16=simm16)
+    def s_waitcnt_expcnt(self, sdst: Null, simm16: UImm16 | int): 
+        """[ENC_SOPK] Wait for the EXPCNT counter to be at or below the specified level. The EXPCNT counter tracks the number of outstanding export events."""
+        return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_expcnt, context=self._function, sdst=sdst, simm16=simm16)
+    def s_waitcnt_lgkmcnt(self, sdst: Null, simm16: UImm16 | int): 
+        """[ENC_SOPK] Wait for the LGKMCNT counter to be at or below the specified level. The LGKMCNT counter tracks the number of outstanding local data share (L), global data share (G), scalar memory (K) and message (M) events."""
+        return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_lgkmcnt, context=self._function, sdst=sdst, simm16=simm16)
     def s_nop(self, simm16: SImm16 | int): 
         """[ENC_SOPP] Do nothing. Delay issue of next instruction by a small, fixed amount."""
         return cdna3.SOPP_simm16(instruction=Instructions.s_nop, context=self._function, simm16=simm16)
@@ -9138,6 +9153,9 @@ def s_cmp_nlt_f16(ssrc0: SReg | FlatScratchLo | FlatScratchHi | XNackMaskLo | XN
 def s_movk_i32(sdst: SReg | FlatScratchLo | FlatScratchHi | XNackMaskLo | XNackMaskHi | VccLo | VccHi | TtmpReg | M0 | ExecLo | ExecHi, simm16: SImm16 | int): 
     """[ENC_SOPK] Sign extend a literal 16-bit constant and store the result into a scalar register."""
     return cdna3.SOPK_sdst32_06b266_simm16_0533c2(instruction=Instructions.s_movk_i32, context=Context.get(), sdst=sdst, simm16=simm16)
+def s_version(simm16: UImm16 | int): 
+    """[ENC_SOPK] Do nothing. This opcode is used to specify the microcode version for tools that interpret shader microcode."""
+    return rdna3_5._sopk_version(instruction=Instructions.s_version, context=Context.get(), simm16=simm16)
 def s_cmovk_i32(sdst: SReg | FlatScratchLo | FlatScratchHi | XNackMaskLo | XNackMaskHi | VccLo | VccHi | TtmpReg | M0 | ExecLo | ExecHi, simm16: SImm16 | int): 
     """[ENC_SOPK] Move the sign extension of a literal 16-bit constant into a scalar register iff SCC is nonzero."""
     return cdna3.SOPK_sdst32_06b266_simm16_0533c2(instruction=Instructions.s_cmovk_i32, context=Context.get(), sdst=sdst, simm16=simm16)
@@ -9195,6 +9213,18 @@ def s_setreg_imm32_b32(reg: HwReg | int, simm32: SImm32 | int):
 def s_call_b64(sdst: Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec, label: Label | str | int): 
     """[ENC_SOPK] Store the address of the next instruction to a scalar register and then jump to a constant offset relative to the current PC."""
     return cdna3.SOPK_sdst64_a319e6_label(instruction=Instructions.s_call_b64, context=Context.get(), sdst=sdst, label=label)
+def s_waitcnt_vscnt(sdst: Null, simm16: UImm16 | int): 
+    """[ENC_SOPK] Wait for the VSCNT counter to be at or below the specified level. The VSCNT counter tracks the number of outstanding vector memory stores and atomics that do not return data. This counter is not used in 'all-in-order' mode."""
+    return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_vscnt, context=Context.get(), sdst=sdst, simm16=simm16)
+def s_waitcnt_vmcnt(sdst: Null, simm16: UImm16 | int): 
+    """[ENC_SOPK] Wait for the VMCNT counter to be at or below the specified level. The VMCNT counter tracks the number of outstanding vector memory loads and atomics that do return data. When in 'all-in-order' mode, wait for all load and store vector memory events."""
+    return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_vmcnt, context=Context.get(), sdst=sdst, simm16=simm16)
+def s_waitcnt_expcnt(sdst: Null, simm16: UImm16 | int): 
+    """[ENC_SOPK] Wait for the EXPCNT counter to be at or below the specified level. The EXPCNT counter tracks the number of outstanding export events."""
+    return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_expcnt, context=Context.get(), sdst=sdst, simm16=simm16)
+def s_waitcnt_lgkmcnt(sdst: Null, simm16: UImm16 | int): 
+    """[ENC_SOPK] Wait for the LGKMCNT counter to be at or below the specified level. The LGKMCNT counter tracks the number of outstanding local data share (L), global data share (G), scalar memory (K) and message (M) events."""
+    return rdna3_5._sopk_waitcnt_split(instruction=Instructions.s_waitcnt_lgkmcnt, context=Context.get(), sdst=sdst, simm16=simm16)
 def s_nop(simm16: SImm16 | int): 
     """[ENC_SOPP] Do nothing. Delay issue of next instruction by a small, fixed amount."""
     return cdna3.SOPP_simm16(instruction=Instructions.s_nop, context=Context.get(), simm16=simm16)

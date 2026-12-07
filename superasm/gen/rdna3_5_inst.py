@@ -814,6 +814,7 @@ class Instructions(StrEnum):
     s_cmp_nlt_f32 = "s_cmp_nlt_f32" #SOPC_INST_LITERAL
     s_cmp_nlt_f16 = "s_cmp_nlt_f16" #SOPC_INST_LITERAL
     s_movk_i32 = "s_movk_i32" #ENC_SOPK
+    s_version = "s_version" #ENC_SOPK
     s_cmovk_i32 = "s_cmovk_i32" #ENC_SOPK
     s_cmpk_eq_i32 = "s_cmpk_eq_i32" #ENC_SOPK
     s_cmpk_lg_i32 = "s_cmpk_lg_i32" #ENC_SOPK
@@ -833,6 +834,10 @@ class Instructions(StrEnum):
     s_setreg_b32 = "s_setreg_b32" #ENC_SOPK
     s_setreg_imm32_b32 = "s_setreg_imm32_b32" #SOPK_INST_LITERAL
     s_call_b64 = "s_call_b64" #ENC_SOPK
+    s_waitcnt_vscnt = "s_waitcnt_vscnt" #ENC_SOPK
+    s_waitcnt_vmcnt = "s_waitcnt_vmcnt" #ENC_SOPK
+    s_waitcnt_expcnt = "s_waitcnt_expcnt" #ENC_SOPK
+    s_waitcnt_lgkmcnt = "s_waitcnt_lgkmcnt" #ENC_SOPK
     s_nop = "s_nop" #ENC_SOPP
     s_setkill = "s_setkill" #ENC_SOPP
     s_sethalt = "s_sethalt" #ENC_SOPP

@@ -23,8 +23,8 @@ from .cdna3 import (
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
-from ..operands import Mod
-from ..regs import VReg, Vcc, to_opr
+from ..operands import Mod, Null
+from ..regs import UImm16, VReg, Vcc, to_opr, to_uimm16
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -202,7 +202,30 @@ FLAT_GLBL_SCRATCH = _tolerant(cdna3.FLAT_GLBL_SCRATCH)
 SOP1 = _tolerant(cdna3.SOP1)
 SOP2 = _tolerant(cdna3.SOP2)
 SOPC = _tolerant(cdna3.SOPC)
-SOPK = _tolerant(cdna3.SOPK)
+_SOPK_CDNA3 = _tolerant(cdna3.SOPK)
+
+
+# gfx11 SOPK split-counter waits (no gfx9 equivalent in the CDNA3 tables):
+#   s_waitcnt_{vscnt,vmcnt,lgkmcnt,expcnt} sdst, simm16
+# llvm form: `s_waitcnt_vscnt null, 0x0` (llvm/test/MC/AMDGPU/gfx11_asm_sopk.s).
+# gfx11 llvm-mc rejects any sdst other than null ("src0 must be null"), so the
+# facade only takes NULL; the wait is on simm16 alone.
+def _sopk_waitcnt_split(instruction: str, context: Function, sdst: Null, simm16: UImm16 | int) -> None:
+    assert isinstance(sdst, Null), f"{instruction}: gfx11 requires sdst = null"
+    context.add_inst(instruction, sdst, to_uimm16(simm16))
+
+
+def _sopk_version(instruction: str, context: Function, simm16: UImm16 | int) -> None:
+    context.add_inst(instruction, to_uimm16(simm16))
+
+
+def SOPK(instruction: str):
+    match instruction:
+        case "s_waitcnt_vscnt" | "s_waitcnt_vmcnt" | "s_waitcnt_lgkmcnt" | "s_waitcnt_expcnt":
+            return _sopk_waitcnt_split, instruction
+        case "s_version":
+            return _sopk_version, instruction
+    return _SOPK_CDNA3(instruction)
 SOPP = _tolerant(cdna3.SOPP)
 SMEM = _tolerant(cdna3.SMEM)
 VOP1 = _tolerant(cdna3.VOP1)
