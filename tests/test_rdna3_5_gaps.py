@@ -480,5 +480,46 @@ def test_exp_rejects_invalid():
         _emit(lambda I: I.exp("mrt0", VReg(0), VReg(1), OFF, OFF, compr=1))
 
 
+# LDSDIR (ISA 15 LDSDIR / 12.2): one pin per instruction + field checks.
+def test_lds_param_load():
+    def body(I):
+        I.lds_param_load(VReg(1), 0, "x")
+        I.lds_param_load(VReg(1), 32, "w", wait_vdst=15)
+        I.lds_param_load(VReg(2), 11, "y", wait_vdst=0)
+    _check(body, [
+        "lds_param_load v1, attr0.x",
+        "lds_param_load v1, attr32.w wait_vdst:15",
+        "lds_param_load v2, attr11.y wait_vdst:0",
+    ])
+
+
+def test_lds_direct_load():
+    def body(I):
+        I.lds_direct_load(VReg(1))
+        I.lds_direct_load(VReg(4), wait_vdst=3)
+    _check(body, ["lds_direct_load v1", "lds_direct_load v4 wait_vdst:3"])
+
+
+def test_ldsdir_fields_match_isa():
+    # attr32.w -> ATTR[15:10]=32, ATTR_CHAN[9:8]=3; wait_vdst:15 -> WAIT_VA[19:16]=15.
+    enc = _encodings(_emit(lambda I: (I.lds_param_load(VReg(1), 32, "w"),
+                                      I.lds_param_load(VReg(1), 0, "x", wait_vdst=15))))
+    w = {k: [int(x, 16) for x in e.strip("[]").split(",")] for k, e in enc.items()}
+    a = next(b for k, b in w.items() if "attr32.w" in k)
+    word = a[0] | a[1] << 8 | a[2] << 16
+    assert (word >> 10) & 0x3F == 32 and (word >> 8) & 0x3 == 3, a
+    b = next(b for k, b in w.items() if "wait_vdst:15" in k)
+    assert ((b[0] | b[1] << 8 | b[2] << 16) >> 16) & 0xF == 15, b
+
+
+def test_ldsdir_rejects_out_of_range():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.lds_param_load(VReg(1), 33, "x"))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.lds_param_load(VReg(1), 0, "q"))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.lds_direct_load(VReg(1), wait_vdst=16))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

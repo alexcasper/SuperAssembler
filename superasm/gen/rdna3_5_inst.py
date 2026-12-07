@@ -434,6 +434,8 @@ class Instructions(StrEnum):
     scratch_store_byte_d16_hi = "scratch_store_byte_d16_hi" #ENC_FLAT_SCRATCH
     scratch_store_d16_hi_b16 = "scratch_store_d16_hi_b16" #ENC_FLAT_SCRATCH
     scratch_store_short_d16_hi = "scratch_store_short_d16_hi" #ENC_FLAT_SCRATCH
+    lds_param_load = "lds_param_load" #ENC_LDSDIR
+    lds_direct_load = "lds_direct_load" #ENC_LDSDIR
     tbuffer_load_format_x = "tbuffer_load_format_x" #ENC_MTBUF
     tbuffer_load_format_xy = "tbuffer_load_format_xy" #ENC_MTBUF
     tbuffer_load_format_xyz = "tbuffer_load_format_xyz" #ENC_MTBUF

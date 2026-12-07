@@ -86,8 +86,57 @@ def ENC_VINTERP(instruction: str):
     return _not_impl(instruction)
 
 
-def ENC_LDSDIR(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): ds_load_b64_d / ds_store_b32_d ... (gfx11 LDS-direct)
+# gfx11 LDSDIR: lds_param_load vdst, attr<N>.<chan> [wait_vdst:K] and
+#               lds_direct_load vdst [wait_vdst:K]
+# Source: RDNA3.5 ISA 15 (LDSDIR fields: VDST, ATTR_CHAN[9:8], ATTR[15:10] =
+# 0-32, WAIT_VA[19:16] = 0-15) and 12.2 (semantics). There is no offset or
+# cache-policy field, so this needs no memory-modifier signature. M0 is read
+# implicitly and must be set first (ISA 12.2): for LDS_DIRECT_LOAD,
+# M0 = {DataType[18:16], LDS byte address[15:0]} (DWORD aligned); for
+# LDS_PARAM_LOAD, M0 = {new_prim_mask[31:16], lds_param_offset[15:0]}.
+# LDS_DIRECT_LOAD has no attribute operand (llvm-mc rejects one).
+# Hazards (ISA 12.2, NOT enforced): consumers wait on EXPcnt (s_waitcnt
+# expcnt, or VINTERP wait_exp). WAR against earlier VALU reads of vdst is
+# resolved with wait_vdst (the max outstanding VALU ops). A WAR against an
+# earlier VMEM reading vdst needs any VALU or export issued in between.
+# LDS_DIRECT_LOAD writes per quad (EXEC per quad). gfx12 renamed these to
+# ds_{param,direct}_load with different wait fields, so they do not carry over.
+class AttrOpr(Opr):
+    def __init__(self, attr: int, chan: str) -> None:
+        super().__init__()
+        assert 0 <= attr <= 32, "LDS_PARAM_LOAD attr is 0-32 (ISA 15 LDSDIR ATTR)"
+        assert chan in ("x", "y", "z", "w"), "attr channel is x/y/z/w"
+        self.attr, self.chan = attr, chan
+
+    def eval(self) -> str:
+        return f"attr{self.attr}.{self.chan}"
+
+
+class WaitVdstMod(Mod):
+    def __init__(self, n: int) -> None:
+        assert 0 <= n <= 15, "wait_vdst is 4 bits (0-15)"
+        super().__init__(f"wait_vdst:{n}")
+
+
+def _lds_param_load(instruction: str, context: Function, vdst: VReg, attr: int, chan: str,
+                    wait_vdst: int | None = None) -> VReg:
+    assert isinstance(vdst, VReg), f"{instruction}: vdst must be a VGPR"
+    context.add_inst(instruction, vdst, AttrOpr(attr, chan), WaitVdstMod(wait_vdst) if wait_vdst is not None else None)
+    return vdst
+
+
+def _lds_direct_load(instruction: str, context: Function, vdst: VReg, wait_vdst: int | None = None) -> VReg:
+    assert isinstance(vdst, VReg), f"{instruction}: vdst must be a VGPR"
+    context.add_inst(instruction, vdst, WaitVdstMod(wait_vdst) if wait_vdst is not None else None)
+    return vdst
+
+
+def ENC_LDSDIR(instruction: str):
+    match instruction:
+        case "lds_param_load":
+            return _lds_param_load, instruction
+        case "lds_direct_load":
+            return _lds_direct_load, instruction
     return _not_impl(instruction)
 
 
