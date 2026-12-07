@@ -126,5 +126,20 @@ def test_rdna4_wmma_not_bound_to_gfx11_shapes():
     assert not hasattr(RDNA4, "v_wmma_f32_16x16x16_f16")
 
 
+# gfx12 split-counter waits take a uimm16 (they were SOPP_none before).
+def test_rdna4_a_gfx12_waits_take_simm16():
+    def body(I):
+        for n in ("s_wait_loadcnt", "s_wait_storecnt", "s_wait_samplecnt", "s_wait_bvhcnt", "s_wait_expcnt",
+                  "s_wait_dscnt", "s_wait_kmcnt", "s_wait_loadcnt_dscnt", "s_wait_storecnt_dscnt", "s_wait_alu"):
+            getattr(I, n)(0)
+        I.s_wait_loadcnt(0x1234)
+        I.s_wait_event(0x3141)
+    _check(body, [
+        "s_wait_loadcnt 0", "s_wait_storecnt 0", "s_wait_samplecnt 0", "s_wait_bvhcnt 0",
+        "s_wait_expcnt 0", "s_wait_dscnt 0", "s_wait_kmcnt 0", "s_wait_loadcnt_dscnt 0",
+        "s_wait_storecnt_dscnt 0", "s_wait_alu 0", "s_wait_loadcnt 4660", "s_wait_event 12609",
+    ])
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

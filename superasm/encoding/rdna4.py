@@ -16,6 +16,7 @@
 from types import FunctionType
 
 from ..function import Function
+from ..regs import UImm16, to_uimm16
 from ..gen.rdna4_vfields import RDNA4_V_FIELDS
 from . import cdna3, rdna3_5
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
@@ -103,6 +104,27 @@ VINTERP = _v_selector("ENC_VINTERP")
 VSAMPLE = _v_selector("ENC_VSAMPLE")
 VSCRATCH = _v_selector("ENC_VSCRATCH")
 
+# gfx12 split-counter waits are SOPP with a uimm16 operand, for example
+# `s_wait_loadcnt 0x0` (llvm/test/MC/AMDGPU/gfx12_asm_sopp.s). The reused
+# rdna3.5/CDNA3 SOPP selector bound them to SOPP_none (no operand), and
+# llvm-mc rejects that form ("too few operands").
+_GFX12_WAITS = (
+    "s_wait_loadcnt", "s_wait_storecnt", "s_wait_samplecnt", "s_wait_bvhcnt",
+    "s_wait_expcnt", "s_wait_dscnt", "s_wait_kmcnt", "s_wait_loadcnt_dscnt",
+    "s_wait_storecnt_dscnt", "s_wait_alu", "s_wait_event",
+)
+
+
+def _sopp_wait_simm16(instruction: str, context: Function, simm16: UImm16 | int) -> None:
+    context.add_inst(instruction, to_uimm16(simm16))
+
+
+def SOPP(instruction: str):
+    if instruction in _GFX12_WAITS or instruction == "s_waitcnt_depctr":  # s_waitcnt_depctr = s_wait_alu alias
+        return _sopp_wait_simm16, instruction
+    return rdna3_5.SOPP(instruction)
+
+
 # gfx12 WMMA/SWMMAC operand shapes differ from gfx11. For example, in wave32
 # f16 A/B is 4 VGPRs on gfx12 but 8 on gfx11. The rdna3_5 VOP3P wrapper encodes
 # the gfx11 shapes, so on gfx12 those names must NOT bind to it. They stay
@@ -125,7 +147,7 @@ ENCODINGS: EncodingLUT = {
     'SOPC_INST_LITERAL': rdna3_5.SOPC,
     'ENC_SOPK': rdna3_5.SOPK,
     'SOPK_INST_LITERAL': rdna3_5.SOPK,
-    'ENC_SOPP': rdna3_5.SOPP,
+    'ENC_SOPP': SOPP,
     'ENC_VOP1': rdna3_5.VOP1,
     'VOP1_INST_LITERAL': rdna3_5.VOP1,
     'VOP1_VOP_DPP16': rdna3_5.VOP1_VOP_DPP16,

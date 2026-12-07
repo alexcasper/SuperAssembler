@@ -896,18 +896,18 @@ class RDNA4:
     def s_delay_alu(self): 
         """[ENC_SOPP] Insert delay between dependent SALU/VALU instructions."""
         return cdna3.SOPP_none(instruction=Instructions.s_delay_alu, context=self._function)
-    def s_wait_alu(self): 
+    def s_wait_alu(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait for one or more ALU-centric counters to fall below specified values."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_alu, context=self._function)
-    def s_waitcnt_depctr(self): # Alias of s_wait_alu
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_alu, context=self._function, simm16=simm16)
+    def s_waitcnt_depctr(self, simm16: UImm16 | int): # Alias of s_wait_alu
         """[ENC_SOPP] Wait for one or more ALU-centric counters to fall below specified values."""
-        return cdna3.SOPP_none(instruction=Instructions.s_waitcnt_depctr, context=self._function)
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_waitcnt_depctr, context=self._function, simm16=simm16)
     def s_wait_idle(self): 
         """[ENC_SOPP] Wait for all activity in the wave to be complete (all dependency and memory counters at zero)."""
         return cdna3.SOPP_none(instruction=Instructions.s_wait_idle, context=self._function)
-    def s_wait_event(self): 
+    def s_wait_event(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait for an event to occur or a condition to be satisfied before continuing. The SIMM16 argument specifies which event(s) to wait on."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_event, context=self._function)
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_event, context=self._function, simm16=simm16)
     def s_trap(self, simm16: SImm16 | int): 
         """[ENC_SOPP] Enter the trap handler."""
         return cdna3.SOPP_simm16(instruction=Instructions.s_trap, context=self._function, simm16=simm16)
@@ -977,33 +977,33 @@ class RDNA4:
     def s_icache_inv(self): 
         """[ENC_SOPP] Invalidate entire first level instruction cache."""
         return cdna3.SOPP_none(instruction=Instructions.s_icache_inv, context=self._function)
-    def s_wait_loadcnt(self): 
+    def s_wait_loadcnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until LOADCNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_loadcnt, context=self._function)
-    def s_wait_storecnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_loadcnt, context=self._function, simm16=simm16)
+    def s_wait_storecnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_storecnt, context=self._function)
-    def s_wait_samplecnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt, context=self._function, simm16=simm16)
+    def s_wait_samplecnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until SAMPLECNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_samplecnt, context=self._function)
-    def s_wait_bvhcnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_samplecnt, context=self._function, simm16=simm16)
+    def s_wait_bvhcnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until BVHCNT is less than or equal to SIMM16[2:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_bvhcnt, context=self._function)
-    def s_wait_expcnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_bvhcnt, context=self._function, simm16=simm16)
+    def s_wait_expcnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until EXPCNT is less than or equal to SIMM16[2:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_expcnt, context=self._function)
-    def s_wait_dscnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_expcnt, context=self._function, simm16=simm16)
+    def s_wait_dscnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until DSCNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_dscnt, context=self._function)
-    def s_wait_kmcnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_dscnt, context=self._function, simm16=simm16)
+    def s_wait_kmcnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until KMCNT is less than or equal to SIMM16[4:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_kmcnt, context=self._function)
-    def s_wait_loadcnt_dscnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_kmcnt, context=self._function, simm16=simm16)
+    def s_wait_loadcnt_dscnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until LOADCNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_loadcnt_dscnt, context=self._function)
-    def s_wait_storecnt_dscnt(self): 
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_loadcnt_dscnt, context=self._function, simm16=simm16)
+    def s_wait_storecnt_dscnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
-        return cdna3.SOPP_none(instruction=Instructions.s_wait_storecnt_dscnt, context=self._function)
+        return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt_dscnt, context=self._function, simm16=simm16)
     def buffer_load_format_x(self, vdata, vaddr, rsrc, soffset): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
         return rdna4._impl(instruction=Instructions.buffer_load_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
@@ -6586,18 +6586,18 @@ def s_clause():
 def s_delay_alu(): 
     """[ENC_SOPP] Insert delay between dependent SALU/VALU instructions."""
     return cdna3.SOPP_none(instruction=Instructions.s_delay_alu, context=Context.get())
-def s_wait_alu(): 
+def s_wait_alu(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait for one or more ALU-centric counters to fall below specified values."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_alu, context=Context.get())
-def s_waitcnt_depctr(): # Alias of s_wait_alu
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_alu, context=Context.get(), simm16=simm16)
+def s_waitcnt_depctr(simm16: UImm16 | int): # Alias of s_wait_alu
     """[ENC_SOPP] Wait for one or more ALU-centric counters to fall below specified values."""
-    return cdna3.SOPP_none(instruction=Instructions.s_waitcnt_depctr, context=Context.get())
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_waitcnt_depctr, context=Context.get(), simm16=simm16)
 def s_wait_idle(): 
     """[ENC_SOPP] Wait for all activity in the wave to be complete (all dependency and memory counters at zero)."""
     return cdna3.SOPP_none(instruction=Instructions.s_wait_idle, context=Context.get())
-def s_wait_event(): 
+def s_wait_event(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait for an event to occur or a condition to be satisfied before continuing. The SIMM16 argument specifies which event(s) to wait on."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_event, context=Context.get())
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_event, context=Context.get(), simm16=simm16)
 def s_trap(simm16: SImm16 | int): 
     """[ENC_SOPP] Enter the trap handler."""
     return cdna3.SOPP_simm16(instruction=Instructions.s_trap, context=Context.get(), simm16=simm16)
@@ -6667,33 +6667,33 @@ def s_ttracedata_imm():
 def s_icache_inv(): 
     """[ENC_SOPP] Invalidate entire first level instruction cache."""
     return cdna3.SOPP_none(instruction=Instructions.s_icache_inv, context=Context.get())
-def s_wait_loadcnt(): 
+def s_wait_loadcnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until LOADCNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_loadcnt, context=Context.get())
-def s_wait_storecnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_loadcnt, context=Context.get(), simm16=simm16)
+def s_wait_storecnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_storecnt, context=Context.get())
-def s_wait_samplecnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt, context=Context.get(), simm16=simm16)
+def s_wait_samplecnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until SAMPLECNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_samplecnt, context=Context.get())
-def s_wait_bvhcnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_samplecnt, context=Context.get(), simm16=simm16)
+def s_wait_bvhcnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until BVHCNT is less than or equal to SIMM16[2:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_bvhcnt, context=Context.get())
-def s_wait_expcnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_bvhcnt, context=Context.get(), simm16=simm16)
+def s_wait_expcnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until EXPCNT is less than or equal to SIMM16[2:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_expcnt, context=Context.get())
-def s_wait_dscnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_expcnt, context=Context.get(), simm16=simm16)
+def s_wait_dscnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until DSCNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_dscnt, context=Context.get())
-def s_wait_kmcnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_dscnt, context=Context.get(), simm16=simm16)
+def s_wait_kmcnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until KMCNT is less than or equal to SIMM16[4:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_kmcnt, context=Context.get())
-def s_wait_loadcnt_dscnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_kmcnt, context=Context.get(), simm16=simm16)
+def s_wait_loadcnt_dscnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until LOADCNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_loadcnt_dscnt, context=Context.get())
-def s_wait_storecnt_dscnt(): 
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_loadcnt_dscnt, context=Context.get(), simm16=simm16)
+def s_wait_storecnt_dscnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
-    return cdna3.SOPP_none(instruction=Instructions.s_wait_storecnt_dscnt, context=Context.get())
+    return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt_dscnt, context=Context.get(), simm16=simm16)
 def buffer_load_format_x(vdata, vaddr, rsrc, soffset): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
     return rdna4._impl(instruction=Instructions.buffer_load_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
