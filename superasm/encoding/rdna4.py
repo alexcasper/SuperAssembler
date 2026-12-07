@@ -159,6 +159,11 @@ _VOP3_GFX12_SIBLING: dict[str, str] = {
     "v_maximumminimum_f16": "v_max3_f16", "v_minimummaximum_f16": "v_max3_f16",
     "v_maximum_f32": "v_max_f32", "v_minimum_f32": "v_max_f32",
     "v_maximum_f64": "v_max_f64", "v_minimum_f64": "v_max_f64",
+    # *_num_f*: the gfx12 renames of the IEEE-754 minNum/maxNum 3-op family
+    "v_max3_num_f32": "v_max3_f32", "v_min3_num_f32": "v_max3_f32", "v_med3_num_f32": "v_max3_f32",
+    "v_maxmin_num_f32": "v_max3_f32", "v_minmax_num_f32": "v_max3_f32",
+    "v_max3_num_f16": "v_max3_f16", "v_min3_num_f16": "v_max3_f16", "v_med3_num_f16": "v_max3_f16",
+    "v_maxmin_num_f16": "v_max3_f16", "v_minmax_num_f16": "v_max3_f16",
 }
 
 
@@ -175,6 +180,14 @@ _VOP3_GFX12_CUSTOM = {
     "v_maximum_f16": (_vop3_2src_f16_opsel, "v_maximum_f16"),
     "v_minimum_f16": (_vop3_2src_f16_opsel, "v_minimum_f16"),
 }
+# 2-src *_num: the VOP2 form exists; the VOP3 form is emitted as <name>_e64.
+# The f16 e64 forms are VOP2-promoted and take no op_sel in llvm-mc's fake16
+# mode ("not a valid operand"), so they use the clamp+omod v_max_f16 shape.
+for _n, _sib in (("v_max_num_f16", "v_max_f16"), ("v_min_num_f16", "v_max_f16"),
+                 ("v_max_num_f32", "v_max_f32"), ("v_min_num_f32", "v_max_f32"),
+                 ("v_max_num_f64", "v_max_f64"), ("v_min_num_f64", "v_max_f64")):
+    _VOP3_GFX12_CUSTOM[_n] = (cdna3.VOP3(instruction=_sib)[0], f"{_n}_e64")
+del _n, _sib
 
 
 def VOP3(instruction: str):

@@ -218,5 +218,46 @@ def test_rdna4_g1_ieee_maximum_minimum():
     ])
 
 
+# gfx12-new family 2: *_num_f* (3-op minNum/maxNum family).
+def test_rdna4_g2_num_family():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_max3_num_f32(v(5), neg(v(1)), abs(v(2)), s(3), clamp=1)
+        I.v_min3_num_f32(v(5), v(1), v(2), v(3), mul=2)
+        I.v_med3_num_f32(v(5), v(1), v(2), s(3))
+        I.v_maxmin_num_f32(v(5), v(1), v(2), v(3), div=2)
+        I.v_minmax_num_f32(v(5), v(1), v(2), v(3))
+        I.v_max3_num_f16(v(5), v(1), v(2), v(3), op_sel=[1, 1, 1, 1])
+        I.v_min3_num_f16(v(5), v(1), v(2), v(3), clamp=1)
+        I.v_med3_num_f16(v(5), neg(v(1)), v(2), v(3))
+        I.v_maxmin_num_f16(v(5), v(1), v(2), s(3), mul=2)
+        I.v_minmax_num_f16(v(5), v(1), v(2), v(3), op_sel=[0, 0, 0, 1])
+        I.v_max_num_f32_e64(v(5), s(1), s(2), clamp=1)
+        I.v_min_num_f32_e64(v(5), neg(v(1)), v(2), mul=2)
+        I.v_max_num_f16_e64(v(5), v(1), v(2), mul=2)
+        I.v_min_num_f16_e64(v(5), v(1), s(2), clamp=1)
+        I.v_max_num_f64_e64([v(6), v(7)], [v(2), v(3)], [v(4), v(5)], div=2)
+        I.v_min_num_f64_e64([v(6), v(7)], [v(2), v(3)], [v(4), v(5)])
+    _check(body, [
+        "v_max_num_f32_e64 v5, s1, s2 clamp",
+        "v_min_num_f32_e64 v5, neg(v1), v2 mul:2",
+        "v_max_num_f16_e64 v5, v1, v2 mul:2",
+        "v_min_num_f16_e64 v5, v1, s2 clamp",
+        "v_max_num_f64_e64 v[6:7], v[2:3], v[4:5] div:2",
+        "v_min_num_f64_e64 v[6:7], v[2:3], v[4:5]",
+        "v_max3_num_f32 v5, neg(v1), abs(v2), s3 clamp",
+        "v_min3_num_f32 v5, v1, v2, v3 mul:2",
+        "v_med3_num_f32 v5, v1, v2, s3",
+        "v_maxmin_num_f32 v5, v1, v2, v3 div:2",
+        "v_minmax_num_f32 v5, v1, v2, v3",
+        "v_max3_num_f16 v5, v1, v2, v3 op_sel:[1, 1, 1, 1]",
+        "v_min3_num_f16 v5, v1, v2, v3 clamp",
+        "v_med3_num_f16 v5, neg(v1), v2, v3",
+        "v_maxmin_num_f16 v5, v1, v2, s3 mul:2",
+        "v_minmax_num_f16 v5, v1, v2, v3 op_sel:[0, 0, 0, 1]",
+    ])
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
