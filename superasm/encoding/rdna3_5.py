@@ -276,7 +276,26 @@ def _vop3_dot2_16(instruction: str, context: Function, vdst: VReg, src0: cdna3.V
     return vdst
 
 
+# v_permlane16_b32 / v_permlanex16_b32: vdst, src0(VGPR), src1, src2, where
+# src1/src2 are SGPRs or constants forming the 64-bit lane-select pattern.
+# Per the RDNA3.5/RDNA4 ISA, OPSEL is overloaded for V_PERMLANE*:
+# OPSEL[0] = FI (fetch inactive) and OPSEL[1] = BOUND_CTRL. The other bits
+# are reserved, and ABS/NEG/OMOD must be zero. They are exposed as named fi /
+# bound_ctrl and emitted in llvm's op_sel:[fi,bound_ctrl] syntax. llvm-mc
+# encodes op_sel:[1,0] as OPSEL bit 0.
+def _vop3_permlane16(instruction: str, context: Function, vdst: VReg, src0: VReg,
+                     src1: SReg | InlineConstValue | int, src2: SReg | InlineConstValue | int,
+                     fi: int | None = None, bound_ctrl: int | None = None) -> VReg:
+    assert isinstance(src0, VReg), f"{instruction}: src0 must be a VGPR"
+    assert not isinstance(src1, VReg) and not isinstance(src2, VReg), f"{instruction}: src1/src2 must be SGPR or constant"
+    op_sel = None if not (fi or bound_ctrl) else [1 if fi else 0, 1 if bound_ctrl else 0]
+    context.add_inst(instruction, vdst, src0, to_opr(src1), to_opr(src2), to_opsel_mod(op_sel=op_sel, check_cnt=2))
+    return vdst
+
+
 _VOP3_GFX11_CUSTOM = {
+    "v_permlane16_b32": (_vop3_permlane16, "v_permlane16_b32"),
+    "v_permlanex16_b32": (_vop3_permlane16, "v_permlanex16_b32"),
     "v_cndmask_b32": (_vop3_cndmask, "v_cndmask_b32_e64"),
     "v_cndmask_b16": (_vop3_cndmask, "v_cndmask_b16"),
     "v_dot2_f16_f16": (_vop3_dot2_16, "v_dot2_f16_f16"),
