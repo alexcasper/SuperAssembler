@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdn
 
 from superasm.asmfile import AsmFile  # noqa: E402
 from superasm.gen.rdna4_isa import RDNA4, Function, kernel  # noqa: E402
-from superasm.operands import NULL  # noqa: E402
+from superasm.operands import NULL, OFF  # noqa: E402
 from superasm.regs import SReg, VReg, VccLo, abs, neg  # noqa: E402
 
 VCC_LO = VccLo()
@@ -139,6 +139,46 @@ def test_rdna4_a_gfx12_waits_take_simm16():
         "s_wait_expcnt 0", "s_wait_dscnt 0", "s_wait_kmcnt 0", "s_wait_loadcnt_dscnt 0",
         "s_wait_storecnt_dscnt 0", "s_wait_alu 0", "s_wait_loadcnt 4660", "s_wait_event 12609",
     ])
+
+
+# gfx12 table-driven memory emitters resolve at call time (they raised
+# AttributeError on `rdna4._impl` before). Modifier-free forms only: see the
+# next test.
+def _vr(a, n):
+    return [VReg(a + i) for i in range(n)]
+
+
+def _sr(a, n):
+    return [SReg(a + i) for i in range(n)]
+
+
+def test_rdna4_memory_emitters_resolve():
+    def body(I):
+        I.buffer_load_b128(_vr(0, 4), OFF, _sr(0, 4), SReg(5))
+        I.buffer_load_b32(VReg(4), OFF, _sr(0, 4), SReg(5))
+        I.buffer_store_b32(VReg(4), OFF, _sr(0, 4), SReg(5))
+        I.global_load_b128(_vr(0, 4), _vr(4, 2), OFF)
+        I.global_store_b32(_vr(4, 2), VReg(0), OFF)
+        I.ds_load_b32(VReg(0), VReg(1))
+        I.ds_store_b32(VReg(1), VReg(0))
+        I._function.set_lds_size(64)  # the finalizer requires an LDS allocation when DS ops are used
+    _check(body, [
+        "buffer_load_b128 v[0:3], off, s[0:3], s5",
+        "buffer_load_b32 v4, off, s[0:3], s5",
+        "buffer_store_b32 v4, off, s[0:3], s5",
+        "global_load_b128 v[0:3], v[4:5], off",
+        "global_store_b32 v[4:5], v0, off",
+        "ds_load_b32 v0, v1",
+        "ds_store_b32 v1, v0",
+    ])
+
+
+def test_rdna4_memory_modifiers_still_missing():
+    # Open gap (the gfx12 analogue of rec's E1/E2): offen/idxen, offset:, th:, scope:
+    # are not in the generated signatures. Pinned so that closing the gap flips this test.
+    import inspect
+    params = inspect.signature(RDNA4.buffer_load_b128).parameters
+    assert not ({"offen", "offset", "th", "scope"} & set(params))
 
 
 if __name__ == "__main__":

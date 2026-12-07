@@ -16,7 +16,8 @@
 from types import FunctionType
 
 from ..function import Function
-from ..regs import UImm16, to_uimm16
+from ..operands import Opr
+from ..regs import UImm16, to_opr, to_uimm16
 from ..gen.rdna4_vfields import RDNA4_V_FIELDS
 from . import cdna3, rdna3_5
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
@@ -75,13 +76,29 @@ def VOPDXY(instruction: str) -> tuple[None, str]:
 # instruction names, so the emitter is a straight positional pass-through.
 
 def _make_mem_impl(fields):
+    """One emitter per distinct operand-field tuple, registered on this module
+    under a deterministic name. The generated facade calls
+    `rdna4.<py_func.__name__>`. Before this, every impl was named `_impl` and
+    lived only in a throwaway exec namespace, so all ~948 table-driven memory
+    methods raised AttributeError when called. Operands go through to_opr, so
+    VGPR/SGPR tuples and OFF/NULL emit their asm syntax."""
+    name = "_vmem_" + "_".join(fields)
+    impl = globals().get(name)
+    if impl is not None:
+        return impl
     args = ", ".join(fields)
-    src = f"def _impl(instruction, context, {args}):\n    context.add_inst(instruction, {args})\n"
+    conv = ", ".join(f"_opr({f})" for f in fields)
+    src = f"def {name}(instruction, context, {args}):\n    context.add_inst(instruction, {conv})\n"
     ns: dict = {}
-    exec(src, {"Function": Function}, ns)
-    impl = ns["_impl"]
-    impl.__module__ = "superasm.encoding.rdna4"
+    exec(src, {"Function": Function, "_opr": _opr}, ns)
+    impl = ns[name]
+    impl.__module__ = __name__
+    globals()[name] = impl
     return impl
+
+
+def _opr(op):
+    return op if op is None or isinstance(op, Opr) else to_opr(op)
 
 
 def _v_selector(encoding_name: str):
@@ -91,6 +108,12 @@ def _v_selector(encoding_name: str):
             return None, instruction
         return _make_mem_impl(fields), instruction
     return sel
+
+
+# Register every emitter at import time so the generated facade resolves them.
+for _fields in sorted(set(RDNA4_V_FIELDS.values())):
+    _make_mem_impl(_fields)
+del _fields
 
 
 VBUFFER = _v_selector("ENC_VBUFFER")
