@@ -250,10 +250,44 @@ _VOP3_GFX11_SIBLING: dict[str, str] = {
     "v_fma_dx9_zero_f32": "v_fma_f32", "v_mullit_f32": "v_fma_f32",
     "v_cvt_pk_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_u16_f32": "v_cvt_pknorm_u16_f32",
     "v_cvt_pk_norm_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_norm_u16_f32": "v_cvt_pknorm_u16_f32",
+    # D3: 16-bit (fake16 register syntax, the gfx1150 llvm-mc default)
+    "v_add_nc_i16": "v_add_i16", "v_sub_nc_i16": "v_add_i16",
+    "v_add_nc_u16": "v_add_i16", "v_sub_nc_u16": "v_add_i16",   # op_sel + clamp shape (llvm-mc accepts op_sel on all four)
+    "v_and_b16": "v_and_b32", "v_or_b16": "v_and_b32", "v_xor_b16": "v_and_b32",  # no op_sel (llvm-mc: "not a valid operand")
+    "v_maxmin_f16": "v_max3_f16", "v_minmax_f16": "v_max3_f16",
+    "v_cvt_pk_norm_i16_f16": "v_cvt_pknorm_i16_f16", "v_cvt_pk_norm_u16_f16": "v_cvt_pknorm_u16_f16",
+}
+
+
+# v_cndmask_b32 (VOP3 form) / v_cndmask_b16: vdst, src0, src1, src2 (lane mask).
+# The CDNA3 encoder asserts a wave64 SGPR-pair mask, which is the same root
+# cause as gap C. In wave32 (gfx1150 native) the mask is one SGPR or vcc_lo.
+def _vop3_cndmask(instruction: str, context: Function, vdst: VReg, src0: cdna3.VOP3_SRC32_d578c4,
+                  src1: cdna3.VOP3_SRC32_d578c4, src2: SReg | VccLo | Sequence[SReg] | Vcc) -> VReg:
+    context.add_inst(instruction, vdst, to_opr(src0), to_opr(src1), _carry(src2))
+    return vdst
+
+
+# v_dot2_f16_f16 / v_dot2_bf16_bf16: vdst, src0(pk), src1(pk), src2, op_sel[4].
+# No sibling shape fits: llvm-mc rejects clamp/omod on these.
+def _vop3_dot2_16(instruction: str, context: Function, vdst: VReg, src0: cdna3.VOP3_SRC32_d578c4,
+                  src1: cdna3.VOP3_SRC32_d578c4, src2: cdna3.VOP3_SRC32_d578c4, op_sel: OpSel | None = None) -> VReg:
+    context.add_inst(instruction, vdst, to_opr(src0), to_opr(src1), to_opr(src2), to_opsel_mod(op_sel=op_sel, check_cnt=4))
+    return vdst
+
+
+_VOP3_GFX11_CUSTOM = {
+    "v_cndmask_b32": (_vop3_cndmask, "v_cndmask_b32_e64"),
+    "v_cndmask_b16": (_vop3_cndmask, "v_cndmask_b16"),
+    "v_dot2_f16_f16": (_vop3_dot2_16, "v_dot2_f16_f16"),
+    "v_dot2_bf16_bf16": (_vop3_dot2_16, "v_dot2_bf16_bf16"),
 }
 
 
 def VOP3(instruction: str):
+    custom = _VOP3_GFX11_CUSTOM.get(instruction)
+    if custom is not None:
+        return custom
     sibling = _VOP3_GFX11_SIBLING.get(instruction)
     if sibling is not None:
         py_func, _ = cdna3.VOP3(instruction=sibling)

@@ -232,5 +232,56 @@ def test_class_d2_f32():
     ])
 
 
+# D3: 16-bit VALU (fake16 syntax) + v_dot2_{f16,bf16} + wave32 v_cndmask lane mask.
+def test_class_d3_16bit():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_add_nc_i16(v(5), v(1), v(2), op_sel=[1, 0, 0], clamp=1)
+        I.v_add_nc_u16(v(5), v(1), v(2), clamp=1)
+        I.v_sub_nc_i16(v(5), v(1), v(2))
+        I.v_sub_nc_u16(v(5), v(1), v(2), op_sel=[0, 0, 1])
+        I.v_and_b16(v(5), v(1), v(2))
+        I.v_or_b16(v(5), v(1), s(2))
+        I.v_xor_b16(v(5), v(1), 3)
+        I.v_maxmin_f16(v(5), v(1), v(2), v(3), op_sel=[1, 0, 0, 0], clamp=1)
+        I.v_minmax_f16(v(5), neg(v(1)), v(2), v(3), mul=2)
+        I.v_cvt_pk_norm_i16_f16(v(5), v(1), v(2), op_sel=[1, 0, 0])
+        I.v_cvt_pk_norm_u16_f16(v(5), neg(v(1)), v(2))
+        I.v_dot2_f16_f16(v(5), v(1), v(2), v(3))
+        I.v_dot2_f16_f16(v(5), neg(v(1)), v(2), v(3), op_sel=[0, 0, 1, 1])
+        I.v_dot2_bf16_bf16(v(5), v(1), v(2), s(3), op_sel=[0, 0, 0, 1])
+        I.v_cndmask_b16(v(5), v(1), v(2), s(3))
+        I.v_cndmask_b16(v(5), neg(v(1)), abs(v(2)), VCC_LO)
+        I.v_cndmask_b32_e64(v(5), v(1), v(2), s(3))
+        I.v_cndmask_b32_e64(v(5), v(1), 0, [s(4)])
+    _check(body, [
+        "v_add_nc_i16 v5, v1, v2 op_sel:[1, 0, 0] clamp",
+        "v_add_nc_u16 v5, v1, v2 clamp",
+        "v_sub_nc_i16 v5, v1, v2",
+        "v_sub_nc_u16 v5, v1, v2 op_sel:[0, 0, 1]",
+        "v_and_b16 v5, v1, v2",
+        "v_or_b16 v5, v1, s2",
+        "v_xor_b16 v5, v1, 0x3",
+        "v_maxmin_f16 v5, v1, v2, v3 op_sel:[1, 0, 0, 0] clamp",
+        "v_minmax_f16 v5, neg(v1), v2, v3 mul:2",
+        "v_cvt_pk_norm_i16_f16 v5, v1, v2 op_sel:[1, 0, 0]",
+        "v_cvt_pk_norm_u16_f16 v5, neg(v1), v2",
+        "v_dot2_f16_f16 v5, v1, v2, v3",
+        "v_dot2_f16_f16 v5, neg(v1), v2, v3 op_sel:[0, 0, 1, 1]",
+        "v_dot2_bf16_bf16 v5, v1, v2, s3 op_sel:[0, 0, 0, 1]",
+        "v_cndmask_b16 v5, v1, v2, s3",
+        "v_cndmask_b16 v5, neg(v1), abs(v2), vcc_lo",
+        "v_cndmask_b32_e64 v5, v1, v2, s3",
+        "v_cndmask_b32_e64 v5, v1, 0x0, s4",
+    ])
+
+
+def test_class_d3_dot2_has_no_clamp():
+    # llvm-mc gfx1150 rejects clamp on v_dot2_f16_f16, so it is absent from the signature.
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_dot2_f16_f16(VReg(5), VReg(1), VReg(2), VReg(3), clamp=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
