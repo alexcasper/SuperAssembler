@@ -1285,12 +1285,15 @@ class Instructions(StrEnum):
     v_xnor_b32_dpp = "v_xnor_b32_dpp" #VOP2_VOP_DPP16
     v_xnor_b32 = "v_xnor_b32" #VOP2_INST_LITERAL
     v_add_co_ci_u32_e64_dpp = "v_add_co_ci_u32_e64_dpp" #VOP3_SDST_ENC_VOP_DPP8
+    v_add_co_ci_u32_e64 = "v_add_co_ci_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
     v_add_co_ci_u32_dpp = "v_add_co_ci_u32_dpp" #VOP2_VOP_DPP16
     v_add_co_ci_u32 = "v_add_co_ci_u32" #VOP2_INST_LITERAL
     v_sub_co_ci_u32_e64_dpp = "v_sub_co_ci_u32_e64_dpp" #VOP3_SDST_ENC_VOP_DPP8
+    v_sub_co_ci_u32_e64 = "v_sub_co_ci_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
     v_sub_co_ci_u32_dpp = "v_sub_co_ci_u32_dpp" #VOP2_VOP_DPP16
     v_sub_co_ci_u32 = "v_sub_co_ci_u32" #VOP2_INST_LITERAL
     v_subrev_co_ci_u32_e64_dpp = "v_subrev_co_ci_u32_e64_dpp" #VOP3_SDST_ENC_VOP_DPP8
+    v_subrev_co_ci_u32_e64 = "v_subrev_co_ci_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
     v_subrev_co_ci_u32_dpp = "v_subrev_co_ci_u32_dpp" #VOP2_VOP_DPP16
     v_subrev_co_ci_u32 = "v_subrev_co_ci_u32" #VOP2_INST_LITERAL
     v_add_nc_u32_e64_dpp = "v_add_nc_u32_e64_dpp" #VOP3_VOP_DPP8

@@ -24,7 +24,7 @@ from .cdna3 import (
 )
 from ..function import Function
 from ..operands import Mod, Null
-from ..regs import UImm16, VReg, Vcc, to_opr, to_uimm16
+from ..regs import SReg, UImm16, VReg, Vcc, VccLo, assert_if_length, assert_length, to_opr, to_uimm16
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -231,7 +231,59 @@ SMEM = _tolerant(cdna3.SMEM)
 VOP1 = _tolerant(cdna3.VOP1)
 VOP2_BASE = _tolerant(cdna3.ENC_VOP2_INST_LITERAL)
 VOP3 = _tolerant(cdna3.VOP3)
-VOP3_SDST = _tolerant(cdna3.VOP3_SDST)
+VOP3_SDST_CDNA3 = _tolerant(cdna3.VOP3_SDST)
+
+
+# gfx11 carry-out/borrow SDST family, wave-agnostic. The CDNA3 encoders
+# assert a 64-bit (wave64) sdst. gfx1150 runs natively in wave32, where llvm-mc
+# requires a single SGPR / vcc_lo / null and rejects s[N:N+1] ("invalid
+# operand"). We accept one register for wave32 or a pair/vcc for wave64.
+# The assembler checks the choice against the kernel's wave size.
+def _carry(sdst):
+    if isinstance(sdst, (list, tuple)):
+        assert len(sdst) in (1, 2), f"carry sdst must be 1 (wave32) or 2 (wave64) SGPRs, got {len(sdst)}"
+        return to_opr(sdst[0]) if len(sdst) == 1 else to_opr(sdst)
+    return to_opr(sdst)
+
+
+# v_add_co_u32 / v_sub_co_u32 / v_subrev_co_u32 (VOP3-only on gfx11):
+#   vdst, sdst(carry-out), src0, src1 [clamp]
+def _vop3_sdst_co(instruction: str, context: Function, vdst: VReg, sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                  src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4, clamp: int | None = None):
+    context.add_inst(instruction, vdst, _carry(sdst), to_opr(src0), to_opr(src1), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+# v_add_co_ci_u32_e64 / v_sub_co_ci_u32_e64 / v_subrev_co_ci_u32_e64 (gfx9 v_addc_co_u32):
+#   vdst, sdst(carry-out), src0, src1, src2(carry-in) [clamp]
+# This is the hi half of a 64-bit add with explicit carry registers. The VOP2
+# form v_add_co_ci_u32 (implicit vcc_lo) was already generated.
+def _vop3_sdst_co_ci(instruction: str, context: Function, vdst: VReg, sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                     src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4,
+                     src2: SReg | VccLo | Sequence[SReg] | Vcc, clamp: int | None = None):
+    context.add_inst(instruction, vdst, _carry(sdst), to_opr(src0), to_opr(src1), _carry(src2), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+# v_mad_u64_u32 / v_mad_i64_i32: vdst[2], sdst, src0, src1, src2[2] [clamp]
+def _vop3_sdst_mad64(instruction: str, context: Function, vdst: Sequence[VReg], sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                     src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4,
+                     src2: cdna3.VOP3_SRC64_f73668, clamp: int | None = None):
+    assert_length(vdst, 2)
+    assert_if_length(src2, 2)
+    context.add_inst(instruction, to_opr(vdst), _carry(sdst), to_opr(src0), to_opr(src1), to_opr(src2), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+def VOP3_SDST(instruction: str):
+    match instruction:
+        case "v_add_co_u32" | "v_sub_co_u32" | "v_subrev_co_u32":
+            return _vop3_sdst_co, f"{instruction}_e64"
+        case "v_add_co_ci_u32" | "v_sub_co_ci_u32" | "v_subrev_co_ci_u32":
+            return _vop3_sdst_co_ci, f"{instruction}_e64"
+        case "v_mad_u64_u32" | "v_mad_i64_i32":
+            return _vop3_sdst_mad64, instruction
+    return VOP3_SDST_CDNA3(instruction)
 VOP3P = _tolerant(cdna3.VOP3P)
 VOPC = _tolerant(cdna3.VOPC)
 MUBUF = _tolerant(cdna3.MUBUF)

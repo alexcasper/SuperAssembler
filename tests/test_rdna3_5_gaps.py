@@ -24,7 +24,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdn
 from superasm.asmfile import AsmFile  # noqa: E402
 from superasm.gen.rdna3_5_isa import RDNA3_5, Function, kernel  # noqa: E402
 from superasm.operands import NULL  # noqa: E402
-from superasm.regs import SReg, VReg  # noqa: E402
+from superasm.regs import SReg, VReg, VccLo  # noqa: E402
+
+VCC_LO = VccLo()
 
 from int8_dot4 import gfx11_finalize  # noqa: E402
 
@@ -92,6 +94,42 @@ def test_gap_a_sopk_split_waitcnt_rejects_sgpr_sdst():
     # llvm-mc gfx11: "src0 must be null" -- the facade refuses it up front.
     with pytest.raises(AssertionError):
         _emit(lambda I: I.s_waitcnt_vscnt(SReg(4), 0))
+
+
+# Gap C: carry-out SDST family in wave32 (gfx1150 native). The CDNA3 encoders
+# asserted a 64-bit sdst, which wave32 llvm-mc rejects. Covers the 64-bit
+# address-add pair (v_add_co_u32 + v_add_co_ci_u32_e64) and v_mad_u64_u32.
+def test_gap_c_carry_sdst_wave32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_add_co_u32_e64(v(0), VCC_LO, v(2), v(4))            # lo half, carry -> vcc_lo
+        I.v_add_co_ci_u32(v(1), v(3), v(5))                     # hi half, VOP2 implicit vcc_lo
+        I.v_add_co_u32_e64(v(6), s(10), v(2), v(4))             # lo half, carry -> s10
+        I.v_add_co_ci_u32_e64(v(7), NULL, v(3), v(5), s(10))    # hi half, explicit carry-in
+        I.v_sub_co_u32_e64(v(8), s(11), v(2), v(4))
+        I.v_subrev_co_u32_e64(v(9), [s(12)], v(2), v(4))        # 1-element list == wave32 SGPR
+        I.v_sub_co_ci_u32_e64(v(10), s(13), v(3), v(5), s(11))
+        I.v_mad_u64_u32([v(12), v(13)], NULL, v(2), v(4), [v(14), v(15)])
+        I.v_mad_i64_i32([v(16), v(17)], s(14), v(2), v(4), [v(14), v(15)])
+    _check(body, [
+        "v_add_co_u32_e64 v0, vcc_lo, v2, v4",
+        "v_add_co_ci_u32 v1, v3, v5",
+        "v_add_co_u32_e64 v6, s10, v2, v4",
+        "v_add_co_ci_u32_e64 v7, null, v3, v5, s10",
+        "v_sub_co_u32_e64 v8, s11, v2, v4",
+        "v_subrev_co_u32_e64 v9, s12, v2, v4",
+        "v_sub_co_ci_u32_e64 v10, s13, v3, v5, s11",
+        "v_mad_u64_u32 v[12:13], null, v2, v4, v[14:15]",
+        "v_mad_i64_i32 v[16:17], s14, v2, v4, v[14:15]",
+    ])
+
+
+def test_gap_c_carry_sdst_wave64_text():
+    # Wave64 carry pairs are still expressible (emit-only: the gfx1150 llvm-mc
+    # accept check runs in wave32 and would correctly reject them).
+    asm = _emit(lambda I: I.v_add_co_u32_e64(VReg(0), [SReg(6), SReg(7)], VReg(1), VReg(2)))
+    assert "v_add_co_u32_e64 v0, s[6:7], v1, v2" in [ln.strip() for ln in asm.splitlines()]
 
 
 if __name__ == "__main__":
