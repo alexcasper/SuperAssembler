@@ -34,8 +34,55 @@ def _not_impl(instruction: str) -> tuple[None, str]:
     return None, instruction
 
 
-def ENC_VINTERP(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): V_INTERP_P2_F32 / V_INTERP_P10_F32 / V_INTERP_P2_F16 ...
+# gfx11 VINTERP: v_interp_{p10,p2}[_rtz]_{f32,f16_f32} vdst, src0, src1, src2
+# Source: RDNA3.5 ISA 15.4.1 (fields) and 12.3 Table 58 (semantics).
+# - SRC0/1/2 are VGPR arguments (Table 58). llvm-mc rejects SGPRs and constants.
+# - NEG is 3 bits, one per source, given as neg(vN) on the operand. The format
+#   has NO ABS field. llvm-mc 20 accepts |vN| but silently drops it (the
+#   encoding is byte-identical to the plain form), so the facade refuses abs().
+# - wait_exp: WAITEXP[10:8], 0-7. This is the built-in "s_waitcnt EXPcnt <= N"
+#   for data produced by LDS_PARAM_LOAD.
+# - op_sel[4] ([src0,src1,src2,dst] high-half select) only on the f16 forms,
+#   and must be 0 otherwise (ISA). clamp = clamp to [0, 1.0].
+# Hazards (ISA 12.2/12.3, NOT enforced here): consumers of LDS_PARAM_LOAD /
+# LDS_DIRECT_LOAD results must wait on EXPcnt (wait_exp, or s_waitcnt
+# expcnt). Mixed exports and LDS-direct/param loads from one wave may complete
+# out of order (both use EXPcnt). VINTERP takes no DPP.
+class WaitExpMod(Mod):
+    def __init__(self, n: int) -> None:
+        assert 0 <= n <= 7, "wait_exp is 3 bits (0-7)"
+        super().__init__(f"wait_exp:{n}")
+
+
+def _vinterp_srcs(instruction: str, *srcs):
+    for x in srcs:
+        assert isinstance(x, VReg), f"{instruction}: VINTERP sources must be VGPRs (neg(v) allowed)"
+        assert type(x).__name__ != "VRegAbs", f"{instruction}: VINTERP has no ABS field (llvm-mc would silently drop it)"
+
+
+def _vinterp_f32(instruction: str, context: Function, vdst: VReg, src0: VReg, src1: VReg, src2: VReg,
+                 wait_exp: int | None = None, clamp: int | None = None) -> VReg:
+    _vinterp_srcs(instruction, src0, src1, src2)
+    # llvm-mc 20 requires the order: clamp, op_sel, wait_exp
+    context.add_inst(instruction, vdst, src0, src1, src2,
+                     to_clamp_mod(clamp), WaitExpMod(wait_exp) if wait_exp is not None else None)
+    return vdst
+
+
+def _vinterp_f16(instruction: str, context: Function, vdst: VReg, src0: VReg, src1: VReg, src2: VReg,
+                 op_sel: OpSel | None = None, wait_exp: int | None = None, clamp: int | None = None) -> VReg:
+    _vinterp_srcs(instruction, src0, src1, src2)
+    context.add_inst(instruction, vdst, src0, src1, src2, to_clamp_mod(clamp), to_opsel_mod(op_sel=op_sel, check_cnt=4),
+                     WaitExpMod(wait_exp) if wait_exp is not None else None)
+    return vdst
+
+
+def ENC_VINTERP(instruction: str):
+    match instruction:
+        case "v_interp_p10_f32" | "v_interp_p2_f32":
+            return _vinterp_f32, instruction
+        case "v_interp_p10_f16_f32" | "v_interp_p2_f16_f32" | "v_interp_p10_rtz_f16_f32" | "v_interp_p2_rtz_f16_f32":
+            return _vinterp_f16, instruction
     return _not_impl(instruction)
 
 

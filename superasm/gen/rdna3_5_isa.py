@@ -2638,6 +2638,27 @@ class RDNA3_5:
     def s_barrier(self): 
         """[ENC_SOPP] Synchronize waves within a threadgroup."""
         return cdna3.SOPP_none(instruction=Instructions.s_barrier, context=self._function)
+    def v_interp_p10_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given the P10 parameter of an attribute, the I coordinate and the P0 parameter as single-precision float inputs, compute the first part of parameter interpolation and store the intermediate result into a vector register. Use V_INTERP_P2_F32 to complete the operation."""
+        return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p10_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p2_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given the P20 parameter of an attribute, the J coordinate and the result of a prior V_INTERP_P10_F32 instruction as single-precision float inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+        return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p2_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p2_new_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): # Alias of v_interp_p2_f32
+        """[ENC_VINTERP] Given the P20 parameter of an attribute, the J coordinate and the result of a prior V_INTERP_P10_F32 instruction as single-precision float inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+        return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p2_new_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p10_f16_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given a half-precision float P10 parameter of an attribute, a single-precision float I coordinate and a half-precision float P0 parameter as inputs, compute the first part of parameter interpolation and store the intermediate result in single-precision float format into a vector register. Use V_INTERP_P2_F16_F32 to complete the operation."""
+        return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p10_f16_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p2_f16_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given a half-precision float P20 parameter of an attribute, a single-precision float J coordinate and the result of a prior V_INTERP_P10_F16_F32 instruction as inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+        return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p2_f16_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p10_rtz_f16_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given a half-precision float P10 parameter of an attribute, a single-precision float I coordinate and a half-precision float P0 parameter as inputs, compute the first part of parameter interpolation using round toward zero semantics and store the intermediate result in single-precision float format into a vector register. Use V_INTERP_P2_RTZ_F16_F32 to complete the operation."""
+        return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p10_rtz_f16_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+    def v_interp_p2_rtz_f16_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+        """[ENC_VINTERP] Given a half-precision float P20 parameter of an attribute, a single-precision float J coordinate and the result of a prior V_INTERP_P10_RTZ_F16_F32 instruction as inputs, compute the second part of parameter interpolation using round toward zero semantics and store the final result into a vector register."""
+        return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p2_rtz_f16_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
     def v_nop_e64(self): # Alias of v_nop
         """[ENC_VOP3] Do nothing."""
         return cdna3.VOP3_none(instruction=Instructions.v_nop_e64, context=self._function)
@@ -9474,6 +9495,27 @@ def s_icache_inv():
 def s_barrier(): 
     """[ENC_SOPP] Synchronize waves within a threadgroup."""
     return cdna3.SOPP_none(instruction=Instructions.s_barrier, context=Context.get())
+def v_interp_p10_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given the P10 parameter of an attribute, the I coordinate and the P0 parameter as single-precision float inputs, compute the first part of parameter interpolation and store the intermediate result into a vector register. Use V_INTERP_P2_F32 to complete the operation."""
+    return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p10_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p2_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given the P20 parameter of an attribute, the J coordinate and the result of a prior V_INTERP_P10_F32 instruction as single-precision float inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+    return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p2_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p2_new_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): # Alias of v_interp_p2_f32
+    """[ENC_VINTERP] Given the P20 parameter of an attribute, the J coordinate and the result of a prior V_INTERP_P10_F32 instruction as single-precision float inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+    return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p2_new_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p10_f16_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given a half-precision float P10 parameter of an attribute, a single-precision float I coordinate and a half-precision float P0 parameter as inputs, compute the first part of parameter interpolation and store the intermediate result in single-precision float format into a vector register. Use V_INTERP_P2_F16_F32 to complete the operation."""
+    return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p10_f16_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p2_f16_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given a half-precision float P20 parameter of an attribute, a single-precision float J coordinate and the result of a prior V_INTERP_P10_F16_F32 instruction as inputs, compute the second part of parameter interpolation and store the final result into a vector register."""
+    return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p2_f16_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p10_rtz_f16_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given a half-precision float P10 parameter of an attribute, a single-precision float I coordinate and a half-precision float P0 parameter as inputs, compute the first part of parameter interpolation using round toward zero semantics and store the intermediate result in single-precision float format into a vector register. Use V_INTERP_P2_RTZ_F16_F32 to complete the operation."""
+    return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p10_rtz_f16_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
+def v_interp_p2_rtz_f16_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, op_sel: list[int] | None = None, wait_exp: int | None = None, clamp: int | None = None): 
+    """[ENC_VINTERP] Given a half-precision float P20 parameter of an attribute, a single-precision float J coordinate and the result of a prior V_INTERP_P10_RTZ_F16_F32 instruction as inputs, compute the second part of parameter interpolation using round toward zero semantics and store the final result into a vector register."""
+    return rdna3_5._vinterp_f16(instruction=Instructions.v_interp_p2_rtz_f16_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, op_sel=op_sel, wait_exp=wait_exp, clamp=clamp)
 def v_nop_e64(): # Alias of v_nop
     """[ENC_VOP3] Do nothing."""
     return cdna3.VOP3_none(instruction=Instructions.v_nop_e64, context=Context.get())
