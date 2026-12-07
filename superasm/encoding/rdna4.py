@@ -17,7 +17,7 @@ from types import FunctionType
 
 from ..function import Function
 from ..operands import Opr
-from ..regs import UImm16, to_opr, to_uimm16
+from ..regs import UImm16, VReg, to_opr, to_uimm16
 from ..gen.rdna4_vfields import RDNA4_V_FIELDS
 from . import cdna3, rdna3_5
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
@@ -148,6 +148,46 @@ def SOPP(instruction: str):
     return rdna3_5.SOPP(instruction)
 
 
+# gfx12-new VOP3 families. Each binds to the CDNA3 encoder of a same-shaped
+# gfx9 sibling. Modifier legality was checked per op with llvm-mc
+# -mcpu=gfx1201: clamp and omod on all of them, op_sel only on the f16 forms.
+_VOP3_GFX12_SIBLING: dict[str, str] = {
+    # IEEE-754-2019 maximum/minimum (NaN-propagating; gfx12-new)
+    "v_maximum3_f32": "v_max3_f32", "v_minimum3_f32": "v_max3_f32",
+    "v_maximumminimum_f32": "v_max3_f32", "v_minimummaximum_f32": "v_max3_f32",
+    "v_maximum3_f16": "v_max3_f16", "v_minimum3_f16": "v_max3_f16",
+    "v_maximumminimum_f16": "v_max3_f16", "v_minimummaximum_f16": "v_max3_f16",
+    "v_maximum_f32": "v_max_f32", "v_minimum_f32": "v_max_f32",
+    "v_maximum_f64": "v_max_f64", "v_minimum_f64": "v_max_f64",
+}
+
+
+# 2-src f16 with op_sel[3] + clamp + omod. No CDNA3 sibling has this shape.
+def _vop3_2src_f16_opsel(instruction: str, context: Function, vdst: VReg, src0: cdna3.VOP3_SRC32_d578c4,
+                         src1: cdna3.VOP3_SRC32_d578c4, op_sel: cdna3.OpSel | None = None, clamp: int | None = None,
+                         mul: int | None = None, div: int | None = None) -> VReg:
+    context.add_inst(instruction, vdst, to_opr(src0), to_opr(src1), cdna3.to_opsel_mod(op_sel=op_sel, check_cnt=3),
+                     cdna3.to_clamp_mod(clamp), cdna3.to_mul_mod(mul), cdna3.to_div_mod(div))
+    return vdst
+
+
+_VOP3_GFX12_CUSTOM = {
+    "v_maximum_f16": (_vop3_2src_f16_opsel, "v_maximum_f16"),
+    "v_minimum_f16": (_vop3_2src_f16_opsel, "v_minimum_f16"),
+}
+
+
+def VOP3(instruction: str):
+    custom = _VOP3_GFX12_CUSTOM.get(instruction)
+    if custom is not None:
+        return custom
+    sibling = _VOP3_GFX12_SIBLING.get(instruction)
+    if sibling is not None:
+        py_func, _ = cdna3.VOP3(instruction=sibling)
+        return py_func, instruction
+    return rdna3_5.VOP3(instruction)
+
+
 # gfx12 WMMA/SWMMAC operand shapes differ from gfx11. For example, in wave32
 # f16 A/B is 4 VGPRs on gfx12 but 8 on gfx11. The rdna3_5 VOP3P wrapper encodes
 # the gfx11 shapes, so on gfx12 those names must NOT bind to it. They stay
@@ -179,8 +219,8 @@ ENCODINGS: EncodingLUT = {
     'VOP2_INST_LITERAL': rdna3_5.VOP2_BASE,
     'VOP2_VOP_DPP16': rdna3_5.VOP2_VOP_DPP16,
     'VOP2_VOP_DPP8': _dpp8,
-    'ENC_VOP3': rdna3_5.VOP3,
-    'VOP3_INST_LITERAL': rdna3_5.VOP3,
+    'ENC_VOP3': VOP3,
+    'VOP3_INST_LITERAL': VOP3,
     'VOP3_VOP_DPP16': VOP3_VOP_DPP16,
     'VOP3_VOP_DPP8': VOP3_VOP_DPP8,
     'VOP3_SDST_ENC': rdna3_5.VOP3_SDST,

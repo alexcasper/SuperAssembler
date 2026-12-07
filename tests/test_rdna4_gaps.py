@@ -67,7 +67,7 @@ def _check(body, expected: list[str]) -> None:
     asm = _emit(body)
     lines = [ln.strip() for ln in asm.splitlines()]
     for e in expected:
-        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_')) and ln != 's_endpgm']}"
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_', 'buffer_', 'global_', 'ds_')) and ln != 's_endpgm']}"
     _assemble(asm)
 
 
@@ -179,6 +179,43 @@ def test_rdna4_memory_modifiers_still_missing():
     import inspect
     params = inspect.signature(RDNA4.buffer_load_b128).parameters
     assert not ({"offen", "offset", "th", "scope"} & set(params))
+
+
+# gfx12-new family 1: IEEE maximum/minimum (2-src, 3-src, maximumminimum, f16/f32/f64).
+def test_rdna4_g1_ieee_maximum_minimum():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_maximum3_f32(v(5), neg(v(1)), abs(v(2)), s(3), clamp=1, mul=2)
+        I.v_minimum3_f32(v(5), v(1), v(2), v(3))
+        I.v_maximumminimum_f32(v(5), v(1), v(2), v(3), div=2)
+        I.v_minimummaximum_f32(v(5), v(1), v(2), s(3))
+        I.v_maximum3_f16(v(5), v(1), v(2), v(3), op_sel=[1, 0, 0, 0], clamp=1)
+        I.v_minimum3_f16(v(5), v(1), v(2), v(3))
+        I.v_maximumminimum_f16(v(5), v(1), v(2), v(3), mul=2)
+        I.v_minimummaximum_f16(v(5), neg(v(1)), v(2), v(3))
+        I.v_maximum_f32(v(5), neg(v(1)), abs(v(2)), clamp=1)
+        I.v_minimum_f32(v(5), v(1), s(2), mul=2)
+        I.v_maximum_f16(v(5), v(1), v(2), op_sel=[1, 0, 0], clamp=1)
+        I.v_minimum_f16(v(5), v(1), v(2), div=2)
+        I.v_maximum_f64([v(6), v(7)], [v(2), v(3)], [v(4), v(5)], clamp=1)
+        I.v_minimum_f64([v(6), v(7)], [v(2), v(3)], [v(4), v(5)])
+    _check(body, [
+        "v_maximum3_f32 v5, neg(v1), abs(v2), s3 clamp mul:2",
+        "v_minimum3_f32 v5, v1, v2, v3",
+        "v_maximumminimum_f32 v5, v1, v2, v3 div:2",
+        "v_minimummaximum_f32 v5, v1, v2, s3",
+        "v_maximum3_f16 v5, v1, v2, v3 op_sel:[1, 0, 0, 0] clamp",
+        "v_minimum3_f16 v5, v1, v2, v3",
+        "v_maximumminimum_f16 v5, v1, v2, v3 mul:2",
+        "v_minimummaximum_f16 v5, neg(v1), v2, v3",
+        "v_maximum_f32 v5, neg(v1), abs(v2) clamp",
+        "v_minimum_f32 v5, v1, s2 mul:2",
+        "v_maximum_f16 v5, v1, v2 op_sel:[1, 0, 0] clamp",
+        "v_minimum_f16 v5, v1, v2 div:2",
+        "v_maximum_f64 v[6:7], v[2:3], v[4:5] clamp",
+        "v_minimum_f64 v[6:7], v[2:3], v[4:5]",
+    ])
 
 
 if __name__ == "__main__":
