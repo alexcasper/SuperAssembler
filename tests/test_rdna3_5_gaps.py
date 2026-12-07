@@ -283,5 +283,20 @@ def test_class_d3_dot2_has_no_clamp():
         _emit(lambda I: I.v_dot2_f16_f16(VReg(5), VReg(1), VReg(2), VReg(3), clamp=1))
 
 
+# D4: v_fma_mix* (gfx9 v_mad_mix* shape).
+def test_class_d4_fma_mix():
+    v = VReg
+
+    def body(I):
+        I.v_fma_mix_f32(v(5), v(1), v(2), v(3), op_sel=[0, 0, 1], op_sel_hi=[1, 1, 1], clamp=1)
+        I.v_fma_mixlo_f16(v(5), neg(v(1)), abs(v(2)), v(3), op_sel_hi=[1, 1, 0])
+        I.v_fma_mixhi_f16(v(5), v(1), v(2), v(3))
+    _check(body, [
+        "v_fma_mix_f32 v5, v1, v2, v3 op_sel:[0, 0, 1] op_sel_hi:[1, 1, 1] clamp",
+        "v_fma_mixlo_f16 v5, neg(v1), abs(v2), v3 op_sel_hi:[1, 1, 0]",
+        "v_fma_mixhi_f16 v5, v1, v2, v3",
+    ])
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

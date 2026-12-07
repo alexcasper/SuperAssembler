@@ -402,7 +402,20 @@ def _wmma_int(instruction: str, context: Function, vdst: Sequence[VReg], src0: S
     return vdst
 
 
+# D4: gfx11 renamed gfx9 v_mad_mix* to v_fma_mix*. Same VOP3P shape
+# (op_sel[3], op_sel_hi[3], clamp, abs/neg sources).
+_VOP3P_GFX11_SIBLING: dict[str, str] = {
+    "v_fma_mix_f32": "v_mad_mix_f32",
+    "v_fma_mixlo_f16": "v_mad_mixlo_f16",
+    "v_fma_mixhi_f16": "v_mad_mixhi_f16",
+}
+
+
 def VOP3P(instruction: str):
+    sibling = _VOP3P_GFX11_SIBLING.get(instruction)
+    if sibling is not None:
+        py_func, _ = cdna3.VOP3P(instruction=sibling)
+        return py_func, instruction
     match instruction:
         case "v_wmma_f32_16x16x16_f16" | "v_wmma_f32_16x16x16_bf16":
             return _wmma_f32, instruction

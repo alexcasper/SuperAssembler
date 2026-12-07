@@ -1627,8 +1627,11 @@ class Instructions(StrEnum):
     v_dot8_u32_u4 = "v_dot8_u32_u4" #VOP3P_INST_LITERAL
     v_dot2_f32_bf16_dpp = "v_dot2_f32_bf16_dpp" #VOP3P_VOP_DPP16
     v_fma_mix_f32_dpp = "v_fma_mix_f32_dpp" #VOP3P_VOP_DPP8
+    v_fma_mix_f32 = "v_fma_mix_f32" #VOP3P_INST_LITERAL
     v_fma_mixlo_f16_dpp = "v_fma_mixlo_f16_dpp" #VOP3P_VOP_DPP8
+    v_fma_mixlo_f16 = "v_fma_mixlo_f16" #VOP3P_INST_LITERAL
     v_fma_mixhi_f16_dpp = "v_fma_mixhi_f16_dpp" #VOP3P_VOP_DPP8
+    v_fma_mixhi_f16 = "v_fma_mixhi_f16" #VOP3P_INST_LITERAL
     v_wmma_f32_16x16x16_f16 = "v_wmma_f32_16x16x16_f16" #ENC_VOP3P
     v_wmma_f32_16x16x16_bf16 = "v_wmma_f32_16x16x16_bf16" #ENC_VOP3P
     v_wmma_f16_16x16x16_f16 = "v_wmma_f16_16x16x16_f16" #ENC_VOP3P
