@@ -189,7 +189,24 @@ def _vop3_pseudo_scalar_trans(instruction: str, context: Function, sdst: SReg, s
     return sdst
 
 
+# v_permlane16_var_b32 / v_permlanex16_var_b32 (gfx12-new): vdst, src0, src1.
+# Both sources must be VGPRs, and src1 holds a per-lane gather index. RDNA4
+# ISA 7 (OPSEL table): "Uniquely for V_PERMLANE*: OPSEL[0] is fetch invalid;
+# OPSEL[1] is bounds control". This is exposed as fi= / bound_ctrl=, like the
+# rdna3.5 permlane16 forms. ABS/NEG/OMOD must be zero. Scheduling hazard
+# (ISA 7, not enforced here): a V_PERMLANE* may not immediately follow a
+# V_CMPX.
+def _vop3_permlane16_var(instruction: str, context: Function, vdst: VReg, src0: VReg, src1: VReg,
+                         fi: int | None = None, bound_ctrl: int | None = None) -> VReg:
+    assert isinstance(src0, VReg) and isinstance(src1, VReg), f"{instruction}: both sources must be VGPRs"
+    op_sel = None if not (fi or bound_ctrl) else [1 if fi else 0, 1 if bound_ctrl else 0]
+    context.add_inst(instruction, vdst, src0, src1, cdna3.to_opsel_mod(op_sel=op_sel, check_cnt=2))
+    return vdst
+
+
 _VOP3_GFX12_CUSTOM = {
+    "v_permlane16_var_b32": (_vop3_permlane16_var, "v_permlane16_var_b32"),
+    "v_permlanex16_var_b32": (_vop3_permlane16_var, "v_permlanex16_var_b32"),
     "v_maximum_f16": (_vop3_2src_f16_opsel, "v_maximum_f16"),
     "v_minimum_f16": (_vop3_2src_f16_opsel, "v_minimum_f16"),
 }

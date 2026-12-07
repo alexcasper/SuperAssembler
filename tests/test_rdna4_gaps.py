@@ -295,5 +295,30 @@ def test_rdna4_g3_pseudo_scalar_trans_rejects_vgprs():
         _emit(lambda I: I.v_s_exp_f32(SReg(5), VReg(1)))
 
 
+# gfx12-new family 4: permlane. v_permlane16/x16 are inherited from rdna3.5,
+# and the _var forms are added here (OPSEL = [FI, BOUND_CTRL] per ISA 7).
+def test_rdna4_g4_permlane():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_permlane16_b32(v(5), v(1), s(2), s(3), fi=1)
+        I.v_permlanex16_b32(v(5), v(1), s(2), s(3))
+        I.v_permlane16_var_b32(v(5), v(1), v(2))
+        I.v_permlane16_var_b32(v(5), v(1), v(2), fi=1, bound_ctrl=1)
+        I.v_permlanex16_var_b32(v(5), v(1), v(2), bound_ctrl=1)
+    _check(body, [
+        "v_permlane16_b32 v5, v1, s2, s3 op_sel:[1, 0]",
+        "v_permlanex16_b32 v5, v1, s2, s3",
+        "v_permlane16_var_b32 v5, v1, v2",
+        "v_permlane16_var_b32 v5, v1, v2 op_sel:[1, 1]",
+        "v_permlanex16_var_b32 v5, v1, v2 op_sel:[0, 1]",
+    ])
+
+
+def test_rdna4_g4_permlane_var_rejects_sgpr():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_permlane16_var_b32(VReg(5), VReg(1), SReg(2)))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

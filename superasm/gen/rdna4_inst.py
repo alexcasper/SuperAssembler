@@ -1396,6 +1396,8 @@ class Instructions(StrEnum):
     v_or3_b32 = "v_or3_b32" #VOP3_INST_LITERAL
     v_mad_u32_u16 = "v_mad_u32_u16" #VOP3_INST_LITERAL
     v_mad_i32_i16 = "v_mad_i32_i16" #VOP3_INST_LITERAL
+    v_permlane16_b32 = "v_permlane16_b32" #VOP3_INST_LITERAL
+    v_permlanex16_b32 = "v_permlanex16_b32" #VOP3_INST_LITERAL
     v_cndmask_b16 = "v_cndmask_b16" #VOP3_INST_LITERAL
     v_maxmin_u32 = "v_maxmin_u32" #VOP3_INST_LITERAL
     v_minmax_u32 = "v_minmax_u32" #VOP3_INST_LITERAL
@@ -1441,6 +1443,8 @@ class Instructions(StrEnum):
     v_min_i16_e64 = "v_min_i16_e64" #VOP3_INST_LITERAL
     v_add_nc_i16 = "v_add_nc_i16" #VOP3_INST_LITERAL
     v_sub_nc_i16 = "v_sub_nc_i16" #VOP3_INST_LITERAL
+    v_permlane16_var_b32 = "v_permlane16_var_b32" #ENC_VOP3
+    v_permlanex16_var_b32 = "v_permlanex16_var_b32" #ENC_VOP3
     v_pack_b32_f16 = "v_pack_b32_f16" #VOP3_INST_LITERAL
     v_cvt_pk_norm_i16_f16 = "v_cvt_pk_norm_i16_f16" #VOP3_INST_LITERAL
     v_cvt_pknorm_i16_f16 = "v_cvt_pknorm_i16_f16" #VOP3_INST_LITERAL
