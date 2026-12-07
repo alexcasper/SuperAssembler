@@ -67,7 +67,7 @@ def _check(body, expected: list[str]) -> None:
     asm = _emit(body)
     lines = [ln.strip() for ln in asm.splitlines()]
     for e in expected:
-        assert e in lines, f"missing {e!r} in emitted asm"
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_')) and ln != 's_endpgm']}"
     _assemble(asm)
 
 
@@ -181,6 +181,30 @@ def test_gap_b_wmma_no_opsel_on_f32_and_no_clamp_on_float():
         _emit(lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), op_sel=[0, 0, 1]))
     with pytest.raises(TypeError):
         _emit(lambda I: I.v_wmma_f16_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), clamp=1))
+
+
+# Class D: gfx11-new VOP3 ops whose plain form was missing (DPP8-only before).
+# D1: 32-bit integer, bound to the CDNA3 v_or3_b32 / v_max3_* / v_add_i32 encoder shapes.
+def test_class_d1_int32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_xor3_b32(v(5), v(1), v(2), s(3))
+        I.v_maxmin_i32(v(5), v(1), v(2), s(3))
+        I.v_minmax_i32(v(5), v(1), v(2), v(3))
+        I.v_maxmin_u32(v(5), v(1), v(2), 7)
+        I.v_minmax_u32(v(5), v(1), v(2), v(3))
+        I.v_add_nc_i32(v(5), v(1), v(2), clamp=1)
+        I.v_sub_nc_i32(v(5), v(1), s(2))
+    _check(body, [
+        "v_xor3_b32 v5, v1, v2, s3",
+        "v_maxmin_i32 v5, v1, v2, s3",
+        "v_minmax_i32 v5, v1, v2, v3",
+        "v_maxmin_u32 v5, v1, v2, 0x7",
+        "v_minmax_u32 v5, v1, v2, v3",
+        "v_add_nc_i32 v5, v1, v2 clamp",
+        "v_sub_nc_i32 v5, v1, s2",
+    ])
 
 
 if __name__ == "__main__":

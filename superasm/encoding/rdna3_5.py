@@ -231,7 +231,29 @@ SOPP = _tolerant(cdna3.SOPP)
 SMEM = _tolerant(cdna3.SMEM)
 VOP1 = _tolerant(cdna3.VOP1)
 VOP2_BASE = _tolerant(cdna3.ENC_VOP2_INST_LITERAL)
-VOP3 = _tolerant(cdna3.VOP3)
+VOP3_CDNA3 = _tolerant(cdna3.VOP3)
+
+
+# Class D: gfx11-new VOP3 ops with no gfx9 name in the CDNA3 VOP3 tables.
+# Before this they were reachable only as their DPP8 (_e64_dpp) form. The
+# CDNA3 encoders take the mnemonic as a parameter, so each one binds to the
+# encoder of a gfx9 sibling with the same operand/modifier shape. Every
+# binding is pinned in tests/test_rdna3_5_gaps.py (llvm-mc -mcpu=gfx1150).
+_VOP3_GFX11_SIBLING: dict[str, str] = {
+    # D1: 32-bit integer
+    "v_xor3_b32": "v_or3_b32",
+    "v_maxmin_i32": "v_max3_i32", "v_minmax_i32": "v_max3_i32",
+    "v_maxmin_u32": "v_max3_u32", "v_minmax_u32": "v_max3_u32",
+    "v_add_nc_i32": "v_add_i32", "v_sub_nc_i32": "v_sub_i32",
+}
+
+
+def VOP3(instruction: str):
+    sibling = _VOP3_GFX11_SIBLING.get(instruction)
+    if sibling is not None:
+        py_func, _ = cdna3.VOP3(instruction=sibling)
+        return py_func, instruction
+    return VOP3_CDNA3(instruction)
 VOP3_SDST_CDNA3 = _tolerant(cdna3.VOP3_SDST)
 
 
