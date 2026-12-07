@@ -32,12 +32,11 @@ API usage:
       ``v_dot4_i32_i8``, scalar/vector ALU, waits, barriers, ``ds_store_b32``,
       ``ds_load_b32``, and plain ``buffer_store_b32`` — all verified to assemble clean with
       ``llvm-mc -mcpu=gfx1150 -filetype=obj`` on the first-pass gfx1150 encoding tables.
-    - Uses explicit ``func.add_inst(...)`` escape hatches ONLY for the two things the
-      rdna3.5 layer cannot express (each escape is recorded in ``ESCAPE_LOG``):
-        1. ``buffer_load_b128`` — the generated method routes through the CDNA3
-           ``MUBUF_load_x1`` encoding with ``dst_len=1`` and rejects the 4-VGPR
-           destination group a b128 load requires.
-        2. ``buffer_store_b32`` with the gfx11 ``glc``/``slc``/``dlc`` cache-policy
+    - ``buffer_load_b128`` goes through the facade. It was escape 1 in the ops_rec trial
+      (it bound to CDNA3 ``MUBUF_load_x1``) and has been fixed since rdna3.5 E1.
+    - Uses an explicit ``func.add_inst(...)`` escape hatch ONLY for the one thing the
+      rdna3.5 layer still cannot express (recorded in ``ESCAPE_LOG``):
+        ``buffer_store_b32`` with the gfx11 ``glc``/``slc``/``dlc`` cache-policy
            modifiers — the generated gfx11 MUBUF signature is CDNA3-shaped
            (``idxen/offen/offset12/sc0/nt/sc1/lds``) and exposes no ``glc``/``slc``/``dlc``
            parameters, so the nontemporal writeback store must escape.
@@ -86,23 +85,14 @@ def buffer_load_b128(
     offen: int | None = None,
     offset12: int | None = None,
 ) -> None:
-    """[ESCAPE #1: ENC_MUBUF] Load 128 bits (4 dwords) into vdst[0:3].
+    """[ENC_MUBUF] Load 128 bits (4 dwords) into vdst[0:3] through the RDNA3_5 facade.
 
-    Escaped because the generated ``RDNA3_5.buffer_load_b128`` binds to CDNA3
-    ``MUBUF_load_x1`` (``dst_len=1``) and asserts out on the 4-VGPR destination
-    group this gfx1150 load requires.
+    Formerly ESCAPE #1. The generated method bound to CDNA3 ``MUBUF_load_x1``
+    (dst_len=1). Since rdna3.5 E1 it selects ``MUBUF_load_x4`` from the gfx11
+    width suffix, so no escape is needed.
     """
     assert len(vdst) == 4 and len(srsrc) == 4
-    ESCAPE_LOG.append("buffer_load_b128 (4-VGPR vdst not expressible: facade MUBUF_load_x1 dst_len=1)")
-    func.add_inst(
-        "buffer_load_b128",
-        to_opr(vdst),
-        to_opr(vaddr),
-        to_opr(srsrc),
-        to_opr(soffset),
-        to_offen_mod(offen),
-        to_offset12u_mod(offset12),
-    )
+    RDNA3_5(func).buffer_load_b128(vdst, vaddr, srsrc, soffset, offen=offen, offset12=offset12)
 
 
 def buffer_store_b32_nt(

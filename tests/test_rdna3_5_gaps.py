@@ -67,7 +67,7 @@ def _check(body, expected: list[str]) -> None:
     asm = _emit(body)
     lines = [ln.strip() for ln in asm.splitlines()]
     for e in expected:
-        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_')) and ln != 's_endpgm']}"
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_', 'buffer_')) and ln != 's_endpgm']}"
     _assemble(asm)
 
 
@@ -296,6 +296,47 @@ def test_class_d4_fma_mix():
         "v_fma_mixlo_f16 v5, neg(v1), abs(v2), v3 op_sel_hi:[1, 1, 0]",
         "v_fma_mixhi_f16 v5, v1, v2, v3",
     ])
+
+
+# E1 (rec g64 fragment escape): gfx11 MUBUF data width from the gfx11 mnemonic.
+def test_e1_mubuf_widths():
+    vr = lambda a, n: [VReg(a + i) for i in range(n)]
+    srd = [SReg(i) for i in range(4)]
+
+    def body(I):
+        I.buffer_load_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset12=16)
+        I.buffer_load_b96(vr(0, 3), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_load_b64(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_load_b32(VReg(0), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_store_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset12=32)
+        I.buffer_store_b64(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_load_format_xyzw(vr(0, 4), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_load_d16_format_xyzw(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_load_d16_format_xyz(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
+        I.buffer_store_d16_format_xy(VReg(0), VReg(8), srd, SReg(5), offen=1)
+    _check(body, [
+        "buffer_load_b128 v[0:3], v8, s[0:3], s5 offen offset:16",
+        "buffer_load_b96 v[0:2], v8, s[0:3], s5 offen",
+        "buffer_load_b64 v[0:1], v8, s[0:3], s5 offen",
+        "buffer_load_b32 v0, v8, s[0:3], s5 offen",
+        "buffer_store_b128 v[0:3], v8, s[0:3], s5 offen offset:32",
+        "buffer_store_b64 v[0:1], v8, s[0:3], s5 offen",
+        "buffer_load_format_xyzw v[0:3], v8, s[0:3], s5 offen",
+        "buffer_load_d16_format_xyzw v[0:1], v8, s[0:3], s5 offen",
+        "buffer_load_d16_format_xyz v[0:1], v8, s[0:3], s5 offen",
+        "buffer_store_d16_format_xy v0, v8, s[0:3], s5 offen",
+    ])
+
+
+def test_e1_mubuf_rejects_wrong_width():
+    srd = [SReg(i) for i in range(4)]
+    # A wrong-length tuple is caught by the facade.
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.buffer_load_b128([VReg(0), VReg(1), VReg(2)], VReg(8), srd, SReg(5), offen=1))
+    # A bare VReg passes the CDNA3 length check (assert_if_length only checks
+    # sequences), but the llvm-mc accept check still rejects it.
+    with pytest.raises(AssertionError):
+        _assemble(_emit(lambda I: I.buffer_load_b128(VReg(0), VReg(8), srd, SReg(5), offen=1)))
 
 
 if __name__ == "__main__":
