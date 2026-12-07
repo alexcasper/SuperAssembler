@@ -425,7 +425,36 @@ def VOP3P(instruction: str):
             return _wmma_int, instruction
     return VOP3P_CDNA3(instruction)
 VOPC = _tolerant(cdna3.VOPC)
-MUBUF = _tolerant(cdna3.MUBUF)
+MUBUF_CDNA3 = _tolerant(cdna3.MUBUF)
+
+
+# gfx11 MUBUF loads/stores: pick the data width from the gfx11 mnemonic.
+# The CDNA3 selector keys on gfx9 names (dwordx2/x3/x4), so gfx11
+# buffer_{load,store}_b64/_b96/_b128 fell through to the 1-VGPR encoder.
+# That is rec's escape E1: an 8x buffer_load_b128 in the g64 dot4 fragment.
+# gfx11 d16 formats pack two 16-bit components per VGPR, so
+# d16_format_xyzw is 2 VGPRs, not 4. The CDNA3 suffix match would get this
+# wrong for the gfx11 names.
+_MUBUF_FMT_DWORDS = {"x": 1, "xy": 2, "xyz": 3, "xyzw": 4}
+_MUBUF_D16_FMT_DWORDS = {"x": 1, "xy": 1, "xyz": 2, "xyzw": 2}
+_MUBUF_B_DWORDS = {"b64": 2, "b96": 3, "b128": 4}
+
+
+def _mubuf_dwords(instruction: str) -> int:
+    tail = instruction.rsplit("_", 1)[1]
+    if "_d16_format_" in instruction:
+        return _MUBUF_D16_FMT_DWORDS[tail]
+    if "_format_" in instruction:
+        return _MUBUF_FMT_DWORDS[tail]
+    return _MUBUF_B_DWORDS.get(tail, 1)
+
+
+def MUBUF(instruction: str):
+    for kind in ("load", "store"):
+        if instruction.startswith(f"buffer_{kind}_"):
+            n = _mubuf_dwords(instruction)
+            return getattr(cdna3, f"MUBUF_{kind}_x{n}"), instruction
+    return MUBUF_CDNA3(instruction)
 MTBUF = _tolerant(cdna3.MTBUF)
 
 

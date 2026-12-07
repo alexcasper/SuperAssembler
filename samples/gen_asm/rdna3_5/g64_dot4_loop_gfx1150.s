@@ -7,93 +7,93 @@
 .loc	0 47 8
   g64_dot4_loop_gfx1150:// /mnt/d/ops/superassembler/SuperAssembler/superasm/kernel.py:47
 .file	1 "/mnt/d/ops/superassembler/SuperAssembler/samples/rdna3_5" "g64_dot4_fragment.py"
-.loc	1 189 4
+.loc	1 179 4
   s_load_dwordx4 s[4:7], s[0:1], 0x0
-.loc	1 190 4
+.loc	1 180 4
   s_load_dwordx4 s[8:11], s[0:1], 0x10
-.loc	1 192 8
+.loc	1 182 8
   s_load_dwordx4 s[12:15], s[0:1], 0x20
-.loc	1 201 4
+.loc	1 191 4
   s_mul_i32 s3, s2, 0x800
-.loc	1 203 8
+.loc	1 193 8
   s_mul_i32 s16, s2, 0x80
-.loc	1 204 4
+.loc	1 194 4
   v_lshlrev_b32_e64 v1, 6, v0
-.loc	1 205 4
+.loc	1 195 4
   v_lshlrev_b32_e64 v2, 2, v0
-.loc	1 206 4
+.loc	1 196 4
   v_mov_b32_e64 v3, 0
-.loc	1 208 4
+.loc	1 198 4
   s_waitcnt lgkmcnt(0)
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[4:7], v1, s[4:7], s3 offen offset:0
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[20:23], v1, s[8:11], s3 offen offset:0
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[8:11], v1, s[4:7], s3 offen offset:16
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[24:27], v1, s[8:11], s3 offen offset:16
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[12:15], v1, s[4:7], s3 offen offset:32
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[28:31], v1, s[8:11], s3 offen offset:32
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[16:19], v1, s[4:7], s3 offen offset:48
-.loc	1 97 4
+.loc	1 95 4
   buffer_load_b128 v[32:35], v1, s[8:11], s3 offen offset:48
-.loc	1 233 12
+.loc	1 223 12
   s_waitcnt vmcnt(6)
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v4, v20, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v5, v21, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v6, v22, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v7, v23, v3
-.loc	1 233 12
+.loc	1 223 12
   s_waitcnt vmcnt(4)
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v8, v24, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v9, v25, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v10, v26, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v11, v27, v3
-.loc	1 233 12
+.loc	1 223 12
   s_waitcnt vmcnt(2)
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v12, v28, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v13, v29, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v14, v30, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v15, v31, v3
-.loc	1 233 12
+.loc	1 223 12
   s_waitcnt vmcnt(0)
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v16, v32, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v17, v33, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v18, v34, v3
-.loc	1 235 16
+.loc	1 225 16
   v_dot4_i32_i8 v3, v19, v35, v3
-.loc	1 238 4
+.loc	1 228 4
   ds_store_b32 v2, v3 offset:0
-.loc	1 239 4
+.loc	1 229 4
   s_waitcnt lgkmcnt(0)
-.loc	1 240 4
+.loc	1 230 4
   s_barrier
-.loc	1 245 12
+.loc	1 235 12
   ds_load_b32 v0, v2 offset:0
-.loc	1 246 12
+.loc	1 236 12
   s_waitcnt lgkmcnt(0)
-.loc	1 128 4
+.loc	1 118 4
   buffer_store_b32 v0, v2, s[12:15], s16 offen glc slc dlc
-.loc	1 260 4
+.loc	1 250 4
   s_endpgm
 .Lfunc_end_g64_dot4_loop_gfx1150:
 .size g64_dot4_loop_gfx1150, .Lfunc_end_g64_dot4_loop_gfx1150 - g64_dot4_loop_gfx1150
