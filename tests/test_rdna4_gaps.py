@@ -335,5 +335,24 @@ def test_rdna4_g5_mad_co():
     ])
 
 
+# VINTERP on gfx12: same field layout as gfx11 (RDNA4 ISA Table 105), typed rdna3.5 encoder.
+@pytest.mark.parametrize("op", ["v_interp_p10_f32", "v_interp_p2_f32", "v_interp_p10_f16_f32",
+                                "v_interp_p2_f16_f32", "v_interp_p10_rtz_f16_f32", "v_interp_p2_rtz_f16_f32"])
+def test_rdna4_vinterp(op):
+    v = VReg
+    f16 = "f16" in op
+
+    def body(I):
+        fn = getattr(I, op)
+        fn(v(0), v(1), v(2), v(3))
+        fn(v(0), neg(v(1)), v(2), neg(v(3)), wait_exp=7, clamp=1)
+        if f16:
+            fn(v(0), v(1), v(2), v(3), op_sel=[1, 0, 0, 1], wait_exp=2)
+    exp = [f"{op} v0, v1, v2, v3", f"{op} v0, neg(v1), v2, neg(v3) clamp wait_exp:7"]
+    if f16:
+        exp.append(f"{op} v0, v1, v2, v3 op_sel:[1, 0, 0, 1] wait_exp:2")
+    _check(body, exp)
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

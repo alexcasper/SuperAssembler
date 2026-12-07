@@ -301,7 +301,10 @@ ENCODINGS: EncodingLUT = {
     'ENC_VFLAT': VFLAT,
     'ENC_VGLOBAL': VGLOBAL,
     'ENC_VIMAGE': VIMAGE,
-    'ENC_VINTERP': VINTERP,
+    # VINTERP: the gfx12 field layout is identical to gfx11 (RDNA4 ISA Table 105 vs
+    # RDNA3.5 15.4.1), so it uses the typed rdna3.5 encoder (neg/op_sel/clamp/wait_exp,
+    # no abs) instead of the untyped table-driven pass-through.
+    'ENC_VINTERP': rdna3_5.ENC_VINTERP,
     'ENC_VSAMPLE': VSAMPLE,
     'ENC_VSCRATCH': VSCRATCH,
 }
