@@ -17,14 +17,15 @@ import inspect
 
 from . import cdna3
 from .cdna3 import (
-    to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    OpSel, to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    to_neg_hi_mod, to_neg_lo_mod, to_opsel_mod,
     to_div_mod, to_mul_mod, to_quadperm_mod, to_rowhalfmirror_mod,
     to_rowmirror_mod, to_rownewbcast_mod, to_rowror_mod, to_rowshl_mod,
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
-from ..operands import Mod
-from ..regs import VReg, Vcc, to_opr
+from ..operands import InlineConstValue, Mod, Null
+from ..regs import SReg, UImm16, VReg, Vcc, VccLo, assert_if_length, assert_length, to_opr, to_uimm16
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -202,14 +203,227 @@ FLAT_GLBL_SCRATCH = _tolerant(cdna3.FLAT_GLBL_SCRATCH)
 SOP1 = _tolerant(cdna3.SOP1)
 SOP2 = _tolerant(cdna3.SOP2)
 SOPC = _tolerant(cdna3.SOPC)
-SOPK = _tolerant(cdna3.SOPK)
+_SOPK_CDNA3 = _tolerant(cdna3.SOPK)
+
+
+# gfx11 SOPK split-counter waits (no gfx9 equivalent in the CDNA3 tables):
+#   s_waitcnt_{vscnt,vmcnt,lgkmcnt,expcnt} sdst, simm16
+# llvm form: `s_waitcnt_vscnt null, 0x0` (llvm/test/MC/AMDGPU/gfx11_asm_sopk.s).
+# gfx11 llvm-mc rejects any sdst other than null ("src0 must be null"), so the
+# facade only takes NULL; the wait is on simm16 alone.
+def _sopk_waitcnt_split(instruction: str, context: Function, sdst: Null, simm16: UImm16 | int) -> None:
+    assert isinstance(sdst, Null), f"{instruction}: gfx11 requires sdst = null"
+    context.add_inst(instruction, sdst, to_uimm16(simm16))
+
+
+def _sopk_version(instruction: str, context: Function, simm16: UImm16 | int) -> None:
+    context.add_inst(instruction, to_uimm16(simm16))
+
+
+def SOPK(instruction: str):
+    match instruction:
+        case "s_waitcnt_vscnt" | "s_waitcnt_vmcnt" | "s_waitcnt_lgkmcnt" | "s_waitcnt_expcnt":
+            return _sopk_waitcnt_split, instruction
+        case "s_version":
+            return _sopk_version, instruction
+    return _SOPK_CDNA3(instruction)
 SOPP = _tolerant(cdna3.SOPP)
 SMEM = _tolerant(cdna3.SMEM)
 VOP1 = _tolerant(cdna3.VOP1)
 VOP2_BASE = _tolerant(cdna3.ENC_VOP2_INST_LITERAL)
-VOP3 = _tolerant(cdna3.VOP3)
-VOP3_SDST = _tolerant(cdna3.VOP3_SDST)
-VOP3P = _tolerant(cdna3.VOP3P)
+VOP3_CDNA3 = _tolerant(cdna3.VOP3)
+
+
+# Class D: gfx11-new VOP3 ops with no gfx9 name in the CDNA3 VOP3 tables.
+# Before this they were reachable only as their DPP8 (_e64_dpp) form. The
+# CDNA3 encoders take the mnemonic as a parameter, so each one binds to the
+# encoder of a gfx9 sibling with the same operand/modifier shape. Every
+# binding is pinned in tests/test_rdna3_5_gaps.py (llvm-mc -mcpu=gfx1150).
+_VOP3_GFX11_SIBLING: dict[str, str] = {
+    # D1: 32-bit integer
+    "v_xor3_b32": "v_or3_b32",
+    "v_maxmin_i32": "v_max3_i32", "v_minmax_i32": "v_max3_i32",
+    "v_maxmin_u32": "v_max3_u32", "v_minmax_u32": "v_max3_u32",
+    "v_add_nc_i32": "v_add_i32", "v_sub_nc_i32": "v_sub_i32",
+    # D2: f32 (3-src float with clamp/omod; 2-src f32 -> packed-16 converts)
+    "v_maxmin_f32": "v_max3_f32", "v_minmax_f32": "v_max3_f32",
+    "v_fma_dx9_zero_f32": "v_fma_f32", "v_mullit_f32": "v_fma_f32",
+    "v_cvt_pk_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_u16_f32": "v_cvt_pknorm_u16_f32",
+    "v_cvt_pk_norm_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_norm_u16_f32": "v_cvt_pknorm_u16_f32",
+    # D3: 16-bit (fake16 register syntax, the gfx1150 llvm-mc default)
+    "v_add_nc_i16": "v_add_i16", "v_sub_nc_i16": "v_add_i16",
+    "v_add_nc_u16": "v_add_i16", "v_sub_nc_u16": "v_add_i16",   # op_sel + clamp shape (llvm-mc accepts op_sel on all four)
+    "v_and_b16": "v_and_b32", "v_or_b16": "v_and_b32", "v_xor_b16": "v_and_b32",  # no op_sel (llvm-mc: "not a valid operand")
+    "v_maxmin_f16": "v_max3_f16", "v_minmax_f16": "v_max3_f16",
+    "v_cvt_pk_norm_i16_f16": "v_cvt_pknorm_i16_f16", "v_cvt_pk_norm_u16_f16": "v_cvt_pknorm_u16_f16",
+}
+
+
+# v_cndmask_b32 (VOP3 form) / v_cndmask_b16: vdst, src0, src1, src2 (lane mask).
+# The CDNA3 encoder asserts a wave64 SGPR-pair mask, which is the same root
+# cause as gap C. In wave32 (gfx1150 native) the mask is one SGPR or vcc_lo.
+def _vop3_cndmask(instruction: str, context: Function, vdst: VReg, src0: cdna3.VOP3_SRC32_d578c4,
+                  src1: cdna3.VOP3_SRC32_d578c4, src2: SReg | VccLo | Sequence[SReg] | Vcc) -> VReg:
+    context.add_inst(instruction, vdst, to_opr(src0), to_opr(src1), _carry(src2))
+    return vdst
+
+
+# v_dot2_f16_f16 / v_dot2_bf16_bf16: vdst, src0(pk), src1(pk), src2, op_sel[4].
+# No sibling shape fits: llvm-mc rejects clamp/omod on these.
+def _vop3_dot2_16(instruction: str, context: Function, vdst: VReg, src0: cdna3.VOP3_SRC32_d578c4,
+                  src1: cdna3.VOP3_SRC32_d578c4, src2: cdna3.VOP3_SRC32_d578c4, op_sel: OpSel | None = None) -> VReg:
+    context.add_inst(instruction, vdst, to_opr(src0), to_opr(src1), to_opr(src2), to_opsel_mod(op_sel=op_sel, check_cnt=4))
+    return vdst
+
+
+_VOP3_GFX11_CUSTOM = {
+    "v_cndmask_b32": (_vop3_cndmask, "v_cndmask_b32_e64"),
+    "v_cndmask_b16": (_vop3_cndmask, "v_cndmask_b16"),
+    "v_dot2_f16_f16": (_vop3_dot2_16, "v_dot2_f16_f16"),
+    "v_dot2_bf16_bf16": (_vop3_dot2_16, "v_dot2_bf16_bf16"),
+}
+
+
+def VOP3(instruction: str):
+    custom = _VOP3_GFX11_CUSTOM.get(instruction)
+    if custom is not None:
+        return custom
+    sibling = _VOP3_GFX11_SIBLING.get(instruction)
+    if sibling is not None:
+        py_func, _ = cdna3.VOP3(instruction=sibling)
+        return py_func, instruction
+    return VOP3_CDNA3(instruction)
+VOP3_SDST_CDNA3 = _tolerant(cdna3.VOP3_SDST)
+
+
+# gfx11 carry-out/borrow SDST family, wave-agnostic. The CDNA3 encoders
+# assert a 64-bit (wave64) sdst. gfx1150 runs natively in wave32, where llvm-mc
+# requires a single SGPR / vcc_lo / null and rejects s[N:N+1] ("invalid
+# operand"). We accept one register for wave32 or a pair/vcc for wave64.
+# The assembler checks the choice against the kernel's wave size.
+def _carry(sdst):
+    if isinstance(sdst, (list, tuple)):
+        assert len(sdst) in (1, 2), f"carry sdst must be 1 (wave32) or 2 (wave64) SGPRs, got {len(sdst)}"
+        return to_opr(sdst[0]) if len(sdst) == 1 else to_opr(sdst)
+    return to_opr(sdst)
+
+
+# v_add_co_u32 / v_sub_co_u32 / v_subrev_co_u32 (VOP3-only on gfx11):
+#   vdst, sdst(carry-out), src0, src1 [clamp]
+def _vop3_sdst_co(instruction: str, context: Function, vdst: VReg, sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                  src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4, clamp: int | None = None):
+    context.add_inst(instruction, vdst, _carry(sdst), to_opr(src0), to_opr(src1), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+# v_add_co_ci_u32_e64 / v_sub_co_ci_u32_e64 / v_subrev_co_ci_u32_e64 (gfx9 v_addc_co_u32):
+#   vdst, sdst(carry-out), src0, src1, src2(carry-in) [clamp]
+# This is the hi half of a 64-bit add with explicit carry registers. The VOP2
+# form v_add_co_ci_u32 (implicit vcc_lo) was already generated.
+def _vop3_sdst_co_ci(instruction: str, context: Function, vdst: VReg, sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                     src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4,
+                     src2: SReg | VccLo | Sequence[SReg] | Vcc, clamp: int | None = None):
+    context.add_inst(instruction, vdst, _carry(sdst), to_opr(src0), to_opr(src1), _carry(src2), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+# v_mad_u64_u32 / v_mad_i64_i32: vdst[2], sdst, src0, src1, src2[2] [clamp]
+def _vop3_sdst_mad64(instruction: str, context: Function, vdst: Sequence[VReg], sdst: SReg | VccLo | Null | Sequence[SReg] | Vcc,
+                     src0: cdna3.VOP3_SRC32_d578c4, src1: cdna3.VOP3_SRC32_d578c4,
+                     src2: cdna3.VOP3_SRC64_f73668, clamp: int | None = None):
+    assert_length(vdst, 2)
+    assert_if_length(src2, 2)
+    context.add_inst(instruction, to_opr(vdst), _carry(sdst), to_opr(src0), to_opr(src1), to_opr(src2), to_clamp_mod(clamp))
+    return vdst, sdst
+
+
+def VOP3_SDST(instruction: str):
+    match instruction:
+        case "v_add_co_u32" | "v_sub_co_u32" | "v_subrev_co_u32":
+            return _vop3_sdst_co, f"{instruction}_e64"
+        case "v_add_co_ci_u32" | "v_sub_co_ci_u32" | "v_subrev_co_ci_u32":
+            return _vop3_sdst_co_ci, f"{instruction}_e64"
+        case "v_mad_u64_u32" | "v_mad_i64_i32":
+            return _vop3_sdst_mad64, instruction
+    return VOP3_SDST_CDNA3(instruction)
+VOP3P_CDNA3 = _tolerant(cdna3.VOP3P)
+
+
+# gfx11 WMMA (VOP3P), 16x16x16. Operand shapes and modifier legality come
+# from llvm/test/MC/AMDGPU/gfx11_asm_wmma.s:
+#   vdst/src2 (C/D): 8 VGPRs in wave32 (gfx1150 native), 4 in wave64.
+#   src0/src1 (A/B): f16/bf16 8 VGPRs, iu8 4, iu4 2, same in both wave sizes.
+#     VGPR tuples only; inline constants are rejected for A/B.
+#   src2 may be an inline constant (1.0 / 1).
+#   neg_lo/neg_hi: src0/src1 lanes only ([x,y,0]). For iu8/iu4 they set A/B
+#     signedness.
+#   op_sel:[0,0,1] only on f16/bf16-output forms (selects the D half).
+#   clamp only on the integer forms.
+_WMMA_AB_LEN = {"f16": 8, "bf16": 8, "iu8": 4, "iu4": 2}
+
+
+def _wmma_check(instruction: str, vdst, src0, src1, src2, neg_lo, neg_hi):
+    ab = _WMMA_AB_LEN[instruction.rsplit("_", 1)[1]]
+    assert isinstance(vdst, Sequence) and len(vdst) in (8, 4), f"{instruction}: vdst must be 8 (wave32) or 4 (wave64) VGPRs"
+    assert_length(src0, ab)
+    assert_length(src1, ab)
+    if isinstance(src2, Sequence):
+        assert len(src2) == len(vdst), f"{instruction}: src2 must match vdst length {len(vdst)}"
+    for name, n in (("neg_lo", neg_lo), ("neg_hi", neg_hi)):
+        assert n is None or (len(n) == 3 and n[2] == 0), f"{instruction}: {name} applies to src0/src1 only ([x,y,0])"
+
+
+def _wmma_f32(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, neg_lo: OpSel | None = None, neg_hi: OpSel | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3))
+    return vdst
+
+
+def _wmma_f16(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, op_sel: OpSel | None = None,
+              neg_lo: OpSel | None = None, neg_hi: OpSel | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    assert op_sel is None or list(op_sel) in ([0, 0, 0], [0, 0, 1]), f"{instruction}: op_sel must be [0,0,0] or [0,0,1]"
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_opsel_mod(op_sel=op_sel, check_cnt=3),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3))
+    return vdst
+
+
+def _wmma_int(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, neg_lo: OpSel | None = None, neg_hi: OpSel | None = None,
+              clamp: int | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3),
+                     to_clamp_mod(clamp))
+    return vdst
+
+
+# D4: gfx11 renamed gfx9 v_mad_mix* to v_fma_mix*. Same VOP3P shape
+# (op_sel[3], op_sel_hi[3], clamp, abs/neg sources).
+_VOP3P_GFX11_SIBLING: dict[str, str] = {
+    "v_fma_mix_f32": "v_mad_mix_f32",
+    "v_fma_mixlo_f16": "v_mad_mixlo_f16",
+    "v_fma_mixhi_f16": "v_mad_mixhi_f16",
+}
+
+
+def VOP3P(instruction: str):
+    sibling = _VOP3P_GFX11_SIBLING.get(instruction)
+    if sibling is not None:
+        py_func, _ = cdna3.VOP3P(instruction=sibling)
+        return py_func, instruction
+    match instruction:
+        case "v_wmma_f32_16x16x16_f16" | "v_wmma_f32_16x16x16_bf16":
+            return _wmma_f32, instruction
+        case "v_wmma_f16_16x16x16_f16" | "v_wmma_bf16_16x16x16_bf16":
+            return _wmma_f16, instruction
+        case "v_wmma_i32_16x16x16_iu8" | "v_wmma_i32_16x16x16_iu4":
+            return _wmma_int, instruction
+    return VOP3P_CDNA3(instruction)
 VOPC = _tolerant(cdna3.VOPC)
 MUBUF = _tolerant(cdna3.MUBUF)
 MTBUF = _tolerant(cdna3.MTBUF)

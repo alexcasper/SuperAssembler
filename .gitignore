@@ -214,3 +214,5 @@ traces/
 spec_isa.zip
 isa/*.xml
 *.jsonl
+# stray uv session lockfile (not part of this project)
+uv.lock

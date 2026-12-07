@@ -1,0 +1,302 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+"""Pins for rdna3.5 (gfx1150) facade gaps closed after the ops_rec fragment smoke.
+
+Each test authors instructions through the generated RDNA3_5 facade inside a
+@kernel, emits assembly with AsmFile, checks the emitted text, and assembles it
+with ``llvm-mc -mcpu=gfx1150 -filetype=obj`` (the acceptance check). The llvm-mc
+step is skipped when no llvm-mc is found ($LLVM_MC or PATH). It needs no GPU
+and no hiprtc.
+"""
+
+import io
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdna3_5"))
+
+from superasm.asmfile import AsmFile  # noqa: E402
+from superasm.gen.rdna3_5_isa import RDNA3_5, Function, kernel  # noqa: E402
+from superasm.operands import NULL  # noqa: E402
+from superasm.regs import SReg, VReg, VccLo, abs, neg  # noqa: E402
+
+VCC_LO = VccLo()
+
+from int8_dot4 import gfx11_finalize  # noqa: E402
+
+
+def _llvm_mc() -> str | None:
+    return os.getenv("LLVM_MC") or shutil.which("llvm-mc")
+
+
+def _emit(body) -> str:
+    @kernel(on_finalize=gfx11_finalize)
+    def frag(func: Function):
+        I = RDNA3_5(func)
+        body(I)
+        I.s_endpgm()
+
+    kf = frag()
+    buf = io.StringIO()
+    AsmFile(buf).write_kernel(list(kf.kernels.values()))
+    return buf.getvalue()
+
+
+def _assemble(asm: str) -> None:
+    mc = _llvm_mc()
+    if mc is None:
+        pytest.skip("llvm-mc not available")
+    with tempfile.TemporaryDirectory() as d:
+        src = os.path.join(d, "k.s")
+        with open(src, "w") as f:
+            f.write(asm)
+        r = subprocess.run(
+            [mc, "-triple=amdgcn-amd-amdhsa", "-mcpu=gfx1150", "-filetype=obj", src, "-o", os.path.join(d, "k.o")],
+            capture_output=True, text=True,
+        )
+        assert r.returncode == 0, r.stderr
+
+
+def _check(body, expected: list[str]) -> None:
+    asm = _emit(body)
+    lines = [ln.strip() for ln in asm.splitlines()]
+    for e in expected:
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_')) and ln != 's_endpgm']}"
+    _assemble(asm)
+
+
+# Gap A: gfx11 SOPK split-counter waits (rec flint_mid_megakernel.hip:556 uses vscnt).
+def test_gap_a_sopk_split_waitcnts():
+    def body(I):
+        I.s_waitcnt_vscnt(NULL, 0)
+        I.s_waitcnt_vmcnt(NULL, 0)
+        I.s_waitcnt_lgkmcnt(NULL, 0)
+        I.s_waitcnt_expcnt(NULL, 0)
+        I.s_waitcnt_vscnt(NULL, 0x1234)
+        I.s_version(0x1234)
+    _check(body, [
+        "s_waitcnt_vscnt null, 0",
+        "s_waitcnt_vmcnt null, 0",
+        "s_waitcnt_lgkmcnt null, 0",
+        "s_waitcnt_expcnt null, 0",
+        "s_waitcnt_vscnt null, 4660",
+        "s_version 4660",
+    ])
+
+
+def test_gap_a_sopk_split_waitcnt_rejects_sgpr_sdst():
+    # llvm-mc gfx11: "src0 must be null" -- the facade refuses it up front.
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.s_waitcnt_vscnt(SReg(4), 0))
+
+
+# Gap C: carry-out SDST family in wave32 (gfx1150 native). The CDNA3 encoders
+# asserted a 64-bit sdst, which wave32 llvm-mc rejects. Covers the 64-bit
+# address-add pair (v_add_co_u32 + v_add_co_ci_u32_e64) and v_mad_u64_u32.
+def test_gap_c_carry_sdst_wave32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_add_co_u32_e64(v(0), VCC_LO, v(2), v(4))            # lo half, carry -> vcc_lo
+        I.v_add_co_ci_u32(v(1), v(3), v(5))                     # hi half, VOP2 implicit vcc_lo
+        I.v_add_co_u32_e64(v(6), s(10), v(2), v(4))             # lo half, carry -> s10
+        I.v_add_co_ci_u32_e64(v(7), NULL, v(3), v(5), s(10))    # hi half, explicit carry-in
+        I.v_sub_co_u32_e64(v(8), s(11), v(2), v(4))
+        I.v_subrev_co_u32_e64(v(9), [s(12)], v(2), v(4))        # 1-element list == wave32 SGPR
+        I.v_sub_co_ci_u32_e64(v(10), s(13), v(3), v(5), s(11))
+        I.v_mad_u64_u32([v(12), v(13)], NULL, v(2), v(4), [v(14), v(15)])
+        I.v_mad_i64_i32([v(16), v(17)], s(14), v(2), v(4), [v(14), v(15)])
+    _check(body, [
+        "v_add_co_u32_e64 v0, vcc_lo, v2, v4",
+        "v_add_co_ci_u32 v1, v3, v5",
+        "v_add_co_u32_e64 v6, s10, v2, v4",
+        "v_add_co_ci_u32_e64 v7, null, v3, v5, s10",
+        "v_sub_co_u32_e64 v8, s11, v2, v4",
+        "v_subrev_co_u32_e64 v9, s12, v2, v4",
+        "v_sub_co_ci_u32_e64 v10, s13, v3, v5, s11",
+        "v_mad_u64_u32 v[12:13], null, v2, v4, v[14:15]",
+        "v_mad_i64_i32 v[16:17], s14, v2, v4, v[14:15]",
+    ])
+
+
+def test_gap_c_carry_sdst_wave64_text():
+    # Wave64 carry pairs are still expressible (emit-only: the gfx1150 llvm-mc
+    # accept check runs in wave32 and would correctly reject them).
+    asm = _emit(lambda I: I.v_add_co_u32_e64(VReg(0), [SReg(6), SReg(7)], VReg(1), VReg(2)))
+    assert "v_add_co_u32_e64 v0, s[6:7], v1, v2" in [ln.strip() for ln in asm.splitlines()]
+
+
+# Gap B: gfx11 WMMA (VOP3P). Forms mirror llvm/test/MC/AMDGPU/gfx11_asm_wmma.s (W32).
+def _vr(a, n):
+    return [VReg(a + i) for i in range(n)]
+
+
+def test_gap_b_wmma_wave32():
+    D, A8, B8 = _vr(16, 8), _vr(0, 8), _vr(8, 8)
+    Di, A4, B4 = _vr(8, 8), _vr(0, 4), _vr(4, 4)
+    D4, A2, B2 = _vr(4, 8), _vr(0, 2), _vr(2, 2)
+
+    def body(I):
+        I.v_wmma_f32_16x16x16_f16(D, A8, B8, D)
+        I.v_wmma_f32_16x16x16_bf16(D, A8, B8, D, neg_lo=[1, 1, 0], neg_hi=[1, 1, 0])
+        I.v_wmma_f16_16x16x16_f16(D, A8, B8, D, op_sel=[0, 0, 1])
+        I.v_wmma_bf16_16x16x16_bf16(D, A8, B8, D, neg_lo=[1, 0, 0], neg_hi=[1, 0, 0])
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, Di)
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, Di, neg_lo=[1, 1, 0], neg_hi=[1, 1, 0], clamp=1)
+        I.v_wmma_i32_16x16x16_iu4(D4, A2, B2, D4, clamp=1)
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, 1)
+    _check(body, [
+        "v_wmma_f32_16x16x16_f16 v[16:23], v[0:7], v[8:15], v[16:23]",
+        "v_wmma_f32_16x16x16_bf16 v[16:23], v[0:7], v[8:15], v[16:23] neg_lo:[1, 1, 0] neg_hi:[1, 1, 0]",
+        "v_wmma_f16_16x16x16_f16 v[16:23], v[0:7], v[8:15], v[16:23] op_sel:[0, 0, 1]",
+        "v_wmma_bf16_16x16x16_bf16 v[16:23], v[0:7], v[8:15], v[16:23] neg_lo:[1, 0, 0] neg_hi:[1, 0, 0]",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], v[8:15]",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], v[8:15] neg_lo:[1, 1, 0] neg_hi:[1, 1, 0] clamp",
+        "v_wmma_i32_16x16x16_iu4 v[4:11], v[0:1], v[2:3], v[4:11] clamp",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], 0x1",
+    ])
+
+
+@pytest.mark.parametrize("bad", [
+    lambda I: I.v_wmma_i32_16x16x16_iu8(_vr(8, 8), _vr(0, 8), _vr(4, 4), _vr(8, 8)),            # A len 8 on iu8
+    lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 6), _vr(0, 8), _vr(8, 8), _vr(16, 6)),          # D len 6
+    lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 4)),          # C != D
+    lambda I: I.v_wmma_f16_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), op_sel=[1, 0, 0]),
+    lambda I: I.v_wmma_i32_16x16x16_iu8(_vr(8, 8), _vr(0, 4), _vr(4, 4), _vr(8, 8), neg_lo=[0, 0, 1]),
+])
+def test_gap_b_wmma_rejects_illegal_forms(bad):
+    with pytest.raises(AssertionError):
+        _emit(bad)
+
+
+def test_gap_b_wmma_no_opsel_on_f32_and_no_clamp_on_float():
+    # Not offered in the signature at all (llvm-mc rejects both).
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), op_sel=[0, 0, 1]))
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_wmma_f16_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), clamp=1))
+
+
+# Class D: gfx11-new VOP3 ops whose plain form was missing (DPP8-only before).
+# D1: 32-bit integer, bound to the CDNA3 v_or3_b32 / v_max3_* / v_add_i32 encoder shapes.
+def test_class_d1_int32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_xor3_b32(v(5), v(1), v(2), s(3))
+        I.v_maxmin_i32(v(5), v(1), v(2), s(3))
+        I.v_minmax_i32(v(5), v(1), v(2), v(3))
+        I.v_maxmin_u32(v(5), v(1), v(2), 7)
+        I.v_minmax_u32(v(5), v(1), v(2), v(3))
+        I.v_add_nc_i32(v(5), v(1), v(2), clamp=1)
+        I.v_sub_nc_i32(v(5), v(1), s(2))
+    _check(body, [
+        "v_xor3_b32 v5, v1, v2, s3",
+        "v_maxmin_i32 v5, v1, v2, s3",
+        "v_minmax_i32 v5, v1, v2, v3",
+        "v_maxmin_u32 v5, v1, v2, 0x7",
+        "v_minmax_u32 v5, v1, v2, v3",
+        "v_add_nc_i32 v5, v1, v2 clamp",
+        "v_sub_nc_i32 v5, v1, s2",
+    ])
+
+
+# D2: f32, bound to the CDNA3 v_max3_f32 / v_fma_f32 (clamp, omod) and v_cvt_pknorm_*_f32 shapes.
+def test_class_d2_f32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_maxmin_f32(v(5), neg(v(1)), abs(v(2)), s(3), clamp=1, mul=2)
+        I.v_minmax_f32(v(5), v(1), v(2), v(3), div=2)
+        I.v_fma_dx9_zero_f32(v(5), v(1), v(2), s(3), clamp=1, mul=4)
+        I.v_mullit_f32(v(5), v(1), v(2), s(3), clamp=1)
+        I.v_cvt_pk_i16_f32(v(5), v(1), v(2))
+        I.v_cvt_pk_u16_f32(v(5), neg(v(1)), abs(v(2)))
+        I.v_cvt_pk_norm_i16_f32(v(5), v(1), v(2))
+        I.v_cvt_pk_norm_u16_f32(v(5), v(1), s(2))
+    _check(body, [
+        "v_maxmin_f32 v5, neg(v1), abs(v2), s3 clamp mul:2",
+        "v_minmax_f32 v5, v1, v2, v3 div:2",
+        "v_fma_dx9_zero_f32 v5, v1, v2, s3 clamp mul:4",
+        "v_mullit_f32 v5, v1, v2, s3 clamp",
+        "v_cvt_pk_i16_f32 v5, v1, v2",
+        "v_cvt_pk_u16_f32 v5, neg(v1), abs(v2)",
+        "v_cvt_pk_norm_i16_f32 v5, v1, v2",
+        "v_cvt_pk_norm_u16_f32 v5, v1, s2",
+    ])
+
+
+# D3: 16-bit VALU (fake16 syntax) + v_dot2_{f16,bf16} + wave32 v_cndmask lane mask.
+def test_class_d3_16bit():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_add_nc_i16(v(5), v(1), v(2), op_sel=[1, 0, 0], clamp=1)
+        I.v_add_nc_u16(v(5), v(1), v(2), clamp=1)
+        I.v_sub_nc_i16(v(5), v(1), v(2))
+        I.v_sub_nc_u16(v(5), v(1), v(2), op_sel=[0, 0, 1])
+        I.v_and_b16(v(5), v(1), v(2))
+        I.v_or_b16(v(5), v(1), s(2))
+        I.v_xor_b16(v(5), v(1), 3)
+        I.v_maxmin_f16(v(5), v(1), v(2), v(3), op_sel=[1, 0, 0, 0], clamp=1)
+        I.v_minmax_f16(v(5), neg(v(1)), v(2), v(3), mul=2)
+        I.v_cvt_pk_norm_i16_f16(v(5), v(1), v(2), op_sel=[1, 0, 0])
+        I.v_cvt_pk_norm_u16_f16(v(5), neg(v(1)), v(2))
+        I.v_dot2_f16_f16(v(5), v(1), v(2), v(3))
+        I.v_dot2_f16_f16(v(5), neg(v(1)), v(2), v(3), op_sel=[0, 0, 1, 1])
+        I.v_dot2_bf16_bf16(v(5), v(1), v(2), s(3), op_sel=[0, 0, 0, 1])
+        I.v_cndmask_b16(v(5), v(1), v(2), s(3))
+        I.v_cndmask_b16(v(5), neg(v(1)), abs(v(2)), VCC_LO)
+        I.v_cndmask_b32_e64(v(5), v(1), v(2), s(3))
+        I.v_cndmask_b32_e64(v(5), v(1), 0, [s(4)])
+    _check(body, [
+        "v_add_nc_i16 v5, v1, v2 op_sel:[1, 0, 0] clamp",
+        "v_add_nc_u16 v5, v1, v2 clamp",
+        "v_sub_nc_i16 v5, v1, v2",
+        "v_sub_nc_u16 v5, v1, v2 op_sel:[0, 0, 1]",
+        "v_and_b16 v5, v1, v2",
+        "v_or_b16 v5, v1, s2",
+        "v_xor_b16 v5, v1, 0x3",
+        "v_maxmin_f16 v5, v1, v2, v3 op_sel:[1, 0, 0, 0] clamp",
+        "v_minmax_f16 v5, neg(v1), v2, v3 mul:2",
+        "v_cvt_pk_norm_i16_f16 v5, v1, v2 op_sel:[1, 0, 0]",
+        "v_cvt_pk_norm_u16_f16 v5, neg(v1), v2",
+        "v_dot2_f16_f16 v5, v1, v2, v3",
+        "v_dot2_f16_f16 v5, neg(v1), v2, v3 op_sel:[0, 0, 1, 1]",
+        "v_dot2_bf16_bf16 v5, v1, v2, s3 op_sel:[0, 0, 0, 1]",
+        "v_cndmask_b16 v5, v1, v2, s3",
+        "v_cndmask_b16 v5, neg(v1), abs(v2), vcc_lo",
+        "v_cndmask_b32_e64 v5, v1, v2, s3",
+        "v_cndmask_b32_e64 v5, v1, 0x0, s4",
+    ])
+
+
+def test_class_d3_dot2_has_no_clamp():
+    # llvm-mc gfx1150 rejects clamp on v_dot2_f16_f16, so it is absent from the signature.
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_dot2_f16_f16(VReg(5), VReg(1), VReg(2), VReg(3), clamp=1))
+
+
+# D4: v_fma_mix* (gfx9 v_mad_mix* shape).
+def test_class_d4_fma_mix():
+    v = VReg
+
+    def body(I):
+        I.v_fma_mix_f32(v(5), v(1), v(2), v(3), op_sel=[0, 0, 1], op_sel_hi=[1, 1, 1], clamp=1)
+        I.v_fma_mixlo_f16(v(5), neg(v(1)), abs(v(2)), v(3), op_sel_hi=[1, 1, 0])
+        I.v_fma_mixhi_f16(v(5), v(1), v(2), v(3))
+    _check(body, [
+        "v_fma_mix_f32 v5, v1, v2, v3 op_sel:[0, 0, 1] op_sel_hi:[1, 1, 1] clamp",
+        "v_fma_mixlo_f16 v5, neg(v1), abs(v2), v3 op_sel_hi:[1, 1, 0]",
+        "v_fma_mixhi_f16 v5, v1, v2, v3",
+    ])
+
+
+if __name__ == "__main__":
+    sys.exit(pytest.main([__file__, "-v"]))
