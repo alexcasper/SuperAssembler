@@ -177,6 +177,7 @@ class Instructions(StrEnum):
     ds_read_b96 = "ds_read_b96" #ENC_DS
     ds_load_b128 = "ds_load_b128" #ENC_DS
     ds_read_b128 = "ds_read_b128" #ENC_DS
+    exp = "exp" #ENC_EXP
     flat_load_u8 = "flat_load_u8" #ENC_FLAT
     flat_load_ubyte = "flat_load_ubyte" #ENC_FLAT
     flat_load_i8 = "flat_load_i8" #ENC_FLAT

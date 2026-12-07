@@ -24,7 +24,7 @@ from .cdna3 import (
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
-from ..operands import InlineConstValue, Mod, Null
+from ..operands import InlineConstValue, Mod, Null, Off, Opr
 from ..regs import SReg, UImm16, VReg, Vcc, VccLo, assert_if_length, assert_length, to_opr, to_uimm16
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
@@ -99,8 +99,50 @@ def MIMG_NSA1(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
-def ENC_EXP(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): exp/exp_done_wait — needed for full kernel epilogues
+# gfx11 EXP: exp <target> vsrc0, vsrc1, vsrc2, vsrc3 [done] [row_en]
+# Source: RDNA3.5 ISA chapter 14 + 15 (EXP fields: EN[3:0], TARGET[9:4],
+# DONE[11], ROW[13], VSRC0-3). EN is derived from which sources are OFF.
+# Targets: mrt0-7 (0-7), mrtz (8), pos0-4 (12-16; pos4 is stereo), prim (20),
+# dual_src_blend0/1 (21/22). llvm-mc's TARGET encodings match this table.
+# gfx11 has NO compressed-export bit: the gfx9/10 `compr` and `vm` fields
+# are gone, and llvm-mc rejects both. A 16-bit ("compressed") export is the same
+# instruction with data the shader has pre-packed (e.g. v_cvt_pk_rtz_f16_f32):
+# vsrc0 = {G,R} / {y,x}, vsrc1 = {A,B} / {w,z}, vsrc2/3 = OFF. Whether a target
+# is 16-bit is pipeline export-format state, not an instruction field (ISA 14).
+# Hazards/rules (ISA 14 and 12.2, NOT enforced): each target exported at most
+# once; the last pixel/position export needs done; prim export needs done;
+# exports and LDS-direct/param loads share EXPcnt and may complete out of order.
+_EXP_TARGETS = ({f"mrt{i}" for i in range(8)} | {"mrtz", "prim", "dual_src_blend0", "dual_src_blend1"}
+                | {f"pos{i}" for i in range(5)})
+
+
+class ExpTarget(Opr):
+    def __init__(self, name: str) -> None:
+        super().__init__()
+        assert name in _EXP_TARGETS, f"invalid gfx11 export target {name!r} (valid: {sorted(_EXP_TARGETS)})"
+        self.name = name
+
+    def eval(self) -> str:
+        return self.name
+
+
+def _exp(instruction: str, context: Function, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off,
+         vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None) -> None:
+    # Annotated str: the generated facade does not import ExpTarget. An ExpTarget
+    # object is accepted at runtime too.
+    tgt = target if isinstance(target, ExpTarget) else ExpTarget(target)
+    for x in (vsrc0, vsrc1, vsrc2, vsrc3):
+        assert isinstance(x, (VReg, Off)), f"{instruction}: export sources must be VGPRs or OFF"
+    # The target is space-separated from the mnemonic in llvm syntax
+    # (`exp mrt0 v0, ...`), and the operand printer joins operands with ", ",
+    # so the target rides with the mnemonic.
+    context.add_inst(f"{instruction} {tgt.eval()}", vsrc0, vsrc1, vsrc2, vsrc3,
+                     Mod("done") if done else None, Mod("row_en") if row_en else None)
+
+
+def ENC_EXP(instruction: str):
+    if instruction in ("exp", "export"):
+        return _exp, instruction
     return _not_impl(instruction)
 
 

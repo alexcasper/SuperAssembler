@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdn
 
 from superasm.asmfile import AsmFile  # noqa: E402
 from superasm.gen.rdna3_5_isa import RDNA3_5, Function, kernel  # noqa: E402
-from superasm.operands import NULL  # noqa: E402
+from superasm.operands import NULL, OFF  # noqa: E402
 from superasm.regs import SReg, VReg, VccLo, abs, neg  # noqa: E402
 
 VCC_LO = VccLo()
@@ -423,6 +423,61 @@ def test_vinterp_rejects_abs_sgpr_and_bad_wait():
         _emit(lambda I: I.v_interp_p2_f32(VReg(0), VReg(1), VReg(2), VReg(3), wait_exp=8))
     with pytest.raises(TypeError):  # op_sel is f16-only
         _emit(lambda I: I.v_interp_p2_f32(VReg(0), VReg(1), VReg(2), VReg(3), op_sel=[1, 0, 0, 0]))
+
+
+# EXP (ISA ch.14/15): targets, EN derived from OFF, done, row_en, 16-bit (packed) export.
+def test_exp():
+    v = VReg
+
+    def body(I):
+        I.exp("mrt0", v(0), v(1), v(2), v(3), done=1)
+        I.exp("mrt7", v(0), OFF, OFF, OFF)
+        I.exp("mrtz", v(0), OFF, v(2), OFF)
+        I.exp("pos0", v(4), v(5), v(6), v(7))
+        I.exp("pos4", v(4), v(5), v(6), v(7), done=1)
+        I.exp("prim", v(0), OFF, OFF, OFF, done=1, row_en=1)
+        I.exp("dual_src_blend0", v(0), v(1), v(2), v(3))
+        I.exp("dual_src_blend1", v(0), v(1), v(2), v(3))
+        # 16-bit export: pre-packed {G,R} in vsrc0 and {A,B} in vsrc1 (no compr bit on gfx11)
+        I.exp("mrt1", v(8), v(9), OFF, OFF, done=1)
+    _check(body, [
+        "exp mrt0 v0, v1, v2, v3 done",
+        "exp mrt7 v0, off, off, off",
+        "exp mrtz v0, off, v2, off",
+        "exp pos0 v4, v5, v6, v7",
+        "exp pos4 v4, v5, v6, v7 done",
+        "exp prim v0, off, off, off done row_en",
+        "exp dual_src_blend0 v0, v1, v2, v3",
+        "exp dual_src_blend1 v0, v1, v2, v3",
+        "exp mrt1 v8, v9, off, off done",
+    ])
+
+
+def test_exp_target_field_matches_isa_table():
+    # TARGET[9:4] must match ISA 15: mrt0-7=0-7, mrtz=8, pos0-4=12-16, prim=20, dual_src_blend0/1=21/22.
+    want = {"mrt0": 0, "mrt7": 7, "mrtz": 8, "pos0": 12, "pos4": 16, "prim": 20, "dual_src_blend0": 21, "dual_src_blend1": 22}
+
+    def body(I):
+        for t in want:
+            I.exp(t, VReg(0), OFF, OFF, OFF)
+    enc = _encodings(_emit(body))
+    for t, n in want.items():
+        e = [x for k, x in enc.items() if k.startswith(f"exp {t} ")]
+        assert e, (t, enc)
+        b = [int(x, 16) for x in e[0].strip("[]").split(",")]
+        assert ((b[0] | (b[1] << 8)) >> 4) & 0x3F == n, (t, e[0])
+        assert b[0] & 0xF == 0x1, (t, "EN must be 0b0001 for v0, off, off, off")
+
+
+def test_exp_rejects_invalid():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.exp("mrt8", VReg(0), OFF, OFF, OFF))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.exp("param0", VReg(0), OFF, OFF, OFF))   # removed on gfx11
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.exp("mrt0", SReg(0), OFF, OFF, OFF))
+    with pytest.raises(TypeError):  # gfx11 has no compr/vm bits
+        _emit(lambda I: I.exp("mrt0", VReg(0), VReg(1), OFF, OFF, compr=1))
 
 
 if __name__ == "__main__":

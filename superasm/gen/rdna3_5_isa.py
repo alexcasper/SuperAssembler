@@ -535,6 +535,9 @@ class RDNA3_5:
     def ds_read_b128(self, vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b128
         """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
         return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_read_b128, context=self._function, vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+    def exp(self, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
+        """[ENC_EXP] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
+        return rdna3_5._exp(instruction=Instructions.exp, context=self._function, target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
     def flat_load_u8(self, vdst: VReg | AccReg, vaddr: Sequence[VReg], offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
         """[ENC_FLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
         return cdna3.FLAT_vdst_fa7dbd_vaddr_9f7133(instruction=Instructions.flat_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
@@ -7392,6 +7395,9 @@ def ds_load_b128(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16:
 def ds_read_b128(vdst: Sequence[VReg] | Sequence[AccReg], vaddr: VReg, offset16: int | None = None, gds: int | None = None): # Alias of ds_load_b128
     """[ENC_DS] Load 128 bits of data from a data share into a vector register."""
     return cdna3.DS_vdst4_vaddr(instruction=Instructions.ds_read_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, offset16=offset16, gds=gds)
+def exp(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
+    """[ENC_EXP] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
+    return rdna3_5._exp(instruction=Instructions.exp, context=Context.get(), target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
 def flat_load_u8(vdst: VReg | AccReg, vaddr: Sequence[VReg], offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
     """[ENC_FLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
     return cdna3.FLAT_vdst_fa7dbd_vaddr_9f7133(instruction=Instructions.flat_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
