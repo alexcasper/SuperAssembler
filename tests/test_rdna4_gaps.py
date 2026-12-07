@@ -1,0 +1,130 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+"""Pins for rdna4 (gfx1201) facade gaps (audit after rdna3.5 gaps A-D).
+
+Each test authors instructions through the generated RDNA3_5 facade inside a
+@kernel, emits assembly with AsmFile, checks the emitted text, and assembles it
+with ``llvm-mc -mcpu=gfx1201 -filetype=obj`` (the acceptance check). The llvm-mc
+step is skipped when no llvm-mc is found ($LLVM_MC or PATH). It needs no GPU
+and no hiprtc.
+"""
+
+import io
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdna3_5"))
+
+from superasm.asmfile import AsmFile  # noqa: E402
+from superasm.gen.rdna4_isa import RDNA4, Function, kernel  # noqa: E402
+from superasm.operands import NULL  # noqa: E402
+from superasm.regs import SReg, VReg, VccLo, abs, neg  # noqa: E402
+
+VCC_LO = VccLo()
+
+from int8_dot4 import gfx11_finalize  # noqa: E402
+
+
+def _llvm_mc() -> str | None:
+    return os.getenv("LLVM_MC") or shutil.which("llvm-mc")
+
+
+def _emit(body) -> str:
+    @kernel(on_finalize=gfx11_finalize)
+    def frag(func: Function):
+        I = RDNA4(func)
+        body(I)
+        I.s_endpgm()
+
+    kf = frag()
+    buf = io.StringIO()
+    AsmFile(buf).write_kernel(list(kf.kernels.values()))
+    return buf.getvalue()
+
+
+def _assemble(asm: str) -> None:
+    mc = _llvm_mc()
+    if mc is None:
+        pytest.skip("llvm-mc not available")
+    with tempfile.TemporaryDirectory() as d:
+        src = os.path.join(d, "k.s")
+        with open(src, "w") as f:
+            f.write(asm)
+        r = subprocess.run(
+            [mc, "-triple=amdgcn-amd-amdhsa", "-mcpu=gfx1201", "-filetype=obj", src, "-o", os.path.join(d, "k.o")],
+            capture_output=True, text=True,
+        )
+        assert r.returncode == 0, r.stderr
+
+
+def _check(body, expected: list[str]) -> None:
+    asm = _emit(body)
+    lines = [ln.strip() for ln in asm.splitlines()]
+    for e in expected:
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_')) and ln != 's_endpgm']}"
+    _assemble(asm)
+
+
+# Inherited from rdna3.5 via the shared selectors: C (wave32 carry / lane mask), A (s_version), D.
+def test_rdna4_c_carry_and_lane_mask_wave32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_add_co_u32_e64(v(0), VCC_LO, v(2), v(4))
+        I.v_add_co_ci_u32_e64(v(1), NULL, v(3), v(5), s(10))
+        I.v_sub_co_u32_e64(v(8), s(11), v(2), v(4))
+        I.v_cndmask_b32_e64(v(5), v(1), v(2), s(3))
+        I.v_cndmask_b16(v(5), v(1), v(2), VCC_LO)
+    _check(body, [
+        "v_add_co_u32_e64 v0, vcc_lo, v2, v4",
+        "v_add_co_ci_u32_e64 v1, null, v3, v5, s10",
+        "v_sub_co_u32_e64 v8, s11, v2, v4",
+        "v_cndmask_b32_e64 v5, v1, v2, s3",
+        "v_cndmask_b16 v5, v1, v2, vcc_lo",
+    ])
+
+
+def test_rdna4_d_gfx11_names_present_in_gfx12():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_xor3_b32(v(5), v(1), v(2), s(3))
+        I.v_maxmin_i32(v(5), v(1), v(2), s(3))
+        I.v_minmax_u32(v(5), v(1), v(2), v(3))
+        I.v_add_nc_i32(v(5), v(1), v(2), clamp=1)
+        I.v_sub_nc_u16(v(5), v(1), v(2))
+        I.v_and_b16(v(5), v(1), v(2))
+        I.v_cvt_pk_norm_i16_f32(v(5), v(1), v(2))
+        I.v_mullit_f32(v(5), v(1), v(2), s(3))
+        I.v_dot2_f16_f16(v(5), v(1), v(2), v(3))
+        I.v_fma_mix_f32(v(5), v(1), v(2), v(3), op_sel_hi=[1, 1, 1])
+        I.s_version(0x1234)
+    _check(body, [
+        "v_xor3_b32 v5, v1, v2, s3",
+        "v_maxmin_i32 v5, v1, v2, s3",
+        "v_minmax_u32 v5, v1, v2, v3",
+        "v_add_nc_i32 v5, v1, v2 clamp",
+        "v_sub_nc_u16 v5, v1, v2",
+        "v_and_b16 v5, v1, v2",
+        "v_cvt_pk_norm_i16_f32 v5, v1, v2",
+        "v_mullit_f32 v5, v1, v2, s3",
+        "v_dot2_f16_f16 v5, v1, v2, v3",
+        "v_fma_mix_f32 v5, v1, v2, v3 op_sel_hi:[1, 1, 1]",
+        "s_version 4660",
+    ])
+
+
+def test_rdna4_wmma_not_bound_to_gfx11_shapes():
+    # gfx12 WMMA shapes differ, so class B stays open on rdna4 and no facade method exists.
+    assert not hasattr(RDNA4, "v_wmma_i32_16x16x16_iu8")
+    assert not hasattr(RDNA4, "v_wmma_f32_16x16x16_f16")
+
+
+if __name__ == "__main__":
+    sys.exit(pytest.main([__file__, "-v"]))

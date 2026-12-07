@@ -103,6 +103,17 @@ VINTERP = _v_selector("ENC_VINTERP")
 VSAMPLE = _v_selector("ENC_VSAMPLE")
 VSCRATCH = _v_selector("ENC_VSCRATCH")
 
+# gfx12 WMMA/SWMMAC operand shapes differ from gfx11. For example, in wave32
+# f16 A/B is 4 VGPRs on gfx12 but 8 on gfx11. The rdna3_5 VOP3P wrapper encodes
+# the gfx11 shapes, so on gfx12 those names must NOT bind to it. They stay
+# unimplemented until a gfx12 WMMA pass derives shapes from
+# llvm/test/MC/AMDGPU/gfx12_asm_wmma_w32.s. (Class B is still open on rdna4.)
+def VOP3P(instruction: str):
+    if instruction.startswith(("v_wmma_", "v_swmmac_")):
+        return _not_impl(instruction)
+    return rdna3_5.VOP3P(instruction)
+
+
 ENCODINGS: EncodingLUT = {
     # shared scalar/VOP formats — rdna3.5 module (tolerant CDNA3 selectors)
     'ENC_SMEM': rdna3_5.SMEM,
@@ -131,8 +142,8 @@ ENCODINGS: EncodingLUT = {
     'VOP3_SDST_ENC_INST_LITERAL': rdna3_5.VOP3_SDST,
     'VOP3_SDST_ENC_VOP_DPP16': VOP3_SDST_ENC_VOP_DPP16,
     'VOP3_SDST_ENC_VOP_DPP8': VOP3_SDST_ENC_VOP_DPP8,
-    'ENC_VOP3P': rdna3_5.VOP3P,
-    'VOP3P_INST_LITERAL': rdna3_5.VOP3P,
+    'ENC_VOP3P': VOP3P,
+    'VOP3P_INST_LITERAL': VOP3P,
     'VOP3P_VOP_DPP16': VOP3P_VOP_DPP16,
     'VOP3P_VOP_DPP8': VOP3P_VOP_DPP8,
     'ENC_VOPC': rdna3_5.VOPC,
