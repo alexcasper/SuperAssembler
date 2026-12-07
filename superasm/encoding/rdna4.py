@@ -17,7 +17,7 @@ from types import FunctionType
 
 from ..function import Function
 from ..operands import Opr
-from ..regs import UImm16, VReg, to_opr, to_uimm16
+from ..regs import SReg, UImm16, VReg, to_opr, to_uimm16
 from ..gen.rdna4_vfields import RDNA4_V_FIELDS
 from . import cdna3, rdna3_5
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
@@ -176,10 +176,27 @@ def _vop3_2src_f16_opsel(instruction: str, context: Function, vdst: VReg, src0: 
     return vdst
 
 
+# Pseudo-scalar transcendentals v_s_{exp,log,rcp,rsq,sqrt}_{f32,f16}
+# (RDNA4 ISA 7.10). VOP3, single lane, with both source and destination SGPRs.
+# The destination goes in VDST, and VCC is not allowed there. OPSEL must be
+# zero, so no op_sel is offered. f16 data sits in bits [15:0], and the upper
+# half of the destination is zeroed. clamp/omod are accepted by llvm-mc gfx1201.
+def _vop3_pseudo_scalar_trans(instruction: str, context: Function, sdst: SReg, src: cdna3.VOP3_SRC32_d578c4,
+                              clamp: int | None = None, mul: int | None = None, div: int | None = None) -> SReg:
+    assert isinstance(sdst, SReg), f"{instruction}: destination must be an SGPR (VCC not allowed)"
+    assert not isinstance(src, VReg), f"{instruction}: source must be an SGPR or constant"
+    context.add_inst(instruction, sdst, to_opr(src), cdna3.to_clamp_mod(clamp), cdna3.to_mul_mod(mul), cdna3.to_div_mod(div))
+    return sdst
+
+
 _VOP3_GFX12_CUSTOM = {
     "v_maximum_f16": (_vop3_2src_f16_opsel, "v_maximum_f16"),
     "v_minimum_f16": (_vop3_2src_f16_opsel, "v_minimum_f16"),
 }
+for _op in ("exp", "log", "rcp", "rsq", "sqrt"):
+    for _t in ("f32", "f16"):
+        _VOP3_GFX12_CUSTOM[f"v_s_{_op}_{_t}"] = (_vop3_pseudo_scalar_trans, f"v_s_{_op}_{_t}")
+del _op, _t
 # 2-src *_num: the VOP2 form exists; the VOP3 form is emitted as <name>_e64.
 # The f16 e64 forms are VOP2-promoted and take no op_sel in llvm-mc's fake16
 # mode ("not a valid operand"), so they use the clamp+omod v_max_f16 shape.

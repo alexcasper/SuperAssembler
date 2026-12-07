@@ -259,5 +259,41 @@ def test_rdna4_g2_num_family():
     ])
 
 
+# gfx12-new family 3: pseudo-scalar transcendentals v_s_* (SGPR dst/src, RDNA4 ISA 7.10).
+def test_rdna4_g3_pseudo_scalar_trans():
+    s = SReg
+
+    def body(I):
+        I.v_s_exp_f32(s(5), s(1))
+        I.v_s_log_f32(s(5), neg(s(1)), clamp=1)
+        I.v_s_rcp_f32(s(5), abs(s(1)), mul=2)
+        I.v_s_rsq_f32(s(5), 1.0)
+        I.v_s_sqrt_f32(s(5), s(1), div=2)
+        I.v_s_exp_f16(s(5), s(1))
+        I.v_s_log_f16(s(5), neg(s(1)))
+        I.v_s_rcp_f16(s(5), s(1), clamp=1)
+        I.v_s_rsq_f16(s(5), abs(s(1)))
+        I.v_s_sqrt_f16(s(5), s(1))
+    _check(body, [
+        "v_s_exp_f32 s5, s1",
+        "v_s_log_f32 s5, neg(s1) clamp",
+        "v_s_rcp_f32 s5, abs(s1) mul:2",
+        "v_s_rsq_f32 s5, 1.0",
+        "v_s_sqrt_f32 s5, s1 div:2",
+        "v_s_exp_f16 s5, s1",
+        "v_s_log_f16 s5, neg(s1)",
+        "v_s_rcp_f16 s5, s1 clamp",
+        "v_s_rsq_f16 s5, abs(s1)",
+        "v_s_sqrt_f16 s5, s1",
+    ])
+
+
+def test_rdna4_g3_pseudo_scalar_trans_rejects_vgprs():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_s_exp_f32(VReg(5), SReg(1)))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_s_exp_f32(SReg(5), VReg(1)))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

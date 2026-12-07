@@ -1415,6 +1415,16 @@ class Instructions(StrEnum):
     v_maximumminimum_f32 = "v_maximumminimum_f32" #VOP3_INST_LITERAL
     v_minimummaximum_f16 = "v_minimummaximum_f16" #VOP3_INST_LITERAL
     v_maximumminimum_f16 = "v_maximumminimum_f16" #VOP3_INST_LITERAL
+    v_s_exp_f32 = "v_s_exp_f32" #VOP3_INST_LITERAL
+    v_s_exp_f16 = "v_s_exp_f16" #VOP3_INST_LITERAL
+    v_s_log_f32 = "v_s_log_f32" #VOP3_INST_LITERAL
+    v_s_log_f16 = "v_s_log_f16" #VOP3_INST_LITERAL
+    v_s_rcp_f32 = "v_s_rcp_f32" #VOP3_INST_LITERAL
+    v_s_rcp_f16 = "v_s_rcp_f16" #VOP3_INST_LITERAL
+    v_s_rsq_f32 = "v_s_rsq_f32" #VOP3_INST_LITERAL
+    v_s_rsq_f16 = "v_s_rsq_f16" #VOP3_INST_LITERAL
+    v_s_sqrt_f32 = "v_s_sqrt_f32" #VOP3_INST_LITERAL
+    v_s_sqrt_f16 = "v_s_sqrt_f16" #VOP3_INST_LITERAL
     v_div_scale_f32 = "v_div_scale_f32" #VOP3_SDST_ENC_INST_LITERAL
     v_div_scale_f64 = "v_div_scale_f64" #VOP3_SDST_ENC_INST_LITERAL
     v_add_co_u32_e64 = "v_add_co_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
