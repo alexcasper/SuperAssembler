@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "samples", "rdn
 from superasm.asmfile import AsmFile  # noqa: E402
 from superasm.gen.rdna3_5_isa import RDNA3_5, Function, kernel  # noqa: E402
 from superasm.operands import NULL  # noqa: E402
-from superasm.regs import SReg, VReg, VccLo  # noqa: E402
+from superasm.regs import SReg, VReg, VccLo, abs, neg  # noqa: E402
 
 VCC_LO = VccLo()
 
@@ -204,6 +204,31 @@ def test_class_d1_int32():
         "v_minmax_u32 v5, v1, v2, v3",
         "v_add_nc_i32 v5, v1, v2 clamp",
         "v_sub_nc_i32 v5, v1, s2",
+    ])
+
+
+# D2: f32, bound to the CDNA3 v_max3_f32 / v_fma_f32 (clamp, omod) and v_cvt_pknorm_*_f32 shapes.
+def test_class_d2_f32():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_maxmin_f32(v(5), neg(v(1)), abs(v(2)), s(3), clamp=1, mul=2)
+        I.v_minmax_f32(v(5), v(1), v(2), v(3), div=2)
+        I.v_fma_dx9_zero_f32(v(5), v(1), v(2), s(3), clamp=1, mul=4)
+        I.v_mullit_f32(v(5), v(1), v(2), s(3), clamp=1)
+        I.v_cvt_pk_i16_f32(v(5), v(1), v(2))
+        I.v_cvt_pk_u16_f32(v(5), neg(v(1)), abs(v(2)))
+        I.v_cvt_pk_norm_i16_f32(v(5), v(1), v(2))
+        I.v_cvt_pk_norm_u16_f32(v(5), v(1), s(2))
+    _check(body, [
+        "v_maxmin_f32 v5, neg(v1), abs(v2), s3 clamp mul:2",
+        "v_minmax_f32 v5, v1, v2, v3 div:2",
+        "v_fma_dx9_zero_f32 v5, v1, v2, s3 clamp mul:4",
+        "v_mullit_f32 v5, v1, v2, s3 clamp",
+        "v_cvt_pk_i16_f32 v5, v1, v2",
+        "v_cvt_pk_u16_f32 v5, neg(v1), abs(v2)",
+        "v_cvt_pk_norm_i16_f32 v5, v1, v2",
+        "v_cvt_pk_norm_u16_f32 v5, v1, s2",
     ])
 
 

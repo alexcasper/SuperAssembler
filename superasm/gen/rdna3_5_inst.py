@@ -1361,6 +1361,7 @@ class Instructions(StrEnum):
     v_pk_fmac_f16 = "v_pk_fmac_f16" #VOP2_INST_LITERAL
     v_fma_dx9_zero_f32_e64_dpp = "v_fma_dx9_zero_f32_e64_dpp" #VOP3_VOP_DPP8
     v_fma_legacy_f32 = "v_fma_legacy_f32" #VOP3_VOP_DPP8
+    v_fma_dx9_zero_f32 = "v_fma_dx9_zero_f32" #VOP3_INST_LITERAL
     v_mad_i32_i24_e64_dpp = "v_mad_i32_i24_e64_dpp" #VOP3_VOP_DPP16
     v_mad_i32_i24 = "v_mad_i32_i24" #VOP3_INST_LITERAL
     v_mad_u32_u24_e64_dpp = "v_mad_u32_u24_e64_dpp" #VOP3_VOP_DPP16
@@ -1389,6 +1390,7 @@ class Instructions(StrEnum):
     v_alignbyte_b32_e64_dpp = "v_alignbyte_b32_e64_dpp" #VOP3_VOP_DPP16
     v_alignbyte_b32 = "v_alignbyte_b32" #VOP3_INST_LITERAL
     v_mullit_f32_e64_dpp = "v_mullit_f32_e64_dpp" #VOP3_VOP_DPP8
+    v_mullit_f32 = "v_mullit_f32" #VOP3_INST_LITERAL
     v_min3_f32_e64_dpp = "v_min3_f32_e64_dpp" #VOP3_VOP_DPP16
     v_min3_f32 = "v_min3_f32" #VOP3_INST_LITERAL
     v_min3_i32_e64_dpp = "v_min3_i32_e64_dpp" #VOP3_VOP_DPP16
@@ -1478,7 +1480,9 @@ class Instructions(StrEnum):
     v_mad_i32_i16 = "v_mad_i32_i16" #VOP3_INST_LITERAL
     v_cndmask_b16_e64_dpp = "v_cndmask_b16_e64_dpp" #VOP3_VOP_DPP8
     v_maxmin_f32_e64_dpp = "v_maxmin_f32_e64_dpp" #VOP3_VOP_DPP8
+    v_maxmin_f32 = "v_maxmin_f32" #VOP3_INST_LITERAL
     v_minmax_f32_e64_dpp = "v_minmax_f32_e64_dpp" #VOP3_VOP_DPP8
+    v_minmax_f32 = "v_minmax_f32" #VOP3_INST_LITERAL
     v_maxmin_f16_e64_dpp = "v_maxmin_f16_e64_dpp" #VOP3_VOP_DPP8
     v_minmax_f16_e64_dpp = "v_minmax_f16_e64_dpp" #VOP3_VOP_DPP8
     v_maxmin_u32_e64_dpp = "v_maxmin_u32_e64_dpp" #VOP3_VOP_DPP8
@@ -1507,7 +1511,9 @@ class Instructions(StrEnum):
     v_mul_lo_u16_e64_dpp = "v_mul_lo_u16_e64_dpp" #VOP3_VOP_DPP8
     v_mul_lo_u16_e64 = "v_mul_lo_u16_e64" #VOP3_INST_LITERAL
     v_cvt_pk_i16_f32_e64_dpp = "v_cvt_pk_i16_f32_e64_dpp" #VOP3_VOP_DPP8
+    v_cvt_pk_i16_f32 = "v_cvt_pk_i16_f32" #VOP3_INST_LITERAL
     v_cvt_pk_u16_f32_e64_dpp = "v_cvt_pk_u16_f32_e64_dpp" #VOP3_VOP_DPP8
+    v_cvt_pk_u16_f32 = "v_cvt_pk_u16_f32" #VOP3_INST_LITERAL
     v_max_u16_e64_e64_dpp = "v_max_u16_e64_e64_dpp" #VOP3_VOP_DPP16
     v_max_u16_e64_dpp = "v_max_u16_e64_dpp" #VOP3_VOP_DPP8
     v_max_u16_e64 = "v_max_u16_e64" #VOP3_INST_LITERAL
@@ -1540,8 +1546,10 @@ class Instructions(StrEnum):
     v_mbcnt_hi_u32_b32 = "v_mbcnt_hi_u32_b32" #VOP3_INST_LITERAL
     v_cvt_pk_norm_i16_f32_e64_dpp = "v_cvt_pk_norm_i16_f32_e64_dpp" #VOP3_VOP_DPP8
     v_cvt_pknorm_i16_f32 = "v_cvt_pknorm_i16_f32" #VOP3_VOP_DPP8
+    v_cvt_pk_norm_i16_f32 = "v_cvt_pk_norm_i16_f32" #VOP3_INST_LITERAL
     v_cvt_pk_norm_u16_f32_e64_dpp = "v_cvt_pk_norm_u16_f32_e64_dpp" #VOP3_VOP_DPP8
     v_cvt_pknorm_u16_f32 = "v_cvt_pknorm_u16_f32" #VOP3_VOP_DPP8
+    v_cvt_pk_norm_u16_f32 = "v_cvt_pk_norm_u16_f32" #VOP3_INST_LITERAL
     v_cvt_pk_u16_u32_e64_dpp = "v_cvt_pk_u16_u32_e64_dpp" #VOP3_VOP_DPP16
     v_cvt_pk_u16_u32 = "v_cvt_pk_u16_u32" #VOP3_INST_LITERAL
     v_cvt_pk_i16_i32_e64_dpp = "v_cvt_pk_i16_i32_e64_dpp" #VOP3_VOP_DPP16

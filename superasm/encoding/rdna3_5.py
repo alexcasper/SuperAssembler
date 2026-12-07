@@ -245,6 +245,11 @@ _VOP3_GFX11_SIBLING: dict[str, str] = {
     "v_maxmin_i32": "v_max3_i32", "v_minmax_i32": "v_max3_i32",
     "v_maxmin_u32": "v_max3_u32", "v_minmax_u32": "v_max3_u32",
     "v_add_nc_i32": "v_add_i32", "v_sub_nc_i32": "v_sub_i32",
+    # D2: f32 (3-src float with clamp/omod; 2-src f32 -> packed-16 converts)
+    "v_maxmin_f32": "v_max3_f32", "v_minmax_f32": "v_max3_f32",
+    "v_fma_dx9_zero_f32": "v_fma_f32", "v_mullit_f32": "v_fma_f32",
+    "v_cvt_pk_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_u16_f32": "v_cvt_pknorm_u16_f32",
+    "v_cvt_pk_norm_i16_f32": "v_cvt_pknorm_i16_f32", "v_cvt_pk_norm_u16_f32": "v_cvt_pknorm_u16_f32",
 }
 
 
