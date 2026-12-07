@@ -1,19 +1,23 @@
 # Copyright Advanced Micro Devices, Inc.
 # SPDX-License-Identifier: MIT
 
-# RDNA4 (gfx1201) encoding module — first pass (branch rdna4).
+# RDNA4 (gfx1201) encoding module — first pass (branch rdna4, stacked on
+# rdna3.5).
 #
 # ISA source: isa/amdgpu_isa_rdna4.xml (machine-readable spec,
-# Architecture "AMD RDNA 4", 1264 instructions). Reuses the rdna3.5/CDNA3
-# encoder set for the shared scalar/VOP formats. gfx12 renames the memory/
-# image/export families to unified V-formats — stubbed as skip-selectors in
-# this first pass (named TODOs):
-#   ENC_VBUFFER, ENC_VDS, ENC_VDSDIR, ENC_VEXPORT, ENC_VFLAT, ENC_VGLOBAL,
-#   ENC_VIMAGE, ENC_VINTERP, ENC_VSAMPLE, ENC_VSCRATCH, VOPDXY, DPP8.
-# *_VOP_DPP16 maps onto the CDNA3 DPP32 selectors where the base format
-# matches; VOP3-family DPP16/DPP8 combined encoders are the next pass.
+# Architecture "AMD RDNA 4", 1264 instructions). Shared scalar/VOP formats
+# reuse the rdna3.5/CDNA3 tolerant selector set; the gfx12 unified memory/
+# image/export families (V-prefixed) are table-driven emitters built from
+# the per-instruction operand field names extracted from the spec
+# (superasm/gen/rdna4_vfields.py). llvm mnemonics for these are the plain
+# instruction names, so the emitters are positional pass-throughs.
+# Stubbed: VOPDXY dual-issue encodings, DPP8, VOP3-family DPP16/DPP8.
 
-from . import rdna3_5
+from types import FunctionType
+
+from ..function import Function
+from ..gen.rdna4_vfields import RDNA4_V_FIELDS
+from . import cdna3, rdna3_5
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -21,30 +25,25 @@ def _not_impl(instruction: str) -> tuple[None, str]:
     return None, instruction
 
 
-ENC_VBUFFER = _not_impl      # TODO(rdna4): buffer_* (gfx12 unified MTBUF/MUBUF)
-ENC_VDS = _not_impl          # TODO(rdna4): ds_* (gfx11 DS family on gfx12)
-ENC_VDSDIR = _not_impl       # TODO(rdna4): ds_load_*_d / ds_store_*_d
-ENC_VEXPORT = _not_impl      # TODO(rdna4): exp (gfx12 renamed ENC_EXP)
-ENC_VFLAT = _not_impl        # TODO(rdna4): flat_* / scratch_*
-ENC_VGLOBAL = _not_impl      # TODO(rdna4): global_load/store_*
-ENC_VIMAGE = _not_impl       # TODO(rdna4): image_*
-ENC_VINTERP = _not_impl      # TODO(rdna4): v_interp_p* (carried from gfx11)
-ENC_VSAMPLE = _not_impl      # TODO(rdna4): sample_* (gfx12 image sampler)
-ENC_VSCRATCH = _not_impl     # TODO(rdna4): scratch_load/store_*
-VOPDXY = _not_impl           # TODO(rdna4): v_dual_* dual-issue encodings
-
-
 def _dpp8(instruction: str) -> tuple[None, str]:
-    # TODO(rdna4): DPP8 (8-bit dpp_ctrl) — distinct bit layout from DPP32
+    # TODO(rdna4): DPP8 (8-bit dpp_ctrl) — same recipe as rdna3.5 Dpp8Mod
     return _not_impl(instruction)
 
 
 def VOP3_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    # TODO(rdna4): VOP3+DPP16 combined encoding (vop3 modifiers + dpp16)
+    # TODO(rdna4): VOP3+DPP16 combined encoding
     return _not_impl(instruction)
 
 
 def VOP3_VOP_DPP8(instruction: str) -> tuple[None, str]:
+    return _not_impl(instruction)
+
+
+def VOP3_SDST_ENC_VOP_DPP16(instruction: str) -> tuple[None, str]:
+    return _not_impl(instruction)
+
+
+def VOP3_SDST_ENC_VOP_DPP8(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
@@ -56,13 +55,53 @@ def VOP3P_VOP_DPP8(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
-def VOP3_SDST_ENC_VOP_DPP16(instruction: str) -> tuple[None, str]:
+def VOPC_VOP_DPP16(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
-def VOP3_SDST_ENC_VOP_DPP8(instruction: str) -> tuple[None, str]:
+def VOPC_VOP_DPP8(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
+
+def VOPDXY(instruction: str) -> tuple[None, str]:
+    # TODO(rdna4): v_dual_* dual-issue encodings
+    return _not_impl(instruction)
+
+
+# ── gfx12 unified V-format families: table-driven emitters ──────────────
+# The machine-readable spec provides per-instruction operand field names
+# (superasm/gen/rdna4_vfields.py); the gfx12 llvm mnemonics are the plain
+# instruction names, so the emitter is a straight positional pass-through.
+
+def _make_mem_impl(fields):
+    args = ", ".join(fields)
+    src = f"def _impl(instruction, context, {args}):\n    context.add_inst(instruction, {args})\n"
+    ns: dict = {}
+    exec(src, {"Function": Function}, ns)
+    impl = ns["_impl"]
+    impl.__module__ = "superasm.encoding.rdna4"
+    return impl
+
+
+def _v_selector(encoding_name: str):
+    def sel(instruction: str):
+        fields = RDNA4_V_FIELDS.get(instruction)
+        if not fields:
+            return None, instruction
+        return _make_mem_impl(fields), instruction
+    return sel
+
+
+VBUFFER = _v_selector("ENC_VBUFFER")
+VDS = _v_selector("ENC_VDS")
+VDSDIR = _v_selector("ENC_VDSDIR")
+VEXPORT = _v_selector("ENC_VEXPORT")
+VFLAT = _v_selector("ENC_VFLAT")
+VGLOBAL = _v_selector("ENC_VGLOBAL")
+VIMAGE = _v_selector("ENC_VIMAGE")
+VINTERP = _v_selector("ENC_VINTERP")
+VSAMPLE = _v_selector("ENC_VSAMPLE")
+VSCRATCH = _v_selector("ENC_VSCRATCH")
 
 ENCODINGS: EncodingLUT = {
     # shared scalar/VOP formats — rdna3.5 module (tolerant CDNA3 selectors)
@@ -98,21 +137,21 @@ ENCODINGS: EncodingLUT = {
     'VOP3P_VOP_DPP8': VOP3P_VOP_DPP8,
     'ENC_VOPC': rdna3_5.VOPC,
     'VOPC_INST_LITERAL': rdna3_5.VOPC,
-    'VOPC_VOP_DPP16': rdna3_5.VOPC_VOP_DPP16,
-    'VOPC_VOP_DPP8': _dpp8,
+    'VOPC_VOP_DPP16': VOPC_VOP_DPP16,
+    'VOPC_VOP_DPP8': VOPC_VOP_DPP8,
     'VOPDXY': VOPDXY,
     'VOPDXY_INST_LITERAL': VOPDXY,
-    # gfx12 unified memory/image/export formats — stubbed first pass
-    'ENC_VBUFFER': ENC_VBUFFER,
-    'ENC_VDS': ENC_VDS,
-    'ENC_VDSDIR': ENC_VDSDIR,
-    'ENC_VEXPORT': ENC_VEXPORT,
-    'ENC_VFLAT': ENC_VFLAT,
-    'ENC_VGLOBAL': ENC_VGLOBAL,
-    'ENC_VIMAGE': ENC_VIMAGE,
-    'ENC_VINTERP': ENC_VINTERP,
-    'ENC_VSAMPLE': ENC_VSAMPLE,
-    'ENC_VSCRATCH': ENC_VSCRATCH,
+    # gfx12 unified memory/image/export formats — table-driven
+    'ENC_VBUFFER': VBUFFER,
+    'ENC_VDS': VDS,
+    'ENC_VDSDIR': VDSDIR,
+    'ENC_VEXPORT': VEXPORT,
+    'ENC_VFLAT': VFLAT,
+    'ENC_VGLOBAL': VGLOBAL,
+    'ENC_VIMAGE': VIMAGE,
+    'ENC_VINTERP': VINTERP,
+    'ENC_VSAMPLE': VSAMPLE,
+    'ENC_VSCRATCH': VSCRATCH,
 }
 
 EXPORTS: ExportTypes = dict(rdna3_5.EXPORTS)

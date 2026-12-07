@@ -12,8 +12,19 @@
 # *_VOP_DPP16 maps onto the CDNA3 DPP (32-bit control) selectors.
 
 from types import FunctionType
+from typing import Sequence
+import inspect
 
 from . import cdna3
+from .cdna3 import (
+    to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    to_div_mod, to_mul_mod, to_quadperm_mod, to_rowhalfmirror_mod,
+    to_rowmirror_mod, to_rownewbcast_mod, to_rowror_mod, to_rowshl_mod,
+    to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
+)
+from ..function import Function
+from ..operands import Mod
+from ..regs import VReg, Vcc, to_opr
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
 
@@ -50,8 +61,79 @@ def VOPDXY(instruction: str) -> tuple[None, str]:
 
 
 def _dpp8(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): DPP8 (8-bit dpp_ctrl) — distinct bit layout from DPP32
+    # fallback: DPP8 forms whose base family has no dpp8 impl yet
     return _not_impl(instruction)
+
+
+class Dpp8Mod(Mod):
+    """DPP8 control: dpp8:[s0..s7] (8 one-bit-per-lane selection values)."""
+
+    def __init__(self, sel8: Sequence[int]) -> None:
+        super().__init__("dpp8")
+        assert len(sel8) == 8, f"Dpp8Sel needs 8 values, got {sel8}"
+        self.sel8: Sequence[int] = sel8
+
+    def eval(self) -> str:
+        return "dpp8:[" + ", ".join(str(v) for v in self.sel8) + "]"
+
+
+def _vop1_dpp8(instruction: str, context: Function, vdst: VReg, vsrc: VReg,
+               dpp8: Sequence[int]) -> VReg:
+    # gfx11 DPP8 for VOP1 = llvm mnemonic <base>_dpp + dpp8:[...] modifier
+    context.add_inst(instruction, vdst, vsrc, Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vop2_dpp8(instruction: str, context: Function, vdst: VReg, src0: VReg, src1: VReg,
+               dpp8: Sequence[int]) -> VReg:
+    context.add_inst(instruction, vdst, src0, src1, Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vop3_e64_dpp8(instruction: str, context: Function, vdst: VReg, src0, src1, src2,
+                   dpp8: Sequence[int]) -> VReg:
+    # VOP3+DPP8: llvm mnemonic <base>_e64_dpp (int-style; no clamp/omod here)
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1),
+                     cdna3.to_opr(src2), Dpp8Mod(dpp8))
+    return vdst
+
+
+def _vopc_dpp8_vcc(instruction: str, context: Function, dst: Vcc, src0: VReg, src1: VReg,
+                   dpp8: Sequence[int]) -> Vcc:
+    context.add_inst(instruction, dst, src0, src1, Dpp8Mod(dpp8))
+    return dst
+
+
+def _vopc_dpp8_exec(instruction: str, context: Function, src0: VReg, src1: VReg,
+                    dpp8: Sequence[int]) -> None:
+    # v_cmpx_*_dpp8: exec is the implicit destination
+    context.add_inst(instruction, src0, src1, Dpp8Mod(dpp8))
+
+
+def VOP1_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop1_dpp8, instruction + "_dpp"
+
+
+def VOP2_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop2_dpp8, instruction + "_dpp"
+
+
+def VOP3_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop3_e64_dpp8, instruction + "_e64_dpp"
+
+
+def VOP3_SDST_ENC_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop3_e64_dpp8, instruction + "_e64_dpp"
+
+
+def VOP3P_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    return _vop2_dpp8, instruction + "_dpp"
+
+
+def VOPC_VOP_DPP8(instruction: str) -> tuple[FunctionType | None, str]:
+    if instruction.startswith("v_cmpx"):
+        return _vopc_dpp8_exec, instruction
+    return _vopc_dpp8_vcc, instruction
 
 
 def _tolerant(selector):
@@ -134,27 +216,147 @@ MTBUF = _tolerant(cdna3.MTBUF)
 
 
 def VOP1_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
-    return cdna3.VOP1_dpp(instruction=instruction)
+    # gfx11 DPP16 for VOP1 = llvm mnemonic <base>_dpp, DPP32 control — the
+    # CDNA3 dpp selectors accept that mnemonic via their base fallback.
+    try:
+        return cdna3.VOP1_dpp(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
 def VOP2_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
-    return cdna3.VOP2_VOP_DPP(instruction=instruction)
+    # gfx11 DPP16 for VOP2 = llvm mnemonic <base>_dpp, DPP32 control
+    try:
+        return cdna3.VOP2_VOP_DPP(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
-def VOP3_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    # TODO(rdna3.5): VOP3+DPP16 combined encoding (vop3 sel-modifiers + dpp)
-    return _not_impl(instruction)
+def _vop3_e64_dpp_2src(instruction: str, context: Function, vdst: VReg, src0, src1,
+                       quad_perm=None, row_mirror=None, row_half_mirror=None,
+                       row_bcast=None, wave_shl=None, wave_rol=None,
+                       wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                       row_ror=None, row_newbcast=None, row_mask=None,
+                       bank_mask=None, bound_ctrl=None) -> VReg:
+    # VOP3+DPP16 (2-src): llvm mnemonic <base>_e64_dpp, dpp16 ctrl modifiers.
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1),
+                     to_quadperm_mod(quad_perm), cdna3.to_rowmirror_mod(row_mirror),
+                     to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     to_boundctrl_mod(bound_ctrl))
+    return vdst
 
 
-def VOP3P_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    return _not_impl(instruction)
+def _vop3_e64_dpp_3src(instruction: str, context: Function, vdst: VReg, src0, src1, src2,
+                       clamp: int | None = None, mul: int | None = None,
+                       div: int | None = None,
+                       quad_perm=None, row_mirror=None, row_half_mirror=None,
+                       row_bcast=None, wave_shl=None, wave_rol=None,
+                       wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                       row_ror=None, row_newbcast=None, row_mask=None,
+                       bank_mask=None, bound_ctrl=None) -> VReg:
+    # VOP3+DPP16 (3-src, clamp/omod variants): base modifiers passed through.
+    context.add_inst(instruction, vdst, cdna3.to_opr(src0), cdna3.to_opr(src1), cdna3.to_opr(src2),
+                     to_clamp_mod(clamp), cdna3.to_mul_mod(mul), cdna3.to_div_mod(div),
+                     to_quadperm_mod(quad_perm), cdna3.to_rowmirror_mod(row_mirror),
+                     to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     to_boundctrl_mod(bound_ctrl))
+    return vdst
+
+
+def VOP3_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    """VOP3+DPP16 combined form: llvm mnemonic <base>_e64_dpp. Dispatch on the
+    base VOP3 impl's modifier signature (plain / clamp / clamp+omod, 2- or
+    3-src); opsel/neg variants are skipped for now."""
+    try:
+        base_impl, llvm = cdna3.VOP3(instruction=instruction)
+    except Exception:
+        return None, instruction
+    if base_impl is None:
+        return None, instruction
+    name = getattr(base_impl, "__name__", "")
+    n_src = len([p for p in inspect.signature(base_impl).parameters
+                 if p.startswith("src")])
+    has_omod = "_omod" in name
+    has_clamp = "_clamp" in name or has_omod
+    if "_opsel" in name or "_neg" in name:
+        return None, instruction  # TODO(rdna3.5): opsel/neg VOP3-DPP16 variants
+    if n_src == 3:
+        if has_omod:
+            return _vop3_e64_dpp_3src, llvm + "_e64_dpp"
+        if has_clamp:
+            return _tolerant(_vop3_e64_dpp_3src), llvm + "_e64_dpp"
+        return _vop3_e64_dpp_3src, llvm + "_e64_dpp"
+    if n_src == 2:
+        return _vop3_e64_dpp_2src, llvm + "_e64_dpp"
+    return None, instruction
+
+
+def _vopc_dpp16_vcc(instruction: str, context: Function, dst: Vcc, src0: VReg, src1: VReg,
+                    quad_perm=None, row_mirror=None, row_half_mirror=None,
+                    row_bcast=None, wave_shl=None, wave_rol=None,
+                    wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                    row_ror=None, row_newbcast=None, row_mask=None,
+                    bank_mask=None, bound_ctrl=None) -> Vcc:
+    # VOPC+DPP16: llvm keeps the base mnemonic (dst is vcc, implied by the
+    # mnemonic family); dpp16 ctrl + row/bank masks appended.
+    context.add_inst(instruction, dst, src0, src1,
+                     to_quadperm_mod(quad_perm), to_rowmirror_mod(row_mirror),
+                     cdna3.to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     cdna3.to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     cdna3.to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     cdna3.to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     cdna3.to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     cdna3.to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     cdna3.to_boundctrl_mod(bound_ctrl))
+    return dst
+
+
+def _vopc_dpp16_exec(instruction: str, context: Function, src0: VReg, src1: VReg,
+                     quad_perm=None, row_mirror=None, row_half_mirror=None,
+                     row_bcast=None, wave_shl=None, wave_rol=None,
+                     wave_shr=None, wave_ror=None, row_shl=None, row_shr=None,
+                     row_ror=None, row_newbcast=None, row_mask=None,
+                     bank_mask=None, bound_ctrl=None) -> None:
+    # v_cmpx_*_dpp: exec is the implicit destination (no dst operand).
+    context.add_inst(instruction, src0, src1,
+                     to_quadperm_mod(quad_perm), to_rowmirror_mod(row_mirror),
+                     cdna3.to_rowhalfmirror_mod(row_half_mirror), cdna3.to_rowbcast_mod(row_bcast),
+                     cdna3.to_waveshl_mod(wave_shl), cdna3.to_waverol_mod(wave_rol),
+                     cdna3.to_waveshr_mod(wave_shr), cdna3.to_waveror_mod(wave_ror),
+                     cdna3.to_rowshl_mod(row_shl), cdna3.to_rowshr_mod(row_shr),
+                     cdna3.to_rowror_mod(row_ror), cdna3.to_rownewbcast_mod(row_newbcast),
+                     cdna3.to_rowmask_mod(row_mask), cdna3.to_bankmask_mod(bank_mask),
+                     cdna3.to_boundctrl_mod(bound_ctrl))
+
+
+def VOPC_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    """VOPC+DPP16: llvm keeps the base mnemonic. v_cmpx_* writes exec
+    implicitly (no dst operand); other v_cmp_* write vcc (explicit dst)."""
+    if instruction.startswith("v_cmpx"):
+        return _vopc_dpp16_exec, instruction
+    return _vopc_dpp16_vcc, instruction
+
+
+def VOP3P_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:
+    # gfx11 DPP16 for VOP3P = llvm mnemonic <base>_dpp (VOP3P base selector
+    # accepts it via its fallback)
+    try:
+        return cdna3.VOP3P(instruction=instruction + "_dpp")
+    except Exception:
+        return None, instruction
 
 
 def VOP3_SDST_ENC_VOP_DPP16(instruction: str) -> tuple[None, str]:
-    return _not_impl(instruction)
-
-
-def VOPC_VOP_DPP16(instruction: str) -> tuple[None, str]:
     return _not_impl(instruction)
 
 
@@ -182,27 +384,27 @@ ENCODINGS: EncodingLUT = {
     'ENC_VOP1': VOP1,
     'VOP1_INST_LITERAL': VOP1,
     'VOP1_VOP_DPP16': VOP1_VOP_DPP16,
-    'VOP1_VOP_DPP8': _dpp8,
+    'VOP1_VOP_DPP8': VOP1_VOP_DPP8,
     'ENC_VOP2': VOP2_BASE,
     'VOP2_INST_LITERAL': VOP2_BASE,
     'VOP2_VOP_DPP16': VOP2_VOP_DPP16,
-    'VOP2_VOP_DPP8': _dpp8,
+    'VOP2_VOP_DPP8': VOP2_VOP_DPP8,
     'ENC_VOP3': VOP3,
     'VOP3_INST_LITERAL': VOP3,
     'VOP3_VOP_DPP16': VOP3_VOP_DPP16,
-    'VOP3_VOP_DPP8': _dpp8,
+    'VOP3_VOP_DPP8': VOP3_VOP_DPP8,
     'VOP3_SDST_ENC': VOP3_SDST,
     'VOP3_SDST_ENC_INST_LITERAL': VOP3_SDST,
     'VOP3_SDST_ENC_VOP_DPP16': VOP3_SDST_ENC_VOP_DPP16,
-    'VOP3_SDST_ENC_VOP_DPP8': _dpp8,
+    'VOP3_SDST_ENC_VOP_DPP8': VOP3_SDST_ENC_VOP_DPP8,
     'ENC_VOP3P': VOP3P,
     'VOP3P_INST_LITERAL': VOP3P,
     'VOP3P_VOP_DPP16': VOP3P_VOP_DPP16,
-    'VOP3P_VOP_DPP8': _dpp8,
+    'VOP3P_VOP_DPP8': VOP3P_VOP_DPP8,
     'ENC_VOPC': VOPC,
     'VOPC_INST_LITERAL': VOPC,
     'VOPC_VOP_DPP16': VOPC_VOP_DPP16,
-    'VOPC_VOP_DPP8': _dpp8,
+    'VOPC_VOP_DPP8': VOPC_VOP_DPP8,
     'MIMG_NSA1': MIMG_NSA1,
     'VOPDXY': VOPDXY,
     'VOPDXY_INST_LITERAL': VOPDXY,
