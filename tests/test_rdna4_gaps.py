@@ -354,5 +354,25 @@ def test_rdna4_vinterp(op):
     _check(body, exp)
 
 
+# EXPORT on gfx12: same layout as gfx11, typed rdna3.5 encoder. The gfx12 mnemonic is
+# `export`, and the `exp` alias is kept.
+def test_rdna4_export():
+    v = VReg
+
+    def body(I):
+        I.export("mrt0", v(0), v(1), v(2), v(3), done=1)
+        I.export("pos4", v(4), v(5), v(6), v(7))
+        I.export("prim", v(0), OFF, OFF, OFF, done=1, row_en=1)
+        I.export("mrt1", v(8), v(9), OFF, OFF, done=1)   # 16-bit (pre-packed) export
+        I.exp("mrtz", v(0), OFF, v(2), OFF)
+    _check(body, [
+        "export mrt0 v0, v1, v2, v3 done",
+        "export pos4 v4, v5, v6, v7",
+        "export prim v0, off, off, off done row_en",
+        "export mrt1 v8, v9, off, off done",
+        "exp mrtz v0, off, v2, off",
+    ])
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

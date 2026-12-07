@@ -2027,12 +2027,12 @@ class RDNA4:
     def lds_direct_load(self, vdst): # Alias of ds_direct_load
         """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
         return rdna4._vmem_vdst(instruction=Instructions.lds_direct_load, context=self._function, vdst=vdst)
-    def export(self, tgt, vsrc0, vsrc1, vsrc2, vsrc3): 
+    def export(self, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
         """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
-        return rdna4._vmem_tgt_vsrc0_vsrc1_vsrc2_vsrc3(instruction=Instructions.export, context=self._function, tgt=tgt, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3)
-    def exp(self, tgt, vsrc0, vsrc1, vsrc2, vsrc3): # Alias of export
+        return rdna3_5._exp(instruction=Instructions.export, context=self._function, target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
+    def exp(self, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): # Alias of export
         """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
-        return rdna4._vmem_tgt_vsrc0_vsrc1_vsrc2_vsrc3(instruction=Instructions.exp, context=self._function, tgt=tgt, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3)
+        return rdna3_5._exp(instruction=Instructions.exp, context=self._function, target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
     def flat_load_u8(self, vdst, vaddr): 
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
         return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u8, context=self._function, vdst=vdst, vaddr=vaddr)
@@ -7891,12 +7891,12 @@ def ds_direct_load(vdst):
 def lds_direct_load(vdst): # Alias of ds_direct_load
     """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
     return rdna4._vmem_vdst(instruction=Instructions.lds_direct_load, context=Context.get(), vdst=vdst)
-def export(tgt, vsrc0, vsrc1, vsrc2, vsrc3): 
+def export(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
     """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
-    return rdna4._vmem_tgt_vsrc0_vsrc1_vsrc2_vsrc3(instruction=Instructions.export, context=Context.get(), tgt=tgt, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3)
-def exp(tgt, vsrc0, vsrc1, vsrc2, vsrc3): # Alias of export
+    return rdna3_5._exp(instruction=Instructions.export, context=Context.get(), target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
+def exp(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): # Alias of export
     """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
-    return rdna4._vmem_tgt_vsrc0_vsrc1_vsrc2_vsrc3(instruction=Instructions.exp, context=Context.get(), tgt=tgt, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3)
+    return rdna3_5._exp(instruction=Instructions.exp, context=Context.get(), target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
 def flat_load_u8(vdst, vaddr): 
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
     return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr)

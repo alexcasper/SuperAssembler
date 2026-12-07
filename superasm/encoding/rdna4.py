@@ -297,7 +297,9 @@ ENCODINGS: EncodingLUT = {
     'ENC_VBUFFER': VBUFFER,
     'ENC_VDS': VDS,
     'ENC_VDSDIR': VDSDIR,
-    'ENC_VEXPORT': VEXPORT,
+    # EXPORT: the gfx12 field layout is identical to gfx11 (RDNA4 ISA 15 EXPORT vs RDNA3.5 15).
+    # It uses the typed rdna3.5 encoder (target validation, OFF sources, done/row_en, no compr).
+    'ENC_VEXPORT': rdna3_5.ENC_EXP,
     'ENC_VFLAT': VFLAT,
     'ENC_VGLOBAL': VGLOBAL,
     'ENC_VIMAGE': VIMAGE,
