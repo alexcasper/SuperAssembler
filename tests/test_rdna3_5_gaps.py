@@ -132,5 +132,56 @@ def test_gap_c_carry_sdst_wave64_text():
     assert "v_add_co_u32_e64 v0, s[6:7], v1, v2" in [ln.strip() for ln in asm.splitlines()]
 
 
+# Gap B: gfx11 WMMA (VOP3P). Forms mirror llvm/test/MC/AMDGPU/gfx11_asm_wmma.s (W32).
+def _vr(a, n):
+    return [VReg(a + i) for i in range(n)]
+
+
+def test_gap_b_wmma_wave32():
+    D, A8, B8 = _vr(16, 8), _vr(0, 8), _vr(8, 8)
+    Di, A4, B4 = _vr(8, 8), _vr(0, 4), _vr(4, 4)
+    D4, A2, B2 = _vr(4, 8), _vr(0, 2), _vr(2, 2)
+
+    def body(I):
+        I.v_wmma_f32_16x16x16_f16(D, A8, B8, D)
+        I.v_wmma_f32_16x16x16_bf16(D, A8, B8, D, neg_lo=[1, 1, 0], neg_hi=[1, 1, 0])
+        I.v_wmma_f16_16x16x16_f16(D, A8, B8, D, op_sel=[0, 0, 1])
+        I.v_wmma_bf16_16x16x16_bf16(D, A8, B8, D, neg_lo=[1, 0, 0], neg_hi=[1, 0, 0])
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, Di)
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, Di, neg_lo=[1, 1, 0], neg_hi=[1, 1, 0], clamp=1)
+        I.v_wmma_i32_16x16x16_iu4(D4, A2, B2, D4, clamp=1)
+        I.v_wmma_i32_16x16x16_iu8(Di, A4, B4, 1)
+    _check(body, [
+        "v_wmma_f32_16x16x16_f16 v[16:23], v[0:7], v[8:15], v[16:23]",
+        "v_wmma_f32_16x16x16_bf16 v[16:23], v[0:7], v[8:15], v[16:23] neg_lo:[1, 1, 0] neg_hi:[1, 1, 0]",
+        "v_wmma_f16_16x16x16_f16 v[16:23], v[0:7], v[8:15], v[16:23] op_sel:[0, 0, 1]",
+        "v_wmma_bf16_16x16x16_bf16 v[16:23], v[0:7], v[8:15], v[16:23] neg_lo:[1, 0, 0] neg_hi:[1, 0, 0]",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], v[8:15]",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], v[8:15] neg_lo:[1, 1, 0] neg_hi:[1, 1, 0] clamp",
+        "v_wmma_i32_16x16x16_iu4 v[4:11], v[0:1], v[2:3], v[4:11] clamp",
+        "v_wmma_i32_16x16x16_iu8 v[8:15], v[0:3], v[4:7], 0x1",
+    ])
+
+
+@pytest.mark.parametrize("bad", [
+    lambda I: I.v_wmma_i32_16x16x16_iu8(_vr(8, 8), _vr(0, 8), _vr(4, 4), _vr(8, 8)),            # A len 8 on iu8
+    lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 6), _vr(0, 8), _vr(8, 8), _vr(16, 6)),          # D len 6
+    lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 4)),          # C != D
+    lambda I: I.v_wmma_f16_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), op_sel=[1, 0, 0]),
+    lambda I: I.v_wmma_i32_16x16x16_iu8(_vr(8, 8), _vr(0, 4), _vr(4, 4), _vr(8, 8), neg_lo=[0, 0, 1]),
+])
+def test_gap_b_wmma_rejects_illegal_forms(bad):
+    with pytest.raises(AssertionError):
+        _emit(bad)
+
+
+def test_gap_b_wmma_no_opsel_on_f32_and_no_clamp_on_float():
+    # Not offered in the signature at all (llvm-mc rejects both).
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_wmma_f32_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), op_sel=[0, 0, 1]))
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.v_wmma_f16_16x16x16_f16(_vr(16, 8), _vr(0, 8), _vr(8, 8), _vr(16, 8), clamp=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

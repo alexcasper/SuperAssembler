@@ -17,13 +17,14 @@ import inspect
 
 from . import cdna3
 from .cdna3 import (
-    to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    OpSel, to_bankmask_mod, to_boundctrl_mod, to_clamp_mod,
+    to_neg_hi_mod, to_neg_lo_mod, to_opsel_mod,
     to_div_mod, to_mul_mod, to_quadperm_mod, to_rowhalfmirror_mod,
     to_rowmirror_mod, to_rownewbcast_mod, to_rowror_mod, to_rowshl_mod,
     to_rowshr_mod, to_waverol_mod, to_waveshl_mod, to_waveshr_mod,
 )
 from ..function import Function
-from ..operands import Mod, Null
+from ..operands import InlineConstValue, Mod, Null
 from ..regs import SReg, UImm16, VReg, Vcc, VccLo, assert_if_length, assert_length, to_opr, to_uimm16
 from .generic import EncodingLUT, ExportRegisters, ExportTypes
 
@@ -284,7 +285,71 @@ def VOP3_SDST(instruction: str):
         case "v_mad_u64_u32" | "v_mad_i64_i32":
             return _vop3_sdst_mad64, instruction
     return VOP3_SDST_CDNA3(instruction)
-VOP3P = _tolerant(cdna3.VOP3P)
+VOP3P_CDNA3 = _tolerant(cdna3.VOP3P)
+
+
+# gfx11 WMMA (VOP3P), 16x16x16. Operand shapes and modifier legality come
+# from llvm/test/MC/AMDGPU/gfx11_asm_wmma.s:
+#   vdst/src2 (C/D): 8 VGPRs in wave32 (gfx1150 native), 4 in wave64.
+#   src0/src1 (A/B): f16/bf16 8 VGPRs, iu8 4, iu4 2, same in both wave sizes.
+#     VGPR tuples only; inline constants are rejected for A/B.
+#   src2 may be an inline constant (1.0 / 1).
+#   neg_lo/neg_hi: src0/src1 lanes only ([x,y,0]). For iu8/iu4 they set A/B
+#     signedness.
+#   op_sel:[0,0,1] only on f16/bf16-output forms (selects the D half).
+#   clamp only on the integer forms.
+_WMMA_AB_LEN = {"f16": 8, "bf16": 8, "iu8": 4, "iu4": 2}
+
+
+def _wmma_check(instruction: str, vdst, src0, src1, src2, neg_lo, neg_hi):
+    ab = _WMMA_AB_LEN[instruction.rsplit("_", 1)[1]]
+    assert isinstance(vdst, Sequence) and len(vdst) in (8, 4), f"{instruction}: vdst must be 8 (wave32) or 4 (wave64) VGPRs"
+    assert_length(src0, ab)
+    assert_length(src1, ab)
+    if isinstance(src2, Sequence):
+        assert len(src2) == len(vdst), f"{instruction}: src2 must match vdst length {len(vdst)}"
+    for name, n in (("neg_lo", neg_lo), ("neg_hi", neg_hi)):
+        assert n is None or (len(n) == 3 and n[2] == 0), f"{instruction}: {name} applies to src0/src1 only ([x,y,0])"
+
+
+def _wmma_f32(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, neg_lo: OpSel | None = None, neg_hi: OpSel | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3))
+    return vdst
+
+
+def _wmma_f16(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, op_sel: OpSel | None = None,
+              neg_lo: OpSel | None = None, neg_hi: OpSel | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    assert op_sel is None or list(op_sel) in ([0, 0, 0], [0, 0, 1]), f"{instruction}: op_sel must be [0,0,0] or [0,0,1]"
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_opsel_mod(op_sel=op_sel, check_cnt=3),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3))
+    return vdst
+
+
+def _wmma_int(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg], src1: Sequence[VReg],
+              src2: Sequence[VReg] | InlineConstValue, neg_lo: OpSel | None = None, neg_hi: OpSel | None = None,
+              clamp: int | None = None) -> Sequence[VReg]:
+    _wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi)
+    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2),
+                     to_neg_lo_mod(neg_lo=neg_lo, check_cnt=3), to_neg_hi_mod(neg_hi=neg_hi, check_cnt=3),
+                     to_clamp_mod(clamp))
+    return vdst
+
+
+def VOP3P(instruction: str):
+    match instruction:
+        case "v_wmma_f32_16x16x16_f16" | "v_wmma_f32_16x16x16_bf16":
+            return _wmma_f32, instruction
+        case "v_wmma_f16_16x16x16_f16" | "v_wmma_bf16_16x16x16_bf16":
+            return _wmma_f16, instruction
+        case "v_wmma_i32_16x16x16_iu8" | "v_wmma_i32_16x16x16_iu4":
+            return _wmma_int, instruction
+    return VOP3P_CDNA3(instruction)
 VOPC = _tolerant(cdna3.VOPC)
 MUBUF = _tolerant(cdna3.MUBUF)
 MTBUF = _tolerant(cdna3.MTBUF)

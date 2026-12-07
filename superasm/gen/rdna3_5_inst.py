@@ -1600,6 +1600,12 @@ class Instructions(StrEnum):
     v_fma_mix_f32_dpp = "v_fma_mix_f32_dpp" #VOP3P_VOP_DPP8
     v_fma_mixlo_f16_dpp = "v_fma_mixlo_f16_dpp" #VOP3P_VOP_DPP8
     v_fma_mixhi_f16_dpp = "v_fma_mixhi_f16_dpp" #VOP3P_VOP_DPP8
+    v_wmma_f32_16x16x16_f16 = "v_wmma_f32_16x16x16_f16" #ENC_VOP3P
+    v_wmma_f32_16x16x16_bf16 = "v_wmma_f32_16x16x16_bf16" #ENC_VOP3P
+    v_wmma_f16_16x16x16_f16 = "v_wmma_f16_16x16x16_f16" #ENC_VOP3P
+    v_wmma_bf16_16x16x16_bf16 = "v_wmma_bf16_16x16x16_bf16" #ENC_VOP3P
+    v_wmma_i32_16x16x16_iu8 = "v_wmma_i32_16x16x16_iu8" #ENC_VOP3P
+    v_wmma_i32_16x16x16_iu4 = "v_wmma_i32_16x16x16_iu4" #ENC_VOP3P
     v_cmp_f_f16 = "v_cmp_f_f16" #VOPC_VOP_DPP16
     v_cmp_f_f16_e64_e64_dpp = "v_cmp_f_f16_e64_e64_dpp" #VOP3_VOP_DPP16
     v_cmp_f_f16_e64_dpp = "v_cmp_f_f16_e64_dpp" #VOP3_VOP_DPP8
