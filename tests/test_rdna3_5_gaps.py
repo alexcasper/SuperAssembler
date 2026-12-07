@@ -67,7 +67,7 @@ def _check(body, expected: list[str]) -> None:
     asm = _emit(body)
     lines = [ln.strip() for ln in asm.splitlines()]
     for e in expected:
-        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_', 'buffer_')) and ln != 's_endpgm']}"
+        assert e in lines, f"missing {e!r}; emitted: {[ln for ln in lines if ln.startswith(('v_', 's_', 'buffer_', 'exp', 'lds_')) and ln != 's_endpgm']}"
     _assemble(asm)
 
 
@@ -360,6 +360,69 @@ def test_permlane16():
 def test_permlane16_rejects_vgpr_selects():
     with pytest.raises(AssertionError):
         _emit(lambda I: I.v_permlane16_b32(VReg(5), VReg(1), VReg(2), SReg(3)))
+
+
+def _encodings(asm: str, mcpu: str = "gfx1150") -> dict[str, str]:
+    """Map each emitted instruction line to its llvm-mc encoding bytes."""
+    mc = _llvm_mc()
+    if mc is None:
+        pytest.skip("llvm-mc not available")
+    with tempfile.TemporaryDirectory() as d:
+        src = os.path.join(d, "k.s")
+        with open(src, "w") as f:
+            f.write(asm)
+        r = subprocess.run([mc, "-triple=amdgcn-amd-amdhsa", f"-mcpu={mcpu}", "-show-encoding", src],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    out = {}
+    for ln in r.stdout.splitlines():
+        if "; encoding:" in ln:
+            text, enc = ln.split("; encoding:")
+            out[text.strip()] = enc.strip()
+    return out
+
+
+# VINTERP (ISA 15.4.1 / 12.3 Table 58): one pin per instruction.
+_VINTERP_F32 = ["v_interp_p10_f32", "v_interp_p2_f32"]
+_VINTERP_F16 = ["v_interp_p10_f16_f32", "v_interp_p2_f16_f32", "v_interp_p10_rtz_f16_f32", "v_interp_p2_rtz_f16_f32"]
+
+
+@pytest.mark.parametrize("op", _VINTERP_F32 + _VINTERP_F16)
+def test_vinterp(op):
+    v = VReg
+    f16 = op in _VINTERP_F16
+
+    def body(I):
+        fn = getattr(I, op)
+        fn(v(0), v(1), v(2), v(3))
+        fn(v(0), neg(v(1)), v(2), neg(v(3)), wait_exp=7, clamp=1)
+        if f16:
+            fn(v(0), v(1), v(2), v(3), op_sel=[1, 0, 0, 1], wait_exp=2, clamp=1)
+    exp = [f"{op} v0, v1, v2, v3", f"{op} v0, neg(v1), v2, neg(v3) clamp wait_exp:7"]
+    if f16:
+        exp.append(f"{op} v0, v1, v2, v3 clamp op_sel:[1, 0, 0, 1] wait_exp:2")
+    _check(body, exp)
+
+
+def test_vinterp_neg_really_encodes():
+    # llvm-mc silently drops |v| on VINTERP. This pins that neg() is not
+    # dropped: NEG[63:61] must differ from the plain form.
+    enc = _encodings(_emit(lambda I: (I.v_interp_p10_f32(VReg(0), VReg(1), VReg(2), VReg(3)),
+                                      I.v_interp_p10_f32(VReg(0), neg(VReg(1)), VReg(2), VReg(3)))))
+    plain = [e for t, e in enc.items() if t.startswith("v_interp_p10_f32 v0, v1,")]
+    negd = [e for t, e in enc.items() if t.startswith("v_interp_p10_f32 v0, -v1,")]
+    assert plain and negd and plain[0] != negd[0], enc
+
+
+def test_vinterp_rejects_abs_sgpr_and_bad_wait():
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_interp_p10_f32(VReg(0), abs(VReg(1)), VReg(2), VReg(3)))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_interp_p2_f32(VReg(0), SReg(1), VReg(2), VReg(3)))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_interp_p2_f32(VReg(0), VReg(1), VReg(2), VReg(3), wait_exp=8))
+    with pytest.raises(TypeError):  # op_sel is f16-only
+        _emit(lambda I: I.v_interp_p2_f32(VReg(0), VReg(1), VReg(2), VReg(3), op_sel=[1, 0, 0, 0]))
 
 
 if __name__ == "__main__":

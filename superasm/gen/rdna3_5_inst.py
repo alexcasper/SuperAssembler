@@ -878,6 +878,13 @@ class Instructions(StrEnum):
     s_ttracedata_imm = "s_ttracedata_imm" #ENC_SOPP
     s_icache_inv = "s_icache_inv" #ENC_SOPP
     s_barrier = "s_barrier" #ENC_SOPP
+    v_interp_p10_f32 = "v_interp_p10_f32" #ENC_VINTERP
+    v_interp_p2_f32 = "v_interp_p2_f32" #ENC_VINTERP
+    v_interp_p2_new_f32 = "v_interp_p2_new_f32" #ENC_VINTERP
+    v_interp_p10_f16_f32 = "v_interp_p10_f16_f32" #ENC_VINTERP
+    v_interp_p2_f16_f32 = "v_interp_p2_f16_f32" #ENC_VINTERP
+    v_interp_p10_rtz_f16_f32 = "v_interp_p10_rtz_f16_f32" #ENC_VINTERP
+    v_interp_p2_rtz_f16_f32 = "v_interp_p2_rtz_f16_f32" #ENC_VINTERP
     v_nop_e64 = "v_nop_e64" #ENC_VOP3
     v_nop = "v_nop" #ENC_VOP1
     v_mov_b32_e64_dpp = "v_mov_b32_e64_dpp" #VOP3_VOP_DPP8
