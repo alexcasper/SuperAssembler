@@ -235,6 +235,15 @@ def VOP3(instruction: str):
     return rdna3_5.VOP3(instruction)
 
 
+# v_mad_co_{u64_u32,i64_i32}: the gfx12 rename of gfx11 v_mad_{u64_u32,i64_i32}.
+# Same shape: vdst[2], carry sdst (one SGPR/vcc_lo/null in wave32, a pair in
+# wave64), src0, src1, src2[2], clamp. It reuses the rdna3.5 wave-agnostic encoder.
+def VOP3_SDST(instruction: str):
+    if instruction in ("v_mad_co_u64_u32", "v_mad_co_i64_i32"):
+        return rdna3_5._vop3_sdst_mad64, instruction
+    return rdna3_5.VOP3_SDST(instruction)
+
+
 # gfx12 WMMA/SWMMAC operand shapes differ from gfx11. For example, in wave32
 # f16 A/B is 4 VGPRs on gfx12 but 8 on gfx11. The rdna3_5 VOP3P wrapper encodes
 # the gfx11 shapes, so on gfx12 those names must NOT bind to it. They stay
@@ -270,8 +279,8 @@ ENCODINGS: EncodingLUT = {
     'VOP3_INST_LITERAL': VOP3,
     'VOP3_VOP_DPP16': VOP3_VOP_DPP16,
     'VOP3_VOP_DPP8': VOP3_VOP_DPP8,
-    'VOP3_SDST_ENC': rdna3_5.VOP3_SDST,
-    'VOP3_SDST_ENC_INST_LITERAL': rdna3_5.VOP3_SDST,
+    'VOP3_SDST_ENC': VOP3_SDST,
+    'VOP3_SDST_ENC_INST_LITERAL': VOP3_SDST,
     'VOP3_SDST_ENC_VOP_DPP16': VOP3_SDST_ENC_VOP_DPP16,
     'VOP3_SDST_ENC_VOP_DPP8': VOP3_SDST_ENC_VOP_DPP8,
     'ENC_VOP3P': VOP3P,

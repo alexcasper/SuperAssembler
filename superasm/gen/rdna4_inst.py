@@ -1429,6 +1429,10 @@ class Instructions(StrEnum):
     v_s_sqrt_f16 = "v_s_sqrt_f16" #VOP3_INST_LITERAL
     v_div_scale_f32 = "v_div_scale_f32" #VOP3_SDST_ENC_INST_LITERAL
     v_div_scale_f64 = "v_div_scale_f64" #VOP3_SDST_ENC_INST_LITERAL
+    v_mad_co_u64_u32 = "v_mad_co_u64_u32" #VOP3_SDST_ENC_INST_LITERAL
+    v_mad_u64_u32 = "v_mad_u64_u32" #VOP3_SDST_ENC_INST_LITERAL
+    v_mad_co_i64_i32 = "v_mad_co_i64_i32" #VOP3_SDST_ENC_INST_LITERAL
+    v_mad_i64_i32 = "v_mad_i64_i32" #VOP3_SDST_ENC_INST_LITERAL
     v_add_co_u32_e64 = "v_add_co_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
     v_sub_co_u32_e64 = "v_sub_co_u32_e64" #VOP3_SDST_ENC_INST_LITERAL
     v_subrev_co_u32_e64 = "v_subrev_co_u32_e64" #VOP3_SDST_ENC_INST_LITERAL

@@ -320,5 +320,20 @@ def test_rdna4_g4_permlane_var_rejects_sgpr():
         _emit(lambda I: I.v_permlane16_var_b32(VReg(5), VReg(1), SReg(2)))
 
 
+# gfx12-new family 5: v_mad_co_* (gfx12 rename of mad64), wave32 carry.
+def test_rdna4_g5_mad_co():
+    v, s = VReg, SReg
+
+    def body(I):
+        I.v_mad_co_u64_u32([v(6), v(7)], s(6), v(1), v(2), [v(2), v(3)])
+        I.v_mad_co_i64_i32([v(6), v(7)], NULL, v(1), s(2), [v(2), v(3)], clamp=1)
+        I.v_mad_co_u64_u32([v(6), v(7)], VCC_LO, v(1), v(2), 0)
+    _check(body, [
+        "v_mad_co_u64_u32 v[6:7], s6, v1, v2, v[2:3]",
+        "v_mad_co_i64_i32 v[6:7], null, v1, s2, v[2:3] clamp",
+        "v_mad_co_u64_u32 v[6:7], vcc_lo, v1, v2, 0x0",
+    ])
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
