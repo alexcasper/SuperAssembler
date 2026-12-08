@@ -121,9 +121,12 @@ def test_rdna4_d_gfx11_names_present_in_gfx12():
 
 
 def test_rdna4_wmma_not_bound_to_gfx11_shapes():
-    # gfx12 WMMA shapes differ, so class B stays open on rdna4 and no facade method exists.
-    assert not hasattr(RDNA4, "v_wmma_i32_16x16x16_iu8")
-    assert not hasattr(RDNA4, "v_wmma_f32_16x16x16_f16")
+    # Flipped by the gfx12 WMMA pass. The methods exist now, but with gfx12 shapes
+    # (ISA Table 43), never the gfx11 8-VGPR A/B shape.
+    assert hasattr(RDNA4, "v_wmma_i32_16x16x16_iu8") and hasattr(RDNA4, "v_wmma_f32_16x16x16_f16")
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.v_wmma_f32_16x16x16_f16([VReg(i) for i in range(8)], [VReg(i) for i in range(8, 16)],
+                                                  [VReg(i) for i in range(16, 24)], [VReg(i) for i in range(24, 32)]))
 
 
 # gfx12 split-counter waits take a uimm16 (they were SOPP_none before).
@@ -740,6 +743,90 @@ def test_gfx12_ds_rejects_invalid():
         _emit(lambda I: I.ds_load_2addr_b32(vr(0, 2), VReg(1), offset=4))
     for op in _DS_BLOCKED:
         assert not hasattr(RDNA4, op)  # toolchain-blocked (llvm-mc 20)
+
+
+# gfx12 WMMA / SWMMAC (RDNA4 ISA 7.12, Tables 41-43). One pin per instruction per wave size.
+from superasm.encoding.rdna4 import _GFX12_WMMA_SHAPES, _wmma_index_key_max, _wmma_kind  # noqa: E402
+
+
+def _assemble_w(asm, w64):
+    mc = _llvm_mc()
+    if mc is None:
+        pytest.skip("llvm-mc not available")
+    body = "\n".join(ln for ln in asm.splitlines() if ln.strip().startswith(("v_wmma", "v_swmmac")))
+    r = subprocess.run([mc, "-triple=amdgcn-amd-amdhsa", "-mcpu=gfx1201",
+                        "-mattr=" + ("+wavefrontsize64" if w64 else "+wavefrontsize32"), "-show-encoding"],
+                       input=body + "\n", capture_output=True, text=True)
+    assert r.returncode == 0 and "error" not in r.stderr, r.stderr
+    return [int.from_bytes(bytes(int(x, 16) for x in ln.split("encoding: [")[1].rstrip("]").split(",")), "little")
+            for ln in r.stdout.splitlines() if "encoding:" in ln]
+
+
+def _wmma_call(I, op, w64, mods=True):
+    d, a, b, c = _GFX12_WMMA_SHAPES[op][1 if w64 else 0]
+    vd, s0, s1 = vr(0, d), vr(40, a), vr(60, b)
+    sparse = op.startswith("v_swmmac")
+    s2 = VReg(80) if sparse else vr(80, c)
+    kind = _wmma_kind(op)
+    kw = {}
+    if mods:
+        if kind == "int":
+            kw = {"neg_lo": [1, 1, 0], "clamp": 1}
+        elif kind == "f16":
+            kw = {"neg_lo": [1, 0, 0], "neg_hi": [0, 1, 0]}
+        elif not sparse:
+            kw = {"neg_lo": [0, 0, 1], "neg_hi": [0, 0, 1]}
+        if sparse and _wmma_index_key_max(op, w64):
+            kw["index_key"] = _wmma_index_key_max(op, w64)
+    return getattr(I, op)(vd, s0, s1, s2, **kw)
+
+
+@pytest.mark.parametrize("w64", [False, True], ids=["w32", "w64"])
+@pytest.mark.parametrize("op", sorted(_GFX12_WMMA_SHAPES))
+def test_gfx12_wmma_per_op(op, w64):
+    asm = _emit(lambda I: (_wmma_call(I, op, w64), _wmma_call(I, op, w64, mods=False)))
+    assert len(_assemble_w(asm, w64)) == 2, asm
+
+
+def test_gfx12_wmma_forms_and_bits():
+    def body(I):
+        I.v_wmma_f32_16x16x16_f16(vr(0, 8), vr(8, 4), vr(12, 4), 1.0)                       # inline C
+        I.v_wmma_f16_16x16x16_f16(vr(0, 4), vr(8, 4), vr(12, 4), vr(16, 4), neg_lo=[0, 0, 1], neg_hi=[0, 0, 1])
+        I.v_wmma_i32_16x16x16_iu8(vr(0, 8), vr(8, 2), vr(10, 2), vr(16, 8), neg_lo=[1, 0, 0], clamp=1)
+        I.v_swmmac_f32_16x16x32_f16(vr(0, 8), vr(8, 4), vr(12, 8), VReg(20), index_key=1)
+    _check(body, [
+        "v_wmma_f32_16x16x16_f16 v[0:7], v[8:11], v[12:15], 1.0",
+        "v_wmma_f16_16x16x16_f16 v[0:3], v[8:11], v[12:15], v[16:19] neg_lo:[0,0,1] neg_hi:[0,0,1]",
+        "v_wmma_i32_16x16x16_iu8 v[0:7], v[8:9], v[10:11], v[16:23] neg_lo:[1,0,0] clamp",
+        "v_swmmac_f32_16x16x32_f16 v[0:7], v[8:11], v[12:19], v20 index_key:1",
+    ])
+    w = _assemble_w(_emit(body), False)
+    # VOP3P: NEG_HI[10:8], OPSEL[13:11], CLAMP[15], NEG[63:61]
+    assert (w[1] >> 61) & 7 == 4 and (w[1] >> 8) & 7 == 4      # C abs/neg = {NEG_HI[2], NEG[2]}
+    assert (w[2] >> 61) & 7 == 1 and (w[2] >> 15) & 1 == 1      # A signed, clamp
+    assert (w[3] >> 11) & 7 == 1                                # index_key -> OPSEL[0]
+
+
+def test_gfx12_wmma_rejects_invalid():
+    bad = [
+        lambda I: I.v_wmma_f32_16x16x16_f16(vr(0, 8), vr(8, 8), vr(16, 8), vr(24, 8)),   # gfx11 8-reg A/B
+        lambda I: I.v_wmma_f32_16x16x16_f16(vr(0, 8), vr(8, 2), vr(12, 2), vr(16, 8)),   # mixed wave rows
+        lambda I: I.v_wmma_i32_16x16x16_iu8(vr(0, 8), vr(8, 2), vr(10, 2), vr(16, 8), neg_lo=[0, 0, 1]),
+        lambda I: I.v_wmma_f32_16x16x16_fp8_fp8(vr(0, 8), vr(8, 2), vr(10, 2), vr(16, 8), neg_lo=[1, 0, 0]),
+        lambda I: I.v_swmmac_f32_16x16x32_f16(vr(0, 8), vr(8, 4), vr(12, 8), VReg(20), neg_lo=[0, 0, 1]),
+        lambda I: I.v_swmmac_f32_16x16x32_f16(vr(0, 8), vr(8, 4), vr(12, 8), VReg(20), index_key=2),  # w32: 0-1
+        lambda I: I.v_swmmac_i32_16x16x64_iu4(vr(0, 8), vr(8, 2), vr(10, 4), VReg(20), index_key=1),  # w32: 0
+        lambda I: I.v_swmmac_f32_16x16x32_f16(vr(0, 8), vr(8, 4), vr(12, 8), vr(20, 2)),  # index is 1 VGPR
+    ]
+    for f in bad:
+        with pytest.raises(AssertionError):
+            _emit(f)
+    for f in (lambda I: I.v_wmma_i32_16x16x16_iu8(vr(0, 8), vr(8, 2), vr(10, 2), vr(16, 8), neg_hi=[1, 0, 0]),
+              lambda I: I.v_wmma_f32_16x16x16_f16(vr(0, 8), vr(8, 4), vr(12, 4), vr(16, 8), clamp=1),
+              lambda I: I.v_wmma_f32_16x16x16_f16(vr(0, 8), vr(8, 4), vr(12, 4), vr(16, 8), index_key=1),
+              lambda I: I.v_wmma_f16_16x16x16_f16(vr(0, 4), vr(8, 4), vr(12, 4), vr(16, 4), op_sel=[0, 0, 1])):
+        with pytest.raises(TypeError):
+            _emit(f)
 
 
 if __name__ == "__main__":

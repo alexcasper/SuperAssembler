@@ -620,9 +620,184 @@ def VOP3_SDST(instruction: str):
 # the gfx11 shapes, so on gfx12 those names must NOT bind to it. They stay
 # unimplemented until a gfx12 WMMA pass derives shapes from
 # llvm/test/MC/AMDGPU/gfx12_asm_wmma_w32.s. (Class B is still open on rdna4.)
+# ── gfx12 WMMA / SWMMAC (alex-approved item 3) ──────────────────────────
+# Source: RDNA4 ISA 7.12 (Tables 41-43, the NEG rules, 7.12.3 sparse
+# matrices). Shapes come from Table 43 and match the vendor-pin
+# gfx12_asm_wmma_w32/w64 tests.
+# Operands (Table 42): src0 = A, src1 = B, vdst = D.
+# - WMMA: src2 = C. It may be an inline constant (llvm-mc accepts 1.0, 1,
+#   0.5, ...).
+# - SWMMAC: src2 = the sparse-index VGPR (one VGPR), and vdst is both C and
+#   D (read and accumulate).
+# Lengths (wave32 / wave64), as (D, A, B, C|index):
+#   16-bit A/B:  A=B=4 / 2. f32 D/C 8 / 4, f16/bf16 D/C 4 / 2 (packed).
+#     gfx11 used 8 A/B regs and op_sel for the D half; gfx12 packs instead,
+#     and llvm-mc 20 rejects op_sel.
+#   8-bit (iu8, fp8/bf8) and iu4 x32: A=B=2 / 1. iu4 x16: A=B=1 / 1.
+#   SWMMAC: A as above, B doubled (K=32 dense B), index 1 VGPR.
+# The wave size is inferred from which row the operand lengths match.
+# NEG (ISA 7.12):
+# - f16/bf16: neg_lo/neg_hi[1:0] negate the low/high halves of A/B, and
+#   {neg_hi[2], neg_lo[2]} = {ABS, NEG} on C.
+# - IU8/IU4: neg_lo[0] = A signed, neg_lo[1] = B signed. neg_lo[2] and
+#   neg_hi must be 0. clamp = saturate.
+# - FP8/BF8: NEG must be 0 for A/B; C abs/neg via [0,0,1].
+# - SWMMAC: src2 is the index, so no C negation. FP8/BF8 SWMMAC takes no
+#   neg at all (llvm-mc 20 rejects it).
+# index_key (SWMMAC) = OPSEL: selects the index set inside the index VGPR,
+# OPSEL[0] in wave32 and OPSEL[1:0] in wave64 (ISA 7.12.3). The ISA gives
+# only the general rule ("larger K operate similarly"), so the per-op range
+# is llvm-mc 20's acceptance: w32 0-1 (iu4 16x16x64: 0); w64 0-3 (iu4: 0-1).
+# Hazards (ISA 7.12.1), documented and NOT enforced: a WMMA whose A/B/index
+# overlaps the previous WMMA's D needs 1 V_NOP or an independent VALU in
+# between. Reusing D as C stalls unless it is the same WMMA type with no
+# abs/neg on C.
+_GFX12_WMMA_SHAPES = {
+    # op: ((D, A, B, C) wave32, (D, A, B, C) wave64)
+    "v_wmma_f32_16x16x16_f16": ((8, 4, 4, 8), (4, 2, 2, 4)),
+    "v_wmma_f32_16x16x16_bf16": ((8, 4, 4, 8), (4, 2, 2, 4)),
+    "v_wmma_f16_16x16x16_f16": ((4, 4, 4, 4), (2, 2, 2, 2)),
+    "v_wmma_bf16_16x16x16_bf16": ((4, 4, 4, 4), (2, 2, 2, 2)),
+    "v_wmma_i32_16x16x16_iu8": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_wmma_i32_16x16x16_iu4": ((8, 1, 1, 8), (4, 1, 1, 4)),
+    "v_wmma_i32_16x16x32_iu4": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_wmma_f32_16x16x16_fp8_fp8": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_wmma_f32_16x16x16_fp8_bf8": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_wmma_f32_16x16x16_bf8_fp8": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_wmma_f32_16x16x16_bf8_bf8": ((8, 2, 2, 8), (4, 1, 1, 4)),
+    "v_swmmac_f32_16x16x32_f16": ((8, 4, 8, 1), (4, 2, 4, 1)),
+    "v_swmmac_f32_16x16x32_bf16": ((8, 4, 8, 1), (4, 2, 4, 1)),
+    "v_swmmac_f16_16x16x32_f16": ((4, 4, 8, 1), (2, 2, 4, 1)),
+    "v_swmmac_bf16_16x16x32_bf16": ((4, 4, 8, 1), (2, 2, 4, 1)),
+    "v_swmmac_i32_16x16x32_iu8": ((8, 2, 4, 1), (4, 1, 2, 1)),
+    "v_swmmac_i32_16x16x32_iu4": ((8, 1, 2, 1), (4, 1, 1, 1)),
+    "v_swmmac_i32_16x16x64_iu4": ((8, 2, 4, 1), (4, 1, 2, 1)),
+    "v_swmmac_f32_16x16x32_fp8_fp8": ((8, 2, 4, 1), (4, 1, 2, 1)),
+    "v_swmmac_f32_16x16x32_fp8_bf8": ((8, 2, 4, 1), (4, 1, 2, 1)),
+    "v_swmmac_f32_16x16x32_bf8_fp8": ((8, 2, 4, 1), (4, 1, 2, 1)),
+    "v_swmmac_f32_16x16x32_bf8_bf8": ((8, 2, 4, 1), (4, 1, 2, 1)),
+}
+
+
+def _wmma_kind(instruction: str) -> str:
+    if instruction.endswith(("_iu8", "_iu4")):
+        return "int"
+    if instruction.endswith(("fp8_fp8", "fp8_bf8", "bf8_fp8", "bf8_bf8")):
+        return "f8"
+    return "f16"
+
+
+def _wmma_index_key_max(instruction: str, wave64: bool) -> int:
+    if instruction == "v_swmmac_i32_16x16x64_iu4" and not wave64:
+        return 0
+    if wave64:
+        return 1 if instruction.endswith("_iu4") else 3
+    return 1
+
+
+def _len_of(x):
+    if isinstance(x, (list, tuple)):
+        return len(x)
+    return 1 if isinstance(x, VReg) else None  # None: inline constant
+
+
+def _bits3(name, v):
+    if v is None:
+        return None
+    v = list(v)
+    assert len(v) == 3 and all(b in (0, 1) for b in v), f"{name} is [a, b, c] of 0/1"
+    return v
+
+
+def _gfx12_wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi, index_key):
+    rows = _GFX12_WMMA_SHAPES[instruction]
+    sparse = instruction.startswith("v_swmmac_")
+    got = (_len_of(vdst), _len_of(src0), _len_of(src1), _len_of(src2))
+    assert got[1] is not None and got[2] is not None, f"{instruction}: A/B must be VGPRs (no inline constants)"
+    if sparse:
+        assert got[3] == 1 and isinstance(src2, VReg), f"{instruction}: src2 is the sparse-index VGPR"
+    match = [i for i, r in enumerate(rows) if all(g is None or g == e for g, e in zip(got, r))]
+    assert match, f"{instruction}: operand lengths {got} match neither wave32 {rows[0]} nor wave64 {rows[1]} (ISA Table 43)"
+    wave64 = match[0] == 1
+    kind = _wmma_kind(instruction)
+    nl, nh = _bits3("neg_lo", neg_lo), _bits3("neg_hi", neg_hi)
+    if kind == "int":
+        assert nh is None or nh == [0, 0, 0], f"{instruction}: neg_hi must be 0 for IU types (ISA 7.12)"
+        assert nl is None or nl[2] == 0, f"{instruction}: neg_lo[2] must be 0 for IU types; [0]/[1] = A/B signed"
+    elif kind == "f8":
+        for n in (nl, nh):
+            assert n is None or n[:2] == [0, 0], f"{instruction}: NEG must be 0 for FP8/BF8 A/B (ISA 7.12)"
+            assert not (sparse and n and n[2]), f"{instruction}: no C negation on SWMMAC (src2 is the index)"
+    elif sparse:
+        for n in (nl, nh):
+            assert n is None or n[2] == 0, f"{instruction}: no C negation on SWMMAC (src2 is the index)"
+    if index_key is not None:
+        assert sparse, f"{instruction}: index_key applies to SWMMAC only"
+        hi = _wmma_index_key_max(instruction, wave64)
+        assert isinstance(index_key, int) and 0 <= index_key <= hi, \
+            f"{instruction}: index_key must be 0-{hi} in wave{64 if wave64 else 32}"
+    return nl, nh
+
+
+def _gfx12_wmma_mods(nl, nh, index_key, clamp):
+    def fmt(name, v):
+        return Mod(f"{name}:[{v[0]},{v[1]},{v[2]}]") if v and any(v) else None
+    return [Mod(f"index_key:{index_key}") if index_key else None, fmt("neg_lo", nl), fmt("neg_hi", nh),
+            Mod("clamp") if clamp else None]
+
+
+def _gfx12_wmma_impl(instruction: str):
+    kind = _wmma_kind(instruction)
+    sparse = instruction.startswith("v_swmmac_")
+    key = f"_g12_{'swmmac' if sparse else 'wmma'}_{kind}"
+    if key in globals():
+        return globals()[key]
+    if kind == "int":
+        def impl(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg] | VReg,
+                 src1: Sequence[VReg] | VReg, src2, neg_lo: Sequence[int] | None = None,
+                 clamp: int | None = None, index_key: int | None = None):
+            nl, _ = _gfx12_wmma_check(instruction, vdst, src0, src1, src2, neg_lo, None, index_key)
+            context.add_inst(instruction, _opr(vdst), _opr(src0), _opr(src1), _opr(src2),
+                             *_gfx12_wmma_mods(nl, None, index_key, clamp))
+            return vdst
+    elif kind == "f8" and sparse:
+        def impl(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg] | VReg,
+                 src1: Sequence[VReg] | VReg, src2: VReg, index_key: int | None = None):
+            _gfx12_wmma_check(instruction, vdst, src0, src1, src2, None, None, index_key)
+            context.add_inst(instruction, _opr(vdst), _opr(src0), _opr(src1), _opr(src2),
+                             *_gfx12_wmma_mods(None, None, index_key, None))
+            return vdst
+    else:
+        def impl(instruction: str, context: Function, vdst: Sequence[VReg], src0: Sequence[VReg] | VReg,
+                 src1: Sequence[VReg] | VReg, src2, neg_lo: Sequence[int] | None = None,
+                 neg_hi: Sequence[int] | None = None, index_key: int | None = None):
+            nl, nh = _gfx12_wmma_check(instruction, vdst, src0, src1, src2, neg_lo, neg_hi, index_key)
+            context.add_inst(instruction, _opr(vdst), _opr(src0), _opr(src1), _opr(src2),
+                             *_gfx12_wmma_mods(nl, nh, index_key, None))
+            return vdst
+    if not sparse:  # WMMA has no index_key parameter
+        import inspect
+        sig = inspect.signature(impl)
+        params = [p for n, p in sig.parameters.items() if n != "index_key"]
+        base = impl
+
+        def impl(*args, **kwargs):  # noqa: F811
+            return base(*args, **kwargs)
+        impl.__signature__ = sig.replace(parameters=params)
+    impl.__name__ = impl.__qualname__ = key
+    impl.__module__ = __name__
+    globals()[key] = impl
+    return impl
+
+
+for _op in _GFX12_WMMA_SHAPES:
+    _gfx12_wmma_impl(_op)
+del _op
+
+
 def VOP3P(instruction: str):
-    if instruction.startswith(("v_wmma_", "v_swmmac_")):
-        return _not_impl(instruction)
+    if instruction in _GFX12_WMMA_SHAPES:
+        return _gfx12_wmma_impl(instruction), instruction
     return rdna3_5.VOP3P(instruction)
 
 
