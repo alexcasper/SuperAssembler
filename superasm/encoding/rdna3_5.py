@@ -667,6 +667,35 @@ for _n in (1, 2, 3, 4):
 del _n
 
 
+# gfx11 MUBUF atomics, with the same typed signature (no tfe; llvm-mc rejects
+# it on atomics). Per ISA 15 MUBUF, GLC on an atomic means "return the pre-op
+# value to VGPR": the returned value overwrites vdata, and for cmpswap it is the
+# first half. Data width: 1 VGPR for 32-bit ops, 2 for 64-bit ops, 2 for
+# cmpswap b32/f32 (data + compare), 4 for cmpswap b64. The CDNA3 binding gave
+# cmpswap_b64 only 1.
+def _mubuf_atomic_dwords(instruction: str) -> int:
+    wide = instruction.endswith(("_x2", "_b64", "_u64", "_i64", "_f64"))
+    if "cmpswap" in instruction:
+        return 4 if wide else 2
+    return 2 if wide else 1
+
+
+def _make_mubuf_atomic(n: int):
+    def impl(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off,
+             srsrc: Sequence[SReg], soffset: SReg | int, offen: int | None = None, idxen: int | None = None,
+             offset: int | None = None, glc: int | None = None, slc: int | None = None, dlc: int | None = None):
+        context.add_inst(instruction, _mubuf_data(vdata, n), _mubuf_check_vaddr(vaddr, offen, idxen),
+                         to_opr(srsrc), to_opr(soffset), *_mubuf_mods(offen, idxen, offset, glc, slc, dlc, None))
+        return vdata
+    impl.__name__ = impl.__qualname__ = f"_mubuf_atomic_x{n}"
+    globals()[impl.__name__] = impl
+
+
+for _n in (1, 2, 4):
+    _make_mubuf_atomic(_n)
+del _n
+
+
 # buffer_gl0_inv / buffer_gl1_inv: MUBUF cache control with no operands and no
 # modifiers (llvm-mc rejects glc on them). Per the ISA (16-MUBUF ops 43/44):
 # GL0_INV writes back and invalidates the shader L0, and GL1_INV invalidates
@@ -679,6 +708,8 @@ def _mubuf_cache_inv(instruction: str, context: Function) -> None:
 def MUBUF(instruction: str):
     if instruction in ("buffer_gl0_inv", "buffer_gl1_inv"):
         return _mubuf_cache_inv, instruction
+    if instruction.startswith("buffer_atomic_"):
+        return globals()[f"_mubuf_atomic_x{_mubuf_atomic_dwords(instruction)}"], instruction
     for kind in ("load", "store"):
         if instruction.startswith(f"buffer_{kind}_"):
             return globals()[f"_mubuf_{kind}_x{_mubuf_dwords(instruction)}"], instruction

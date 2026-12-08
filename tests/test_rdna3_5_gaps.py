@@ -588,5 +588,41 @@ def test_buffer_gl_inv():
     assert enc["buffer_gl1_inv"] == "[0x00,0x00,0xb0,0xe0,0x00,0x00,0x00,0x00]", enc
 
 
+# gfx11 MUBUF atomics: typed signature; GLC = return pre-op value (ISA 15 MUBUF).
+def test_mubuf_atomics():
+    vr = lambda a, n: [VReg(a + i) for i in range(n)]
+    srd = [SReg(i) for i in range(4)]
+
+    def body(I):
+        I.buffer_atomic_add_u32(VReg(0), VReg(1), srd, SReg(4), offen=1, glc=1)
+        I.buffer_atomic_add_u32(VReg(0), VReg(1), srd, SReg(4), offen=1, slc=1, dlc=1)
+        I.buffer_atomic_add_u64(vr(0, 2), VReg(2), srd, SReg(4), offen=1, offset=8, glc=1, slc=1)
+        I.buffer_atomic_cmpswap_b32(vr(0, 2), VReg(2), srd, SReg(4), offen=1, glc=1)
+        I.buffer_atomic_cmpswap_b64(vr(0, 4), VReg(4), srd, SReg(4), offen=1, glc=1)
+        I.buffer_atomic_csub_u32(VReg(0), VReg(1), srd, SReg(4), offen=1, glc=1)
+        I.buffer_atomic_add_f32(VReg(0), OFF, srd, SReg(4), offset=4)
+        I.buffer_atomic_cmpswap_f32(vr(0, 2), VReg(2), srd, SReg(4), offen=1, glc=1)
+        I.buffer_atomic_max_i64(vr(0, 2), vr(2, 2), srd, SReg(4), idxen=1, offen=1)
+    _check(body, [
+        "buffer_atomic_add_u32 v0, v1, s[0:3], s4 offen glc",
+        "buffer_atomic_add_u32 v0, v1, s[0:3], s4 offen slc dlc",
+        "buffer_atomic_add_u64 v[0:1], v2, s[0:3], s4 offen offset:8 glc slc",
+        "buffer_atomic_cmpswap_b32 v[0:1], v2, s[0:3], s4 offen glc",
+        "buffer_atomic_cmpswap_b64 v[0:3], v4, s[0:3], s4 offen glc",
+        "buffer_atomic_csub_u32 v0, v1, s[0:3], s4 offen glc",
+        "buffer_atomic_add_f32 v0, off, s[0:3], s4 offset:4",
+        "buffer_atomic_cmpswap_f32 v[0:1], v2, s[0:3], s4 offen glc",
+        "buffer_atomic_max_i64 v[0:1], v[2:3], s[0:3], s4 idxen offen",
+    ])
+
+
+def test_mubuf_atomics_reject_wrong_width_and_tfe():
+    srd = [SReg(i) for i in range(4)]
+    with pytest.raises(AssertionError):  # cmpswap_b64 needs 4 VGPRs
+        _emit(lambda I: I.buffer_atomic_cmpswap_b64([VReg(0), VReg(1)], VReg(4), srd, SReg(4), offen=1))
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.buffer_atomic_add_u32(VReg(0), VReg(1), srd, SReg(4), offen=1, tfe=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
