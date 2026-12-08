@@ -667,5 +667,80 @@ def test_gfx12_image_rejects_invalid():
     assert not hasattr(RDNA4, "image_bvh8_intersect_ray")  # toolchain-blocked (llvm-mc 20)
 
 
+# gfx12 VDS offsets (ISA 12: 16-bit {OFFSET1,OFFSET0}, or two raw 8-bit offsets on
+# *_2addr*) and VDSDIR waits (ISA 15 Table 107). One pin per DS instruction.
+_DS_BLOCKED = ("ds_bvh_stack_push4_pop1_rtn_b32", "ds_bvh_stack_push8_pop1_rtn_b32",
+               "ds_bvh_stack_push8_pop2_rtn_b64")
+_DS_OPS = sorted(k for k in RDNA4_V_FIELDS if k.startswith("ds_")
+                 and k not in ("ds_param_load", "ds_direct_load", "ds_nop") + _DS_BLOCKED)
+
+
+def elem(op):
+    t = op.rsplit("_", 1)[1]
+    return {"b64": 2, "u64": 2, "i64": 2, "f64": 2, "b96": 3, "b128": 4}.get(t, 1)
+
+
+def shapes(op):
+    e = elem(op)
+    two = "_2addr" in op
+    d = e
+    vd = e * (2 if two and ("load" in op or "storexchg" in op) else 1)
+    if "bvh_stack" in op:
+        return {"vdst": 1, "data0": 1, "data1": 4}
+    return {"vdst": vd, "data0": d, "data1": d}
+
+
+
+
+def _ds_call(I, op):
+    sh = shapes(op)
+    fields = RDNA4_V_FIELDS[op]
+    base = {"vdst": 10, "addr": 1, "data0": 20, "data1": 30}
+    args = [vr(base[f], sh.get(f, 1)) for f in fields]
+    if "_2addr" in op:
+        return getattr(I, op)(*args, offset0=1, offset1=255)
+    return getattr(I, op)(*args, offset=65535 if "addr" in fields else 4)
+
+
+@pytest.mark.parametrize("op", _DS_OPS)
+def test_gfx12_ds_offsets_per_op(op):
+    def body(I):
+        _ds_call(I, op)
+        I._function.set_lds_size(64)
+    asm = _emit(body)
+    assert any(ln.strip().startswith(op + " ") and "offset" in ln for ln in asm.splitlines()), asm
+    _assemble(asm)
+
+
+def test_gfx12_ds_offset_fields_and_vdsdir():
+    def body(I):
+        I.ds_load_b32(VReg(0), VReg(1), offset=0x1234)
+        I.ds_load_2addr_stride64_b64(vr(0, 4), VReg(1), offset0=1, offset1=255)
+        I.ds_param_load(VReg(1), 2, "y", wait_va_vdst=3, wait_vm_vsrc=1)
+        I.ds_direct_load(VReg(1), wait_va_vdst=15)
+        I._function.set_lds_size(64)
+    _check(body, ["ds_load_b32 v0, v1 offset:4660",
+                  "ds_load_2addr_stride64_b64 v[0:3], v1 offset0:1 offset1:255",
+                  "ds_param_load v1, attr2.y wait_va_vdst:3 wait_vm_vsrc:1",
+                  "ds_direct_load v1 wait_va_vdst:15"])
+    w = _enc(body)
+    assert w[0] & 0xFFFF == 0x1234 and w[1] & 0xFF == 1 and (w[1] >> 8) & 0xFF == 255  # OFFSET0[7:0], OFFSET1[15:8]
+    assert (w[2] >> 16) & 0xF == 3 and (w[2] >> 23) & 1 == 1 and (w[2] >> 10) & 0x3F == 2 and (w[2] >> 8) & 3 == 1
+    assert (w[3] >> 16) & 0xF == 15 and (w[3] >> 23) & 1 == 0  # omitted wait_vm_vsrc -> 0 (wait; conservative)
+
+
+def test_gfx12_ds_rejects_invalid():
+    for f in (lambda I: I.ds_load_b32(VReg(0), VReg(1), offset=65536),
+              lambda I: I.ds_load_2addr_b32(vr(0, 2), VReg(1), offset0=256),
+              lambda I: I.ds_param_load(VReg(1), 0, "x", wait_va_vdst=16),
+              lambda I: I.ds_direct_load(VReg(1), wait_vm_vsrc=2)):
+        with pytest.raises(AssertionError):
+            _emit(f)
+    with pytest.raises(TypeError):  # 2addr ops take offset0/offset1, not offset
+        _emit(lambda I: I.ds_load_2addr_b32(vr(0, 2), VReg(1), offset=4))
+    for op in _DS_BLOCKED:
+        assert not hasattr(RDNA4, op)  # toolchain-blocked (llvm-mc 20)
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

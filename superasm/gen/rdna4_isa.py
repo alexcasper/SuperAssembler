@@ -1487,549 +1487,540 @@ class RDNA4:
     def tbuffer_store_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyzw
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
         return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
-    def ds_add_u32(self, addr, data0): 
+    def ds_add_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u32, context=self._function, addr=addr, data0=data0)
-    def ds_sub_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_add_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_sub_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_u32, context=self._function, addr=addr, data0=data0)
-    def ds_rsub_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_rsub_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_rsub_u32, context=self._function, addr=addr, data0=data0)
-    def ds_subrev_u32(self, addr, data0): # Alias of ds_rsub_u32
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_rsub_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_subrev_u32(self, addr, data0, offset = None): # Alias of ds_rsub_u32
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_subrev_u32, context=self._function, addr=addr, data0=data0)
-    def ds_inc_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_subrev_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_inc_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_inc_u32, context=self._function, addr=addr, data0=data0)
-    def ds_dec_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_inc_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_dec_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_dec_u32, context=self._function, addr=addr, data0=data0)
-    def ds_min_i32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_dec_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_i32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_i32, context=self._function, addr=addr, data0=data0)
-    def ds_max_i32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_i32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_i32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_i32, context=self._function, addr=addr, data0=data0)
-    def ds_min_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_i32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_u32, context=self._function, addr=addr, data0=data0)
-    def ds_max_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_u32, context=self._function, addr=addr, data0=data0)
-    def ds_and_b32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_and_b32(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_and_b32, context=self._function, addr=addr, data0=data0)
-    def ds_or_b32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_and_b32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_or_b32(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_or_b32, context=self._function, addr=addr, data0=data0)
-    def ds_xor_b32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_or_b32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_xor_b32(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_xor_b32, context=self._function, addr=addr, data0=data0)
-    def ds_mskor_b32(self, addr, data0, data1): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_xor_b32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_mskor_b32(self, addr, data0, data1, offset = None): 
         """[ENC_VDS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_mskor_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_store_b32(self, addr, data0): 
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_mskor_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_store_b32(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 32 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b32, context=self._function, addr=addr, data0=data0)
-    def ds_write_b32(self, addr, data0): # Alias of ds_store_b32
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b32(self, addr, data0, offset = None): # Alias of ds_store_b32
         """[ENC_VDS] Store 32 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b32, context=self._function, addr=addr, data0=data0)
-    def ds_store_2addr_b32(self, addr, data0, data1): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_2addr_b32(self, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_write2_b32(self, addr, data0, data1): # Alias of ds_store_2addr_b32
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_write2_b32(self, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_b32
         """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_store_2addr_stride64_b32(self, addr, data0, data1): 
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_store_2addr_stride64_b32(self, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_write2st64_b32(self, addr, data0, data1): # Alias of ds_store_2addr_stride64_b32
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_write2st64_b32(self, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_stride64_b32
         """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2st64_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_cmpstore_b32(self, addr, data0, data1): 
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2st64_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_cmpstore_b32(self, addr, data0, data1, offset = None): 
         """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpstore_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_cmpst_b32(self, addr, data0, data1): # Alias of ds_cmpstore_b32
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpstore_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_cmpst_b32(self, addr, data0, data1, offset = None): # Alias of ds_cmpstore_b32
         """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpst_b32, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_min_num_f32(self, addr, data0): 
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpst_b32, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_min_num_f32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_num_f32, context=self._function, addr=addr, data0=data0)
-    def ds_min_f32(self, addr, data0): # Alias of ds_min_num_f32
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_num_f32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_f32(self, addr, data0, offset = None): # Alias of ds_min_num_f32
         """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_f32, context=self._function, addr=addr, data0=data0)
-    def ds_max_num_f32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_f32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_num_f32(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_num_f32, context=self._function, addr=addr, data0=data0)
-    def ds_max_f32(self, addr, data0): # Alias of ds_max_num_f32
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_num_f32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_f32(self, addr, data0, offset = None): # Alias of ds_max_num_f32
         """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f32, context=self._function, addr=addr, data0=data0)
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_f32, context=self._function, addr=addr, data0=data0, offset=offset)
     def ds_nop(self): 
         """[ENC_VDS] Do nothing."""
         return rdna4._ds_nop(instruction=Instructions.ds_nop, context=self._function)
-    def ds_add_f32(self, addr, data0): 
+    def ds_add_f32(self, addr, data0, offset = None): 
         """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_f32, context=self._function, addr=addr, data0=data0)
-    def ds_store_b8(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_add_f32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_b8(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 8 bits of data from a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b8, context=self._function, addr=addr, data0=data0)
-    def ds_write_b8(self, addr, data0): # Alias of ds_store_b8
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b8, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b8(self, addr, data0, offset = None): # Alias of ds_store_b8
         """[ENC_VDS] Store 8 bits of data from a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b8, context=self._function, addr=addr, data0=data0)
-    def ds_store_b16(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b8, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_b16(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 16 bits of data from a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b16, context=self._function, addr=addr, data0=data0)
-    def ds_write_b16(self, addr, data0): # Alias of ds_store_b16
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b16, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b16(self, addr, data0, offset = None): # Alias of ds_store_b16
         """[ENC_VDS] Store 16 bits of data from a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b16, context=self._function, addr=addr, data0=data0)
-    def ds_add_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b16, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_add_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_sub_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_sub_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_rsub_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_rsub_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_subrev_rtn_u32(self, vdst, addr, data0): # Alias of ds_rsub_rtn_u32
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_subrev_rtn_u32(self, vdst, addr, data0, offset = None): # Alias of ds_rsub_rtn_u32
         """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_inc_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_inc_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_dec_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_dec_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_i32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_i32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_i32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_i32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_and_rtn_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_and_rtn_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_or_rtn_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_or_rtn_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_xor_rtn_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_xor_rtn_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_mskor_rtn_b32(self, vdst, addr, data0, data1): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_mskor_rtn_b32(self, vdst, addr, data0, data1, offset = None): 
         """[ENC_VDS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_storexchg_rtn_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_storexchg_rtn_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_wrxchg_rtn_b32(self, vdst, addr, data0): # Alias of ds_storexchg_rtn_b32
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_wrxchg_rtn_b32(self, vdst, addr, data0, offset = None): # Alias of ds_storexchg_rtn_b32
         """[ENC_VDS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_storexchg_2addr_rtn_b32(self, vdst, addr, data0, data1): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_storexchg_2addr_rtn_b32(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_wrxchg2_rtn_b32(self, vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_rtn_b32
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_wrxchg2_rtn_b32(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_rtn_b32
         """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_storexchg_2addr_stride64_rtn_b32(self, vdst, addr, data0, data1): 
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_storexchg_2addr_stride64_rtn_b32(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_wrxchg2st64_rtn_b32(self, vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_stride64_rtn_b32
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_wrxchg2st64_rtn_b32(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_stride64_rtn_b32
         """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_cmpstore_rtn_b32(self, vdst, addr, data0, data1): 
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_cmpstore_rtn_b32(self, vdst, addr, data0, data1, offset = None): 
         """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_cmpst_rtn_b32(self, vdst, addr, data0, data1): # Alias of ds_cmpstore_rtn_b32
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_cmpst_rtn_b32(self, vdst, addr, data0, data1, offset = None): # Alias of ds_cmpstore_rtn_b32
         """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_min_num_rtn_f32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_min_num_rtn_f32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_f32(self, vdst, addr, data0): # Alias of ds_min_num_rtn_f32
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_f32(self, vdst, addr, data0, offset = None): # Alias of ds_min_num_rtn_f32
         """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_num_rtn_f32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_num_rtn_f32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_f32(self, vdst, addr, data0): # Alias of ds_max_num_rtn_f32
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_f32(self, vdst, addr, data0, offset = None): # Alias of ds_max_num_rtn_f32
         """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_swizzle_b32(self, vdst, addr): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_swizzle_b32(self, vdst, addr, offset = None): 
         """[ENC_VDS] Dword swizzle, no data is written to LDS memory."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_swizzle_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_b32(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_swizzle_b32, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_b32(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 32 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_b32(self, vdst, addr): # Alias of ds_load_b32
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b32, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_b32(self, vdst, addr, offset = None): # Alias of ds_load_b32
         """[ENC_VDS] Load 32 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_2addr_b32(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b32, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_2addr_b32(self, vdst, addr, offset0 = None, offset1 = None): 
         """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_read2_b32(self, vdst, addr): # Alias of ds_load_2addr_b32
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_b32, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_read2_b32(self, vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_b32
         """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_2addr_stride64_b32(self, vdst, addr): 
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2_b32, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_load_2addr_stride64_b32(self, vdst, addr, offset0 = None, offset1 = None): 
         """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_read2st64_b32(self, vdst, addr): # Alias of ds_load_2addr_stride64_b32
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b32, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_read2st64_b32(self, vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_stride64_b32
         """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2st64_b32, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_i8(self, vdst, addr): 
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2st64_b32, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_load_i8(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_i8(self, vdst, addr): # Alias of ds_load_i8
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_i8(self, vdst, addr, offset = None): # Alias of ds_load_i8
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_u8(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_u8(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u8(self, vdst, addr): # Alias of ds_load_u8
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u8(self, vdst, addr, offset = None): # Alias of ds_load_u8
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_i16(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_i16(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i16, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_i16(self, vdst, addr): # Alias of ds_load_i16
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_i16(self, vdst, addr, offset = None): # Alias of ds_load_i16
         """[ENC_VDS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i16, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_u16(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_u16(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u16(self, vdst, addr): # Alias of ds_load_u16
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u16(self, vdst, addr, offset = None): # Alias of ds_load_u16
         """[ENC_VDS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16, context=self._function, vdst=vdst, addr=addr)
-    def ds_consume(self, vdst): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_consume(self, vdst, offset = None): 
         """[ENC_VDS] Subtract (count_bits(exec_mask)) from the value stored in DS memory at instr_offset. Return the pre-operation value to VGPRs."""
-        return rdna4._vmem_vdst(instruction=Instructions.ds_consume, context=self._function, vdst=vdst)
-    def ds_append(self, vdst): 
+        return rdna4._vds_vdst(instruction=Instructions.ds_consume, context=self._function, vdst=vdst, offset=offset)
+    def ds_append(self, vdst, offset = None): 
         """[ENC_VDS] Add (count_bits(exec_mask)) to the value stored in DS memory at instr_offset. Return the pre-operation value to VGPRs."""
-        return rdna4._vmem_vdst(instruction=Instructions.ds_append, context=self._function, vdst=vdst)
-    def ds_add_u64(self, addr, data0): 
+        return rdna4._vds_vdst(instruction=Instructions.ds_append, context=self._function, vdst=vdst, offset=offset)
+    def ds_add_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u64, context=self._function, addr=addr, data0=data0)
-    def ds_sub_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_add_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_sub_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_u64, context=self._function, addr=addr, data0=data0)
-    def ds_rsub_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_rsub_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_rsub_u64, context=self._function, addr=addr, data0=data0)
-    def ds_subrev_u64(self, addr, data0): # Alias of ds_rsub_u64
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_rsub_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_subrev_u64(self, addr, data0, offset = None): # Alias of ds_rsub_u64
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_subrev_u64, context=self._function, addr=addr, data0=data0)
-    def ds_inc_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_subrev_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_inc_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_inc_u64, context=self._function, addr=addr, data0=data0)
-    def ds_dec_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_inc_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_dec_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_dec_u64, context=self._function, addr=addr, data0=data0)
-    def ds_min_i64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_dec_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_i64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_i64, context=self._function, addr=addr, data0=data0)
-    def ds_max_i64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_i64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_i64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_i64, context=self._function, addr=addr, data0=data0)
-    def ds_min_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_i64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_u64, context=self._function, addr=addr, data0=data0)
-    def ds_max_u64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_u64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_u64, context=self._function, addr=addr, data0=data0)
-    def ds_and_b64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_u64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_and_b64(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_and_b64, context=self._function, addr=addr, data0=data0)
-    def ds_or_b64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_and_b64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_or_b64(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_or_b64, context=self._function, addr=addr, data0=data0)
-    def ds_xor_b64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_or_b64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_xor_b64(self, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_xor_b64, context=self._function, addr=addr, data0=data0)
-    def ds_mskor_b64(self, addr, data0, data1): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_xor_b64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_mskor_b64(self, addr, data0, data1, offset = None): 
         """[ENC_VDS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_mskor_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_store_b64(self, addr, data0): 
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_mskor_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_store_b64(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 64 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b64, context=self._function, addr=addr, data0=data0)
-    def ds_write_b64(self, addr, data0): # Alias of ds_store_b64
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b64(self, addr, data0, offset = None): # Alias of ds_store_b64
         """[ENC_VDS] Store 64 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b64, context=self._function, addr=addr, data0=data0)
-    def ds_store_2addr_b64(self, addr, data0, data1): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_2addr_b64(self, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_write2_b64(self, addr, data0, data1): # Alias of ds_store_2addr_b64
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_write2_b64(self, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_b64
         """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_store_2addr_stride64_b64(self, addr, data0, data1): 
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_store_2addr_stride64_b64(self, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_write2st64_b64(self, addr, data0, data1): # Alias of ds_store_2addr_stride64_b64
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_write2st64_b64(self, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_stride64_b64
         """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2st64_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_cmpstore_b64(self, addr, data0, data1): 
+        return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2st64_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_cmpstore_b64(self, addr, data0, data1, offset = None): 
         """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpstore_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_cmpst_b64(self, addr, data0, data1): # Alias of ds_cmpstore_b64
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpstore_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_cmpst_b64(self, addr, data0, data1, offset = None): # Alias of ds_cmpstore_b64
         """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpst_b64, context=self._function, addr=addr, data0=data0, data1=data1)
-    def ds_min_num_f64(self, addr, data0): 
+        return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpst_b64, context=self._function, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_min_num_f64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_num_f64, context=self._function, addr=addr, data0=data0)
-    def ds_min_f64(self, addr, data0): # Alias of ds_min_num_f64
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_num_f64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_min_f64(self, addr, data0, offset = None): # Alias of ds_min_num_f64
         """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_f64, context=self._function, addr=addr, data0=data0)
-    def ds_max_num_f64(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_min_f64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_num_f64(self, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_num_f64, context=self._function, addr=addr, data0=data0)
-    def ds_max_f64(self, addr, data0): # Alias of ds_max_num_f64
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_num_f64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_max_f64(self, addr, data0, offset = None): # Alias of ds_max_num_f64
         """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f64, context=self._function, addr=addr, data0=data0)
-    def ds_add_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_max_f64, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_add_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_sub_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_sub_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_rsub_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_rsub_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_subrev_rtn_u64(self, vdst, addr, data0): # Alias of ds_rsub_rtn_u64
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_subrev_rtn_u64(self, vdst, addr, data0, offset = None): # Alias of ds_rsub_rtn_u64
         """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_inc_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_inc_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_dec_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_dec_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_i64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_i64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_i64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_i64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_u64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_u64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_and_rtn_b64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_and_rtn_b64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_or_rtn_b64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_or_rtn_b64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_xor_rtn_b64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_xor_rtn_b64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_mskor_rtn_b64(self, vdst, addr, data0, data1): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_mskor_rtn_b64(self, vdst, addr, data0, data1, offset = None): 
         """[ENC_VDS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_storexchg_rtn_b64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_storexchg_rtn_b64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_wrxchg_rtn_b64(self, vdst, addr, data0): # Alias of ds_storexchg_rtn_b64
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_wrxchg_rtn_b64(self, vdst, addr, data0, offset = None): # Alias of ds_storexchg_rtn_b64
         """[ENC_VDS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_storexchg_2addr_rtn_b64(self, vdst, addr, data0, data1): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_storexchg_2addr_rtn_b64(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_wrxchg2_rtn_b64(self, vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_rtn_b64
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_wrxchg2_rtn_b64(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_rtn_b64
         """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_storexchg_2addr_stride64_rtn_b64(self, vdst, addr, data0, data1): 
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_storexchg_2addr_stride64_rtn_b64(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): 
         """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_wrxchg2st64_rtn_b64(self, vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_stride64_rtn_b64
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_wrxchg2st64_rtn_b64(self, vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_stride64_rtn_b64
         """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_cmpstore_rtn_b64(self, vdst, addr, data0, data1): 
+        return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+    def ds_cmpstore_rtn_b64(self, vdst, addr, data0, data1, offset = None): 
         """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_cmpst_rtn_b64(self, vdst, addr, data0, data1): # Alias of ds_cmpstore_rtn_b64
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_cmpst_rtn_b64(self, vdst, addr, data0, data1, offset = None): # Alias of ds_cmpstore_rtn_b64
         """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_min_num_rtn_f64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+    def ds_min_num_rtn_f64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_min_rtn_f64(self, vdst, addr, data0): # Alias of ds_min_num_rtn_f64
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_min_rtn_f64(self, vdst, addr, data0, offset = None): # Alias of ds_min_num_rtn_f64
         """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_num_rtn_f64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_num_rtn_f64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_max_rtn_f64(self, vdst, addr, data0): # Alias of ds_max_num_rtn_f64
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_max_rtn_f64(self, vdst, addr, data0, offset = None): # Alias of ds_max_num_rtn_f64
         """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_load_b64(self, vdst, addr): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_load_b64(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 64 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_b64(self, vdst, addr): # Alias of ds_load_b64
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b64, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_b64(self, vdst, addr, offset = None): # Alias of ds_load_b64
         """[ENC_VDS] Load 64 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_2addr_b64(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b64, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_2addr_b64(self, vdst, addr, offset0 = None, offset1 = None): 
         """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_read2_b64(self, vdst, addr): # Alias of ds_load_2addr_b64
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_b64, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_read2_b64(self, vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_b64
         """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_2addr_stride64_b64(self, vdst, addr): 
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2_b64, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_load_2addr_stride64_b64(self, vdst, addr, offset0 = None, offset1 = None): 
         """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_read2st64_b64(self, vdst, addr): # Alias of ds_load_2addr_stride64_b64
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b64, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_read2st64_b64(self, vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_stride64_b64
         """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2st64_b64, context=self._function, vdst=vdst, addr=addr)
-    def ds_add_rtn_f32(self, vdst, addr, data0): 
+        return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2st64_b64, context=self._function, vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+    def ds_add_rtn_f32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_condxchg32_rtn_b64(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_f32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_condxchg32_rtn_b64(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Perform 2 conditional write exchanges, where each conditional write exchange writes a 32 bit value from a data register to a location in data share iff the most significant bit of the data value is set."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_condxchg32_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_cond_sub_u32(self, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_condxchg32_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_cond_sub_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value in the data register from a location in a data share only if the memory value is greater than or equal to the data register value."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_cond_sub_u32, context=self._function, addr=addr, data0=data0)
-    def ds_sub_clamp_u32(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_cond_sub_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_sub_clamp_u32(self, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer location in a data share from a value in the data register and clamp the result to zero."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_clamp_u32, context=self._function, addr=addr, data0=data0)
-    def ds_pk_add_f16(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_clamp_u32, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_pk_add_f16(self, addr, data0, offset = None): 
         """[ENC_VDS] Add a packed 2-component half-precision float value from the data register to a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_pk_add_f16, context=self._function, addr=addr, data0=data0)
-    def ds_pk_add_bf16(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_pk_add_f16, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_pk_add_bf16(self, addr, data0, offset = None): 
         """[ENC_VDS] Add a packed 2-component BF16 float value from the data register to a location in a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_pk_add_bf16, context=self._function, addr=addr, data0=data0)
-    def ds_store_b8_d16_hi(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_pk_add_bf16, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_b8_d16_hi(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 8 bits of data from the high bits of a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b8_d16_hi, context=self._function, addr=addr, data0=data0)
-    def ds_write_b8_d16_hi(self, addr, data0): # Alias of ds_store_b8_d16_hi
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b8_d16_hi, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b8_d16_hi(self, addr, data0, offset = None): # Alias of ds_store_b8_d16_hi
         """[ENC_VDS] Store 8 bits of data from the high bits of a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b8_d16_hi, context=self._function, addr=addr, data0=data0)
-    def ds_store_b16_d16_hi(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b8_d16_hi, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_b16_d16_hi(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 16 bits of data from the high bits of a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b16_d16_hi, context=self._function, addr=addr, data0=data0)
-    def ds_write_b16_d16_hi(self, addr, data0): # Alias of ds_store_b16_d16_hi
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b16_d16_hi, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b16_d16_hi(self, addr, data0, offset = None): # Alias of ds_store_b16_d16_hi
         """[ENC_VDS] Store 16 bits of data from the high bits of a vector register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b16_d16_hi, context=self._function, addr=addr, data0=data0)
-    def ds_load_u8_d16(self, vdst, addr): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b16_d16_hi, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_load_u8_d16(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u8_d16(self, vdst, addr): # Alias of ds_load_u8_d16
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u8_d16(self, vdst, addr, offset = None): # Alias of ds_load_u8_d16
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_u8_d16_hi(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_u8_d16_hi(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u8_d16_hi(self, vdst, addr): # Alias of ds_load_u8_d16_hi
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u8_d16_hi(self, vdst, addr, offset = None): # Alias of ds_load_u8_d16_hi
         """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_i8_d16(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_i8_d16(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_i8_d16(self, vdst, addr): # Alias of ds_load_i8_d16
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_i8_d16(self, vdst, addr, offset = None): # Alias of ds_load_i8_d16
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_i8_d16_hi(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_i8_d16_hi(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_i8_d16_hi(self, vdst, addr): # Alias of ds_load_i8_d16_hi
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_i8_d16_hi(self, vdst, addr, offset = None): # Alias of ds_load_i8_d16_hi
         """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_u16_d16(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_u16_d16(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u16_d16(self, vdst, addr): # Alias of ds_load_u16_d16
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u16_d16(self, vdst, addr, offset = None): # Alias of ds_load_u16_d16
         """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16_d16, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_u16_d16_hi(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16_d16, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_u16_d16_hi(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_u16_d16_hi(self, vdst, addr): # Alias of ds_load_u16_d16_hi
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_u16_d16_hi(self, vdst, addr, offset = None): # Alias of ds_load_u16_d16_hi
         """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16_d16_hi, context=self._function, vdst=vdst, addr=addr)
-    def ds_cond_sub_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16_d16_hi, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_cond_sub_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer value in the data register from a location in a data share only if the memory value is greater than or equal to the data register value. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_cond_sub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_sub_clamp_rtn_u32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_cond_sub_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_sub_clamp_rtn_u32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Subtract an unsigned 32-bit integer location in a data share from a value in the data register and clamp the result to zero. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_clamp_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_pk_add_rtn_f16(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_clamp_rtn_u32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_pk_add_rtn_f16(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Add a packed 2-component half-precision float value from the data register to a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_f16, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_pk_add_rtn_bf16(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_f16, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_pk_add_rtn_bf16(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Add a packed 2-component BF16 float value from the data register to a location in a data share. Store the original value from data share into a vector register."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_bf16, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_store_addtid_b32(self, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_bf16, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_store_addtid_b32(self, data0, offset = None): 
         """[ENC_VDS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_data0(instruction=Instructions.ds_store_addtid_b32, context=self._function, data0=data0)
-    def ds_write_addtid_b32(self, data0): # Alias of ds_store_addtid_b32
+        return rdna4._vds_data0(instruction=Instructions.ds_store_addtid_b32, context=self._function, data0=data0, offset=offset)
+    def ds_write_addtid_b32(self, data0, offset = None): # Alias of ds_store_addtid_b32
         """[ENC_VDS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_data0(instruction=Instructions.ds_write_addtid_b32, context=self._function, data0=data0)
-    def ds_load_addtid_b32(self, vdst): 
+        return rdna4._vds_data0(instruction=Instructions.ds_write_addtid_b32, context=self._function, data0=data0, offset=offset)
+    def ds_load_addtid_b32(self, vdst, offset = None): 
         """[ENC_VDS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_vdst(instruction=Instructions.ds_load_addtid_b32, context=self._function, vdst=vdst)
-    def ds_read_addtid_b32(self, vdst): # Alias of ds_load_addtid_b32
+        return rdna4._vds_vdst(instruction=Instructions.ds_load_addtid_b32, context=self._function, vdst=vdst, offset=offset)
+    def ds_read_addtid_b32(self, vdst, offset = None): # Alias of ds_load_addtid_b32
         """[ENC_VDS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_vdst(instruction=Instructions.ds_read_addtid_b32, context=self._function, vdst=vdst)
-    def ds_permute_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst(instruction=Instructions.ds_read_addtid_b32, context=self._function, vdst=vdst, offset=offset)
+    def ds_permute_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Forward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS to implement an arbitrary swizzle across threads in a wavefront."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_permute_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_bpermute_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_permute_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_bpermute_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Backward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_bpermute_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_bpermute_fi_b32(self, vdst, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_bpermute_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_bpermute_fi_b32(self, vdst, addr, data0, offset = None): 
         """[ENC_VDS] Backward permute and fetch data for invalid lanes. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
-        return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_bpermute_fi_b32, context=self._function, vdst=vdst, addr=addr, data0=data0)
-    def ds_store_b96(self, addr, data0): 
+        return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_bpermute_fi_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, offset=offset)
+    def ds_store_b96(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 96 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b96, context=self._function, addr=addr, data0=data0)
-    def ds_write_b96(self, addr, data0): # Alias of ds_store_b96
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b96, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b96(self, addr, data0, offset = None): # Alias of ds_store_b96
         """[ENC_VDS] Store 96 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b96, context=self._function, addr=addr, data0=data0)
-    def ds_store_b128(self, addr, data0): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b96, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_store_b128(self, addr, data0, offset = None): 
         """[ENC_VDS] Store 128 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b128, context=self._function, addr=addr, data0=data0)
-    def ds_write_b128(self, addr, data0): # Alias of ds_store_b128
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b128, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_write_b128(self, addr, data0, offset = None): # Alias of ds_store_b128
         """[ENC_VDS] Store 128 bits of data from a vector input register into a data share."""
-        return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b128, context=self._function, addr=addr, data0=data0)
-    def ds_bvh_stack_push4_pop1_rtn_b32(self, vdst, addr, data0, data1): 
-        """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push4_pop1_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_bvh_stack_push8_pop1_rtn_b32(self, vdst, addr, data0, data1): 
-        """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push8_pop1_rtn_b32, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_bvh_stack_push8_pop2_rtn_b64(self, vdst, addr, data0, data1): 
-        """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-        return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push8_pop2_rtn_b64, context=self._function, vdst=vdst, addr=addr, data0=data0, data1=data1)
-    def ds_load_b96(self, vdst, addr): 
+        return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b128, context=self._function, addr=addr, data0=data0, offset=offset)
+    def ds_load_b96(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 96 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b96, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_b96(self, vdst, addr): # Alias of ds_load_b96
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b96, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_b96(self, vdst, addr, offset = None): # Alias of ds_load_b96
         """[ENC_VDS] Load 96 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b96, context=self._function, vdst=vdst, addr=addr)
-    def ds_load_b128(self, vdst, addr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b96, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_load_b128(self, vdst, addr, offset = None): 
         """[ENC_VDS] Load 128 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b128, context=self._function, vdst=vdst, addr=addr)
-    def ds_read_b128(self, vdst, addr): # Alias of ds_load_b128
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b128, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_read_b128(self, vdst, addr, offset = None): # Alias of ds_load_b128
         """[ENC_VDS] Load 128 bits of data from a data share into a vector register."""
-        return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b128, context=self._function, vdst=vdst, addr=addr)
-    def ds_param_load(self, vdst, attr): 
+        return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b128, context=self._function, vdst=vdst, addr=addr, offset=offset)
+    def ds_param_load(self, vdst: VReg, attr: int, chan: str, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): 
         """[ENC_VDSDIR] Transfer parameter data from LDS to VGPRs and expand data in LDS using the NewPrimMask (provided in M0) to place per-quad data into lanes 0-3 of each quad as follows:"""
-        return rdna4._vmem_vdst_attr(instruction=Instructions.ds_param_load, context=self._function, vdst=vdst, attr=attr)
-    def lds_param_load(self, vdst, attr): # Alias of ds_param_load
+        return rdna4._ds_param_load(instruction=Instructions.ds_param_load, context=self._function, vdst=vdst, attr=attr, chan=chan, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+    def lds_param_load(self, vdst: VReg, attr: int, chan: str, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): # Alias of ds_param_load
         """[ENC_VDSDIR] Transfer parameter data from LDS to VGPRs and expand data in LDS using the NewPrimMask (provided in M0) to place per-quad data into lanes 0-3 of each quad as follows:"""
-        return rdna4._vmem_vdst_attr(instruction=Instructions.lds_param_load, context=self._function, vdst=vdst, attr=attr)
-    def ds_direct_load(self, vdst): 
+        return rdna4._ds_param_load(instruction=Instructions.lds_param_load, context=self._function, vdst=vdst, attr=attr, chan=chan, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+    def ds_direct_load(self, vdst: VReg, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): 
         """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
-        return rdna4._vmem_vdst(instruction=Instructions.ds_direct_load, context=self._function, vdst=vdst)
-    def lds_direct_load(self, vdst): # Alias of ds_direct_load
+        return rdna4._ds_direct_load(instruction=Instructions.ds_direct_load, context=self._function, vdst=vdst, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+    def lds_direct_load(self, vdst: VReg, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): # Alias of ds_direct_load
         """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
-        return rdna4._vmem_vdst(instruction=Instructions.lds_direct_load, context=self._function, vdst=vdst)
+        return rdna4._ds_direct_load(instruction=Instructions.lds_direct_load, context=self._function, vdst=vdst, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
     def export(self, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
         """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
         return rdna3_5._exp(instruction=Instructions.export, context=self._function, target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
@@ -7351,549 +7342,540 @@ def tbuffer_store_d16_format_xyzw(vdata, vaddr, rsrc, soffset, format = None, of
 def tbuffer_store_format_d16_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyzw
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
     return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
-def ds_add_u32(addr, data0): 
+def ds_add_u32(addr, data0, offset = None): 
     """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_sub_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_add_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_sub_u32(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_rsub_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_rsub_u32(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_rsub_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_subrev_u32(addr, data0): # Alias of ds_rsub_u32
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_rsub_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_subrev_u32(addr, data0, offset = None): # Alias of ds_rsub_u32
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_subrev_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_inc_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_subrev_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_inc_u32(addr, data0, offset = None): 
     """[ENC_VDS] Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_inc_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_dec_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_inc_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_dec_u32(addr, data0, offset = None): 
     """[ENC_VDS] Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_dec_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_min_i32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_dec_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_i32(addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_i32, context=Context.get(), addr=addr, data0=data0)
-def ds_max_i32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_i32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_i32(addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_i32, context=Context.get(), addr=addr, data0=data0)
-def ds_min_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_i32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_u32(addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_max_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_u32(addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_and_b32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_and_b32(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_and_b32, context=Context.get(), addr=addr, data0=data0)
-def ds_or_b32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_and_b32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_or_b32(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_or_b32, context=Context.get(), addr=addr, data0=data0)
-def ds_xor_b32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_or_b32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_xor_b32(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_xor_b32, context=Context.get(), addr=addr, data0=data0)
-def ds_mskor_b32(addr, data0, data1): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_xor_b32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_mskor_b32(addr, data0, data1, offset = None): 
     """[ENC_VDS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_mskor_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_store_b32(addr, data0): 
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_mskor_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_store_b32(addr, data0, offset = None): 
     """[ENC_VDS] Store 32 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b32, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b32(addr, data0): # Alias of ds_store_b32
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b32(addr, data0, offset = None): # Alias of ds_store_b32
     """[ENC_VDS] Store 32 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b32, context=Context.get(), addr=addr, data0=data0)
-def ds_store_2addr_b32(addr, data0, data1): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_2addr_b32(addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_write2_b32(addr, data0, data1): # Alias of ds_store_2addr_b32
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_write2_b32(addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_b32
     """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_store_2addr_stride64_b32(addr, data0, data1): 
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_store_2addr_stride64_b32(addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_write2st64_b32(addr, data0, data1): # Alias of ds_store_2addr_stride64_b32
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_write2st64_b32(addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_stride64_b32
     """[ENC_VDS] Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2st64_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_cmpstore_b32(addr, data0, data1): 
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2st64_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_cmpstore_b32(addr, data0, data1, offset = None): 
     """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpstore_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_cmpst_b32(addr, data0, data1): # Alias of ds_cmpstore_b32
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpstore_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_cmpst_b32(addr, data0, data1, offset = None): # Alias of ds_cmpstore_b32
     """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpst_b32, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_min_num_f32(addr, data0): 
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpst_b32, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_min_num_f32(addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_num_f32, context=Context.get(), addr=addr, data0=data0)
-def ds_min_f32(addr, data0): # Alias of ds_min_num_f32
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_num_f32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_f32(addr, data0, offset = None): # Alias of ds_min_num_f32
     """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_f32, context=Context.get(), addr=addr, data0=data0)
-def ds_max_num_f32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_f32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_num_f32(addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_num_f32, context=Context.get(), addr=addr, data0=data0)
-def ds_max_f32(addr, data0): # Alias of ds_max_num_f32
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_num_f32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_f32(addr, data0, offset = None): # Alias of ds_max_num_f32
     """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f32, context=Context.get(), addr=addr, data0=data0)
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_f32, context=Context.get(), addr=addr, data0=data0, offset=offset)
 def ds_nop(): 
     """[ENC_VDS] Do nothing."""
     return rdna4._ds_nop(instruction=Instructions.ds_nop, context=Context.get())
-def ds_add_f32(addr, data0): 
+def ds_add_f32(addr, data0, offset = None): 
     """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_f32, context=Context.get(), addr=addr, data0=data0)
-def ds_store_b8(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_add_f32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_b8(addr, data0, offset = None): 
     """[ENC_VDS] Store 8 bits of data from a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b8, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b8(addr, data0): # Alias of ds_store_b8
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b8, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b8(addr, data0, offset = None): # Alias of ds_store_b8
     """[ENC_VDS] Store 8 bits of data from a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b8, context=Context.get(), addr=addr, data0=data0)
-def ds_store_b16(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b8, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_b16(addr, data0, offset = None): 
     """[ENC_VDS] Store 16 bits of data from a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b16, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b16(addr, data0): # Alias of ds_store_b16
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b16, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b16(addr, data0, offset = None): # Alias of ds_store_b16
     """[ENC_VDS] Store 16 bits of data from a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b16, context=Context.get(), addr=addr, data0=data0)
-def ds_add_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b16, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_add_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_sub_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_sub_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_rsub_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_rsub_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_subrev_rtn_u32(vdst, addr, data0): # Alias of ds_rsub_rtn_u32
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_subrev_rtn_u32(vdst, addr, data0, offset = None): # Alias of ds_rsub_rtn_u32
     """[ENC_VDS] Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_inc_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_inc_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_dec_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_dec_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_i32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_i32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_i32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_i32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_and_rtn_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_and_rtn_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_or_rtn_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_or_rtn_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_xor_rtn_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_xor_rtn_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_mskor_rtn_b32(vdst, addr, data0, data1): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_mskor_rtn_b32(vdst, addr, data0, data1, offset = None): 
     """[ENC_VDS] Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_storexchg_rtn_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_storexchg_rtn_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_wrxchg_rtn_b32(vdst, addr, data0): # Alias of ds_storexchg_rtn_b32
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_wrxchg_rtn_b32(vdst, addr, data0, offset = None): # Alias of ds_storexchg_rtn_b32
     """[ENC_VDS] Swap an unsigned 32-bit integer value in the data register with a location in a data share."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_storexchg_2addr_rtn_b32(vdst, addr, data0, data1): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_storexchg_2addr_rtn_b32(vdst, addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_wrxchg2_rtn_b32(vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_rtn_b32
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_wrxchg2_rtn_b32(vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_rtn_b32
     """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_storexchg_2addr_stride64_rtn_b32(vdst, addr, data0, data1): 
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_storexchg_2addr_stride64_rtn_b32(vdst, addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_wrxchg2st64_rtn_b32(vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_stride64_rtn_b32
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_wrxchg2st64_rtn_b32(vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_stride64_rtn_b32
     """[ENC_VDS] Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_cmpstore_rtn_b32(vdst, addr, data0, data1): 
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_cmpstore_rtn_b32(vdst, addr, data0, data1, offset = None): 
     """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_cmpst_rtn_b32(vdst, addr, data0, data1): # Alias of ds_cmpstore_rtn_b32
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_cmpst_rtn_b32(vdst, addr, data0, data1, offset = None): # Alias of ds_cmpstore_rtn_b32
     """[ENC_VDS] Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_min_num_rtn_f32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_min_num_rtn_f32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_f32(vdst, addr, data0): # Alias of ds_min_num_rtn_f32
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_f32(vdst, addr, data0, offset = None): # Alias of ds_min_num_rtn_f32
     """[ENC_VDS] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_num_rtn_f32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_num_rtn_f32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_f32(vdst, addr, data0): # Alias of ds_max_num_rtn_f32
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_f32(vdst, addr, data0, offset = None): # Alias of ds_max_num_rtn_f32
     """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_swizzle_b32(vdst, addr): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_swizzle_b32(vdst, addr, offset = None): 
     """[ENC_VDS] Dword swizzle, no data is written to LDS memory."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_swizzle_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_b32(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_swizzle_b32, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_b32(vdst, addr, offset = None): 
     """[ENC_VDS] Load 32 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_b32(vdst, addr): # Alias of ds_load_b32
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b32, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_b32(vdst, addr, offset = None): # Alias of ds_load_b32
     """[ENC_VDS] Load 32 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_2addr_b32(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b32, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_2addr_b32(vdst, addr, offset0 = None, offset1 = None): 
     """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read2_b32(vdst, addr): # Alias of ds_load_2addr_b32
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_b32, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_read2_b32(vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_b32
     """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_2addr_stride64_b32(vdst, addr): 
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2_b32, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_load_2addr_stride64_b32(vdst, addr, offset0 = None, offset1 = None): 
     """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read2st64_b32(vdst, addr): # Alias of ds_load_2addr_stride64_b32
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b32, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_read2st64_b32(vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_stride64_b32
     """[ENC_VDS] Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2st64_b32, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_i8(vdst, addr): 
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2st64_b32, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_load_i8(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_i8(vdst, addr): # Alias of ds_load_i8
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_i8(vdst, addr, offset = None): # Alias of ds_load_i8
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_u8(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_u8(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u8(vdst, addr): # Alias of ds_load_u8
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u8(vdst, addr, offset = None): # Alias of ds_load_u8
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_i16(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_i16(vdst, addr, offset = None): 
     """[ENC_VDS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_i16(vdst, addr): # Alias of ds_load_i16
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_i16(vdst, addr, offset = None): # Alias of ds_load_i16
     """[ENC_VDS] Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_u16(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_u16(vdst, addr, offset = None): 
     """[ENC_VDS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u16(vdst, addr): # Alias of ds_load_u16
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u16(vdst, addr, offset = None): # Alias of ds_load_u16
     """[ENC_VDS] Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_consume(vdst): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_consume(vdst, offset = None): 
     """[ENC_VDS] Subtract (count_bits(exec_mask)) from the value stored in DS memory at instr_offset. Return the pre-operation value to VGPRs."""
-    return rdna4._vmem_vdst(instruction=Instructions.ds_consume, context=Context.get(), vdst=vdst)
-def ds_append(vdst): 
+    return rdna4._vds_vdst(instruction=Instructions.ds_consume, context=Context.get(), vdst=vdst, offset=offset)
+def ds_append(vdst, offset = None): 
     """[ENC_VDS] Add (count_bits(exec_mask)) to the value stored in DS memory at instr_offset. Return the pre-operation value to VGPRs."""
-    return rdna4._vmem_vdst(instruction=Instructions.ds_append, context=Context.get(), vdst=vdst)
-def ds_add_u64(addr, data0): 
+    return rdna4._vds_vdst(instruction=Instructions.ds_append, context=Context.get(), vdst=vdst, offset=offset)
+def ds_add_u64(addr, data0, offset = None): 
     """[ENC_VDS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_sub_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_add_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_sub_u64(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_rsub_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_rsub_u64(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_rsub_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_subrev_u64(addr, data0): # Alias of ds_rsub_u64
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_rsub_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_subrev_u64(addr, data0, offset = None): # Alias of ds_rsub_u64
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_subrev_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_inc_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_subrev_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_inc_u64(addr, data0, offset = None): 
     """[ENC_VDS] Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_inc_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_dec_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_inc_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_dec_u64(addr, data0, offset = None): 
     """[ENC_VDS] Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_dec_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_min_i64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_dec_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_i64(addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_i64, context=Context.get(), addr=addr, data0=data0)
-def ds_max_i64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_i64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_i64(addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_i64, context=Context.get(), addr=addr, data0=data0)
-def ds_min_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_i64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_u64(addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_max_u64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_u64(addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_u64, context=Context.get(), addr=addr, data0=data0)
-def ds_and_b64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_u64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_and_b64(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_and_b64, context=Context.get(), addr=addr, data0=data0)
-def ds_or_b64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_and_b64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_or_b64(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_or_b64, context=Context.get(), addr=addr, data0=data0)
-def ds_xor_b64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_or_b64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_xor_b64(addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_xor_b64, context=Context.get(), addr=addr, data0=data0)
-def ds_mskor_b64(addr, data0, data1): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_xor_b64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_mskor_b64(addr, data0, data1, offset = None): 
     """[ENC_VDS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_mskor_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_store_b64(addr, data0): 
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_mskor_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_store_b64(addr, data0, offset = None): 
     """[ENC_VDS] Store 64 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b64, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b64(addr, data0): # Alias of ds_store_b64
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b64(addr, data0, offset = None): # Alias of ds_store_b64
     """[ENC_VDS] Store 64 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b64, context=Context.get(), addr=addr, data0=data0)
-def ds_store_2addr_b64(addr, data0, data1): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_2addr_b64(addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_write2_b64(addr, data0, data1): # Alias of ds_store_2addr_b64
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_write2_b64(addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_b64
     """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_store_2addr_stride64_b64(addr, data0, data1): 
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_store_2addr_stride64_b64(addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_write2st64_b64(addr, data0, data1): # Alias of ds_store_2addr_stride64_b64
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_store_2addr_stride64_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_write2st64_b64(addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_store_2addr_stride64_b64
     """[ENC_VDS] Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_write2st64_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_cmpstore_b64(addr, data0, data1): 
+    return rdna4._vds_2addr_addr_data0_data1(instruction=Instructions.ds_write2st64_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_cmpstore_b64(addr, data0, data1, offset = None): 
     """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpstore_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_cmpst_b64(addr, data0, data1): # Alias of ds_cmpstore_b64
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpstore_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_cmpst_b64(addr, data0, data1, offset = None): # Alias of ds_cmpstore_b64
     """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_addr_data0_data1(instruction=Instructions.ds_cmpst_b64, context=Context.get(), addr=addr, data0=data0, data1=data1)
-def ds_min_num_f64(addr, data0): 
+    return rdna4._vds_addr_data0_data1(instruction=Instructions.ds_cmpst_b64, context=Context.get(), addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_min_num_f64(addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_num_f64, context=Context.get(), addr=addr, data0=data0)
-def ds_min_f64(addr, data0): # Alias of ds_min_num_f64
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_num_f64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_min_f64(addr, data0, offset = None): # Alias of ds_min_num_f64
     """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_min_f64, context=Context.get(), addr=addr, data0=data0)
-def ds_max_num_f64(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_min_f64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_num_f64(addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_num_f64, context=Context.get(), addr=addr, data0=data0)
-def ds_max_f64(addr, data0): # Alias of ds_max_num_f64
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_num_f64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_max_f64(addr, data0, offset = None): # Alias of ds_max_num_f64
     """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f64, context=Context.get(), addr=addr, data0=data0)
-def ds_add_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_max_f64, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_add_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Add two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_sub_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_sub_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_rsub_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_rsub_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_subrev_rtn_u64(vdst, addr, data0): # Alias of ds_rsub_rtn_u64
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_rsub_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_subrev_rtn_u64(vdst, addr, data0, offset = None): # Alias of ds_rsub_rtn_u64
     """[ENC_VDS] Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_inc_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_subrev_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_inc_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_dec_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_inc_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_dec_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_i64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_dec_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_i64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_i64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_i64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_i64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_i64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_u64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_u64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_and_rtn_b64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_u64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_and_rtn_b64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_or_rtn_b64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_and_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_or_rtn_b64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_xor_rtn_b64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_or_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_xor_rtn_b64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_mskor_rtn_b64(vdst, addr, data0, data1): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_xor_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_mskor_rtn_b64(vdst, addr, data0, data1, offset = None): 
     """[ENC_VDS] Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_storexchg_rtn_b64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_mskor_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_storexchg_rtn_b64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_wrxchg_rtn_b64(vdst, addr, data0): # Alias of ds_storexchg_rtn_b64
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_storexchg_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_wrxchg_rtn_b64(vdst, addr, data0, offset = None): # Alias of ds_storexchg_rtn_b64
     """[ENC_VDS] Swap an unsigned 64-bit integer value in the data register with a location in a data share."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_storexchg_2addr_rtn_b64(vdst, addr, data0, data1): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_wrxchg_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_storexchg_2addr_rtn_b64(vdst, addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_wrxchg2_rtn_b64(vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_rtn_b64
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_wrxchg2_rtn_b64(vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_rtn_b64
     """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_storexchg_2addr_stride64_rtn_b64(vdst, addr, data0, data1): 
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_storexchg_2addr_stride64_rtn_b64(vdst, addr, data0, data1, offset0 = None, offset1 = None): 
     """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_wrxchg2st64_rtn_b64(vdst, addr, data0, data1): # Alias of ds_storexchg_2addr_stride64_rtn_b64
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_storexchg_2addr_stride64_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_wrxchg2st64_rtn_b64(vdst, addr, data0, data1, offset0 = None, offset1 = None): # Alias of ds_storexchg_2addr_stride64_rtn_b64
     """[ENC_VDS] Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_cmpstore_rtn_b64(vdst, addr, data0, data1): 
+    return rdna4._vds_2addr_vdst_addr_data0_data1(instruction=Instructions.ds_wrxchg2st64_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset0=offset0, offset1=offset1)
+def ds_cmpstore_rtn_b64(vdst, addr, data0, data1, offset = None): 
     """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_cmpst_rtn_b64(vdst, addr, data0, data1): # Alias of ds_cmpstore_rtn_b64
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpstore_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_cmpst_rtn_b64(vdst, addr, data0, data1, offset = None): # Alias of ds_cmpstore_rtn_b64
     """[ENC_VDS] Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_min_num_rtn_f64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0_data1(instruction=Instructions.ds_cmpst_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1, offset=offset)
+def ds_min_num_rtn_f64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_min_rtn_f64(vdst, addr, data0): # Alias of ds_min_num_rtn_f64
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_num_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_min_rtn_f64(vdst, addr, data0, offset = None): # Alias of ds_min_num_rtn_f64
     """[ENC_VDS] Select the IEEE minimumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_num_rtn_f64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_min_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_num_rtn_f64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_max_rtn_f64(vdst, addr, data0): # Alias of ds_max_num_rtn_f64
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_num_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_max_rtn_f64(vdst, addr, data0, offset = None): # Alias of ds_max_num_rtn_f64
     """[ENC_VDS] Select the IEEE maximumNumber() of two double-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_load_b64(vdst, addr): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_max_rtn_f64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_load_b64(vdst, addr, offset = None): 
     """[ENC_VDS] Load 64 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_b64(vdst, addr): # Alias of ds_load_b64
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b64, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_b64(vdst, addr, offset = None): # Alias of ds_load_b64
     """[ENC_VDS] Load 64 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_2addr_b64(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b64, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_2addr_b64(vdst, addr, offset0 = None, offset1 = None): 
     """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read2_b64(vdst, addr): # Alias of ds_load_2addr_b64
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_b64, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_read2_b64(vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_b64
     """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_2addr_stride64_b64(vdst, addr): 
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2_b64, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_load_2addr_stride64_b64(vdst, addr, offset0 = None, offset1 = None): 
     """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read2st64_b64(vdst, addr): # Alias of ds_load_2addr_stride64_b64
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_load_2addr_stride64_b64, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_read2st64_b64(vdst, addr, offset0 = None, offset1 = None): # Alias of ds_load_2addr_stride64_b64
     """[ENC_VDS] Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read2st64_b64, context=Context.get(), vdst=vdst, addr=addr)
-def ds_add_rtn_f32(vdst, addr, data0): 
+    return rdna4._vds_2addr_vdst_addr(instruction=Instructions.ds_read2st64_b64, context=Context.get(), vdst=vdst, addr=addr, offset0=offset0, offset1=offset1)
+def ds_add_rtn_f32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_add_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_condxchg32_rtn_b64(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_add_rtn_f32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_condxchg32_rtn_b64(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Perform 2 conditional write exchanges, where each conditional write exchange writes a 32 bit value from a data register to a location in data share iff the most significant bit of the data value is set."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_condxchg32_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_cond_sub_u32(addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_condxchg32_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_cond_sub_u32(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value in the data register from a location in a data share only if the memory value is greater than or equal to the data register value."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_cond_sub_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_sub_clamp_u32(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_cond_sub_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_sub_clamp_u32(addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer location in a data share from a value in the data register and clamp the result to zero."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_sub_clamp_u32, context=Context.get(), addr=addr, data0=data0)
-def ds_pk_add_f16(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_sub_clamp_u32, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_pk_add_f16(addr, data0, offset = None): 
     """[ENC_VDS] Add a packed 2-component half-precision float value from the data register to a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_pk_add_f16, context=Context.get(), addr=addr, data0=data0)
-def ds_pk_add_bf16(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_pk_add_f16, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_pk_add_bf16(addr, data0, offset = None): 
     """[ENC_VDS] Add a packed 2-component BF16 float value from the data register to a location in a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_pk_add_bf16, context=Context.get(), addr=addr, data0=data0)
-def ds_store_b8_d16_hi(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_pk_add_bf16, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_b8_d16_hi(addr, data0, offset = None): 
     """[ENC_VDS] Store 8 bits of data from the high bits of a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b8_d16_hi, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b8_d16_hi(addr, data0): # Alias of ds_store_b8_d16_hi
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b8_d16_hi, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b8_d16_hi(addr, data0, offset = None): # Alias of ds_store_b8_d16_hi
     """[ENC_VDS] Store 8 bits of data from the high bits of a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b8_d16_hi, context=Context.get(), addr=addr, data0=data0)
-def ds_store_b16_d16_hi(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b8_d16_hi, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_b16_d16_hi(addr, data0, offset = None): 
     """[ENC_VDS] Store 16 bits of data from the high bits of a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b16_d16_hi, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b16_d16_hi(addr, data0): # Alias of ds_store_b16_d16_hi
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b16_d16_hi, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b16_d16_hi(addr, data0, offset = None): # Alias of ds_store_b16_d16_hi
     """[ENC_VDS] Store 16 bits of data from the high bits of a vector register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b16_d16_hi, context=Context.get(), addr=addr, data0=data0)
-def ds_load_u8_d16(vdst, addr): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b16_d16_hi, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_load_u8_d16(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u8_d16(vdst, addr): # Alias of ds_load_u8_d16
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u8_d16(vdst, addr, offset = None): # Alias of ds_load_u8_d16
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_u8_d16_hi(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_u8_d16_hi(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u8_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u8_d16_hi(vdst, addr): # Alias of ds_load_u8_d16_hi
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u8_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u8_d16_hi(vdst, addr, offset = None): # Alias of ds_load_u8_d16_hi
     """[ENC_VDS] Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u8_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_i8_d16(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u8_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_i8_d16(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_i8_d16(vdst, addr): # Alias of ds_load_i8_d16
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_i8_d16(vdst, addr, offset = None): # Alias of ds_load_i8_d16
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_i8_d16_hi(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_i8_d16_hi(vdst, addr, offset = None): 
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_i8_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_i8_d16_hi(vdst, addr): # Alias of ds_load_i8_d16_hi
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_i8_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_i8_d16_hi(vdst, addr, offset = None): # Alias of ds_load_i8_d16_hi
     """[ENC_VDS] Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_i8_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_u16_d16(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_i8_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_u16_d16(vdst, addr, offset = None): 
     """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u16_d16(vdst, addr): # Alias of ds_load_u16_d16
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u16_d16(vdst, addr, offset = None): # Alias of ds_load_u16_d16
     """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16_d16, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_u16_d16_hi(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16_d16, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_u16_d16_hi(vdst, addr, offset = None): 
     """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_u16_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_u16_d16_hi(vdst, addr): # Alias of ds_load_u16_d16_hi
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_u16_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_u16_d16_hi(vdst, addr, offset = None): # Alias of ds_load_u16_d16_hi
     """[ENC_VDS] Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_u16_d16_hi, context=Context.get(), vdst=vdst, addr=addr)
-def ds_cond_sub_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_u16_d16_hi, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_cond_sub_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer value in the data register from a location in a data share only if the memory value is greater than or equal to the data register value. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_cond_sub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_sub_clamp_rtn_u32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_cond_sub_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_sub_clamp_rtn_u32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Subtract an unsigned 32-bit integer location in a data share from a value in the data register and clamp the result to zero. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_sub_clamp_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_pk_add_rtn_f16(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_sub_clamp_rtn_u32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_pk_add_rtn_f16(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Add a packed 2-component half-precision float value from the data register to a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_f16, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_pk_add_rtn_bf16(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_f16, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_pk_add_rtn_bf16(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Add a packed 2-component BF16 float value from the data register to a location in a data share. Store the original value from data share into a vector register."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_bf16, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_store_addtid_b32(data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_pk_add_rtn_bf16, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_store_addtid_b32(data0, offset = None): 
     """[ENC_VDS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_data0(instruction=Instructions.ds_store_addtid_b32, context=Context.get(), data0=data0)
-def ds_write_addtid_b32(data0): # Alias of ds_store_addtid_b32
+    return rdna4._vds_data0(instruction=Instructions.ds_store_addtid_b32, context=Context.get(), data0=data0, offset=offset)
+def ds_write_addtid_b32(data0, offset = None): # Alias of ds_store_addtid_b32
     """[ENC_VDS] Store 32 bits of data from a vector input register into a data share. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_data0(instruction=Instructions.ds_write_addtid_b32, context=Context.get(), data0=data0)
-def ds_load_addtid_b32(vdst): 
+    return rdna4._vds_data0(instruction=Instructions.ds_write_addtid_b32, context=Context.get(), data0=data0, offset=offset)
+def ds_load_addtid_b32(vdst, offset = None): 
     """[ENC_VDS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_vdst(instruction=Instructions.ds_load_addtid_b32, context=Context.get(), vdst=vdst)
-def ds_read_addtid_b32(vdst): # Alias of ds_load_addtid_b32
+    return rdna4._vds_vdst(instruction=Instructions.ds_load_addtid_b32, context=Context.get(), vdst=vdst, offset=offset)
+def ds_read_addtid_b32(vdst, offset = None): # Alias of ds_load_addtid_b32
     """[ENC_VDS] Load 32 bits of data from a data share into a vector register. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_vdst(instruction=Instructions.ds_read_addtid_b32, context=Context.get(), vdst=vdst)
-def ds_permute_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst(instruction=Instructions.ds_read_addtid_b32, context=Context.get(), vdst=vdst, offset=offset)
+def ds_permute_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Forward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS to implement an arbitrary swizzle across threads in a wavefront."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_permute_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_bpermute_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_permute_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_bpermute_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Backward permute. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_bpermute_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_bpermute_fi_b32(vdst, addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_bpermute_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_bpermute_fi_b32(vdst, addr, data0, offset = None): 
     """[ENC_VDS] Backward permute and fetch data for invalid lanes. This does not access LDS memory and may be called even if no LDS memory is allocated to the wave. It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront."""
-    return rdna4._vmem_vdst_addr_data0(instruction=Instructions.ds_bpermute_fi_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0)
-def ds_store_b96(addr, data0): 
+    return rdna4._vds_vdst_addr_data0(instruction=Instructions.ds_bpermute_fi_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, offset=offset)
+def ds_store_b96(addr, data0, offset = None): 
     """[ENC_VDS] Store 96 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b96, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b96(addr, data0): # Alias of ds_store_b96
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b96, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b96(addr, data0, offset = None): # Alias of ds_store_b96
     """[ENC_VDS] Store 96 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b96, context=Context.get(), addr=addr, data0=data0)
-def ds_store_b128(addr, data0): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b96, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_store_b128(addr, data0, offset = None): 
     """[ENC_VDS] Store 128 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_store_b128, context=Context.get(), addr=addr, data0=data0)
-def ds_write_b128(addr, data0): # Alias of ds_store_b128
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_store_b128, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_write_b128(addr, data0, offset = None): # Alias of ds_store_b128
     """[ENC_VDS] Store 128 bits of data from a vector input register into a data share."""
-    return rdna4._vmem_addr_data0(instruction=Instructions.ds_write_b128, context=Context.get(), addr=addr, data0=data0)
-def ds_bvh_stack_push4_pop1_rtn_b32(vdst, addr, data0, data1): 
-    """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push4_pop1_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_bvh_stack_push8_pop1_rtn_b32(vdst, addr, data0, data1): 
-    """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push8_pop1_rtn_b32, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_bvh_stack_push8_pop2_rtn_b64(vdst, addr, data0, data1): 
-    """[ENC_VDS] Ray tracing involves traversing a BVH which is a kind of tree where nodes have up to 4 children. Each shader thread processes one child at a time, and overflow nodes are stored temporarily in LDS using a stack. This instruction supports pushing/popping the stack to reduce the number of VALU instructions required per traversal and reduce VMEM bandwidth requirements."""
-    return rdna4._vmem_vdst_addr_data0_data1(instruction=Instructions.ds_bvh_stack_push8_pop2_rtn_b64, context=Context.get(), vdst=vdst, addr=addr, data0=data0, data1=data1)
-def ds_load_b96(vdst, addr): 
+    return rdna4._vds_addr_data0(instruction=Instructions.ds_write_b128, context=Context.get(), addr=addr, data0=data0, offset=offset)
+def ds_load_b96(vdst, addr, offset = None): 
     """[ENC_VDS] Load 96 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b96, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_b96(vdst, addr): # Alias of ds_load_b96
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b96, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_b96(vdst, addr, offset = None): # Alias of ds_load_b96
     """[ENC_VDS] Load 96 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b96, context=Context.get(), vdst=vdst, addr=addr)
-def ds_load_b128(vdst, addr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b96, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_load_b128(vdst, addr, offset = None): 
     """[ENC_VDS] Load 128 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_load_b128, context=Context.get(), vdst=vdst, addr=addr)
-def ds_read_b128(vdst, addr): # Alias of ds_load_b128
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_load_b128, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_read_b128(vdst, addr, offset = None): # Alias of ds_load_b128
     """[ENC_VDS] Load 128 bits of data from a data share into a vector register."""
-    return rdna4._vmem_vdst_addr(instruction=Instructions.ds_read_b128, context=Context.get(), vdst=vdst, addr=addr)
-def ds_param_load(vdst, attr): 
+    return rdna4._vds_vdst_addr(instruction=Instructions.ds_read_b128, context=Context.get(), vdst=vdst, addr=addr, offset=offset)
+def ds_param_load(vdst: VReg, attr: int, chan: str, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): 
     """[ENC_VDSDIR] Transfer parameter data from LDS to VGPRs and expand data in LDS using the NewPrimMask (provided in M0) to place per-quad data into lanes 0-3 of each quad as follows:"""
-    return rdna4._vmem_vdst_attr(instruction=Instructions.ds_param_load, context=Context.get(), vdst=vdst, attr=attr)
-def lds_param_load(vdst, attr): # Alias of ds_param_load
+    return rdna4._ds_param_load(instruction=Instructions.ds_param_load, context=Context.get(), vdst=vdst, attr=attr, chan=chan, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+def lds_param_load(vdst: VReg, attr: int, chan: str, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): # Alias of ds_param_load
     """[ENC_VDSDIR] Transfer parameter data from LDS to VGPRs and expand data in LDS using the NewPrimMask (provided in M0) to place per-quad data into lanes 0-3 of each quad as follows:"""
-    return rdna4._vmem_vdst_attr(instruction=Instructions.lds_param_load, context=Context.get(), vdst=vdst, attr=attr)
-def ds_direct_load(vdst): 
+    return rdna4._ds_param_load(instruction=Instructions.lds_param_load, context=Context.get(), vdst=vdst, attr=attr, chan=chan, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+def ds_direct_load(vdst: VReg, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): 
     """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
-    return rdna4._vmem_vdst(instruction=Instructions.ds_direct_load, context=Context.get(), vdst=vdst)
-def lds_direct_load(vdst): # Alias of ds_direct_load
+    return rdna4._ds_direct_load(instruction=Instructions.ds_direct_load, context=Context.get(), vdst=vdst, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
+def lds_direct_load(vdst: VReg, wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None): # Alias of ds_direct_load
     """[ENC_VDSDIR] Read a single 32-bit value from LDS to all lanes. A single DWORD is read from LDS memory at ADDR[M0[15:0]], where M0[15:0] is a byte address and is dword-aligned. M0[18:16] specify the data type for the read and may be 0=UBYTE, 1=USHORT, 2=DWORD, 4=SBYTE, 5=SSHORT."""
-    return rdna4._vmem_vdst(instruction=Instructions.lds_direct_load, context=Context.get(), vdst=vdst)
+    return rdna4._ds_direct_load(instruction=Instructions.lds_direct_load, context=Context.get(), vdst=vdst, wait_va_vdst=wait_va_vdst, wait_vm_vsrc=wait_vm_vsrc)
 def export(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): 
     """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
     return rdna3_5._exp(instruction=Instructions.export, context=Context.get(), target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)

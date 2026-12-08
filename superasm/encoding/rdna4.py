@@ -14,7 +14,6 @@
 # Stubbed: VOPDXY dual-issue encodings, DPP8, VOP3-family DPP16/DPP8.
 
 from collections.abc import Sequence
-from types import FunctionType
 
 from ..function import Function
 from ..operands import Mod, Opr
@@ -356,6 +355,87 @@ def _image_selector(instruction: str):
     return None, instruction
 
 
+# ── gfx12 VDS offsets and VDSDIR waits ─────────────────────────────────
+# RDNA4 ISA 12 (DS fields), addressing per 12.x:
+# - One-address ops: offset= is the 16-bit unsigned byte offset
+#   {OFFSET1,OFFSET0}, 0-65535. LDS_Addr = LDS_BASE + VGPR[ADDR] + offset.
+# - *_2addr* ops: offset0=/offset1= are separate 8-bit unsigned fields
+#   (0-255), passed raw. The hardware scales each by ADJ = 4 (8/16/32-bit
+#   data) or 8 (64-bit), and by a further 64 for *_stride64* (ISA 12).
+#   The facade does not pre-scale.
+# - VDSDIR ds_param_load/ds_direct_load (ISA 15 Table 107):
+#   wait_va_vdst = WAIT_VA[19:16] (0-15, the max VALU ops still outstanding),
+#   wait_vm_vsrc = WAIT_VMVSRC[23] (0 = wait for prior VMEM to finish reading
+#   source VGPRs, 1 = no wait). When omitted, llvm-mc encodes 0/0, the most
+#   conservative wait. These are hazard knobs: documented, not enforced.
+def _make_vds_typed(fields, instruction):
+    two = "_2addr" in instruction
+    name = "_vds_" + ("2addr_" if two else "") + "_".join(fields)
+    impl = globals().get(name)
+    if impl is not None:
+        return impl
+    args = ", ".join(fields)
+    conv = ", ".join(f"_opr({f})" for f in fields)
+    if two:
+        kw = "offset0=None, offset1=None"
+        body = ("    for o in (offset0, offset1):\n"
+                "        assert o is None or (isinstance(o, int) and 0 <= o <= 255), "
+                "'2addr offsets are 8-bit unsigned (0-255), scaled by hardware'\n"
+                f"    context.add_inst(instruction, {conv}, Mod(f'offset0:{{offset0}}') if offset0 else None, "
+                "Mod(f'offset1:{offset1}') if offset1 else None)\n")
+    else:
+        kw = "offset=None"
+        body = ("    assert offset is None or (isinstance(offset, int) and 0 <= offset <= 65535), "
+                "'DS offset is 16-bit unsigned (0-65535)'\n"
+                f"    context.add_inst(instruction, {conv}, Mod(f'offset:{{offset}}') if offset else None)\n")
+    src = f"def {name}(instruction, context, {args}, {kw}):\n{body}"
+    ns: dict = {}
+    exec(src, {"_opr": _opr, "Mod": Mod}, ns)
+    impl = ns[name]
+    impl.__module__ = __name__
+    globals()[name] = impl
+    return impl
+
+
+def _vdsdir_waits(wait_va_vdst, wait_vm_vsrc):
+    assert wait_va_vdst is None or (isinstance(wait_va_vdst, int) and 0 <= wait_va_vdst <= 15), "wait_va_vdst is 0-15"
+    assert wait_vm_vsrc in (None, 0, 1), "wait_vm_vsrc is 0 or 1"
+    return [Mod(f"wait_va_vdst:{wait_va_vdst}") if wait_va_vdst is not None else None,
+            Mod(f"wait_vm_vsrc:{wait_vm_vsrc}") if wait_vm_vsrc is not None else None]
+
+
+def _ds_param_load(instruction: str, context: Function, vdst: VReg, attr: int, chan: str,
+                   wait_va_vdst: int | None = None, wait_vm_vsrc: int | None = None):
+    # attr/chan as in the rdna3.5 lds_param_load facade: ATTR[15:10] 0-32, ATTR_CHAN[9:8] x/y/z/w
+    context.add_inst(instruction, _opr(vdst), rdna3_5.AttrOpr(attr, chan), *_vdsdir_waits(wait_va_vdst, wait_vm_vsrc))
+    return vdst
+
+
+def _ds_direct_load(instruction: str, context: Function, vdst: VReg, wait_va_vdst: int | None = None,
+                    wait_vm_vsrc: int | None = None):
+    context.add_inst(instruction, _opr(vdst), *_vdsdir_waits(wait_va_vdst, wait_vm_vsrc))
+    return vdst
+
+
+# RDNA4 ray-tracing LDS stack ops: in the ISA and the vendor-pin gfx12 tests,
+# but llvm-mc 20 rejects them as invalid instructions. They cannot be pinned
+# with this toolchain, so they are not offered (same wake condition as
+# image_bvh8/dual: an llvm-mc at or after the vendor pin).
+_DS_TOOLCHAIN_BLOCKED = ("ds_bvh_stack_push4_pop1_rtn_b32", "ds_bvh_stack_push8_pop1_rtn_b32",
+                         "ds_bvh_stack_push8_pop2_rtn_b64")
+
+
+def _vds_selector(instruction: str):
+    if instruction in _DS_TOOLCHAIN_BLOCKED:
+        return None, instruction
+    if instruction in _NO_FIELD_OPS:
+        return _NO_FIELD_OPS[instruction], instruction
+    fields = RDNA4_V_FIELDS.get(instruction)
+    if not fields:
+        return None, instruction
+    return _make_vds_typed(fields, instruction), instruction
+
+
 # Cache control (RDNA4 ISA 16.20 GLOBAL ops 43/44/79 and Table 16): no
 # operands; acts on the cache levels selected by SCOPE (CU=NOP, SE/DEV act on
 # CU$, SYS also acts on L2$). Wait counters per the ISA:
@@ -403,8 +483,13 @@ del _inst, _fields, _fam
 
 
 VBUFFER = _v_selector("ENC_VBUFFER")
-VDS = _v_selector("ENC_VDS")
-VDSDIR = _v_selector("ENC_VDSDIR")
+VDS = _vds_selector
+for _inst, _fields in sorted(RDNA4_V_FIELDS.items()):
+    if _inst.startswith("ds_") and _inst not in ("ds_param_load", "ds_direct_load"):
+        _make_vds_typed(_fields, _inst)
+del _inst, _fields
+def VDSDIR(instruction: str):
+    return {"ds_param_load": _ds_param_load, "ds_direct_load": _ds_direct_load}.get(instruction), instruction
 VEXPORT = _v_selector("ENC_VEXPORT")
 VFLAT = _v_selector("ENC_VFLAT")
 VGLOBAL = _v_selector("ENC_VGLOBAL")

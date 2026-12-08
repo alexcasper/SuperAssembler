@@ -664,9 +664,6 @@ class Instructions(StrEnum):
     ds_write_b96 = "ds_write_b96" #ENC_VDS
     ds_store_b128 = "ds_store_b128" #ENC_VDS
     ds_write_b128 = "ds_write_b128" #ENC_VDS
-    ds_bvh_stack_push4_pop1_rtn_b32 = "ds_bvh_stack_push4_pop1_rtn_b32" #ENC_VDS
-    ds_bvh_stack_push8_pop1_rtn_b32 = "ds_bvh_stack_push8_pop1_rtn_b32" #ENC_VDS
-    ds_bvh_stack_push8_pop2_rtn_b64 = "ds_bvh_stack_push8_pop2_rtn_b64" #ENC_VDS
     ds_load_b96 = "ds_load_b96" #ENC_VDS
     ds_read_b96 = "ds_read_b96" #ENC_VDS
     ds_load_b128 = "ds_load_b128" #ENC_VDS
