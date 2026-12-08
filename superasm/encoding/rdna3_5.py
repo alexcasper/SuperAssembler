@@ -259,6 +259,23 @@ def _mimg_atomic(instruction: str, context: Function, vdata: VReg | Sequence[VRe
     return vdata
 
 
+# M3 sampler ops: image_sample*, image_gather4*, image_get_lod. Same as M1,
+# plus ssamp (the 4-SGPR S#). gather4* return 4 VGPRs (2 with d16) and need a
+# single-bit dmask (the component to gather). sample*/get_lod follow dmask.
+# d16 is offered on image_sample* and image_gather4 only, per the ISA D16
+# list (OPEN for the other gather4 variants; see the header).
+def _mimg_sample(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+                 srsrc: Sequence[SReg], ssamp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None,
+                 glc: int | None = None, slc: int | None = None, dlc: int | None = None, a16: int | None = None,
+                 tfe: int | None = None, d16: int | None = None):
+    assert isinstance(ssamp, (list, tuple)) and len(ssamp) == 4, "ssamp (S#) is 4 SGPRs"
+    fixed4 = instruction.startswith("image_gather4")
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, d16, tfe, fixed4), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), to_opr(ssamp),
+                     *_mimg_mods(instruction, dmask, dim, unorm, glc, slc, dlc, a16, tfe, d16))
+    return vdata
+
+
 _MIMG_LOADS = ("image_load", "image_load_mip", "image_load_pck", "image_load_pck_sgn", "image_load_mip_pck",
                "image_load_mip_pck_sgn", "image_msaa_load", "image_get_resinfo")
 _MIMG_STORES = ("image_store", "image_store_mip", "image_store_pck", "image_store_mip_pck")
@@ -271,6 +288,8 @@ def ENC_MIMG(instruction: str):
         return _mimg_store, instruction
     if instruction.startswith("image_atomic_"):
         return _mimg_atomic, instruction
+    if instruction.startswith(("image_sample", "image_gather4")) or instruction == "image_get_lod":
+        return _mimg_sample, instruction
     return _not_impl(instruction)
 
 

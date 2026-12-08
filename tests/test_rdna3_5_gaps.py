@@ -770,5 +770,55 @@ def test_mimg_m2_rejects_invalid():
         _emit(lambda I: I.image_atomic_add(VReg(1), VReg(2), _SR12, 0x1, "1D", unorm=0))
 
 
+# MIMG M3 sampler ops: one pin per instruction (2D). The address count is
+# derived from the ISA rule: 2 coords, +1 each for o/b/c/l/cl, +4 gradients
+# for d, packed to 2 with g16. Verified accepted by llvm-mc for all 57.
+_M3_OPS = ['image_gather4', 'image_gather4_b', 'image_gather4_b_cl', 'image_gather4_c', 'image_gather4_c_b', 'image_gather4_c_b_cl', 'image_gather4_c_cl', 'image_gather4_c_l', 'image_gather4_cl', 'image_gather4_c_lz', 'image_gather4_c_lz_o', 'image_gather4h', 'image_gather4_l', 'image_gather4_lz', 'image_gather4_lz_o', 'image_gather4_o', 'image_get_lod', 'image_sample', 'image_sample_b', 'image_sample_b_cl', 'image_sample_b_cl_o', 'image_sample_b_o', 'image_sample_c', 'image_sample_c_b', 'image_sample_c_b_cl', 'image_sample_c_b_cl_o', 'image_sample_c_b_o', 'image_sample_c_cl', 'image_sample_c_cl_o', 'image_sample_c_d', 'image_sample_c_d_cl', 'image_sample_c_d_cl_g16', 'image_sample_c_d_cl_o', 'image_sample_c_d_cl_o_g16', 'image_sample_c_d_g16', 'image_sample_c_d_o', 'image_sample_c_d_o_g16', 'image_sample_c_l', 'image_sample_cl', 'image_sample_c_l_o', 'image_sample_cl_o', 'image_sample_c_lz', 'image_sample_c_lz_o', 'image_sample_c_o', 'image_sample_d', 'image_sample_d_cl', 'image_sample_d_cl_g16', 'image_sample_d_cl_o', 'image_sample_d_cl_o_g16', 'image_sample_d_g16', 'image_sample_d_o', 'image_sample_d_o_g16', 'image_sample_l', 'image_sample_l_o', 'image_sample_lz', 'image_sample_lz_o', 'image_sample_o']
+_SS = [SReg(12 + i) for i in range(4)]
+
+
+def _m3_addr(op):
+    parts = op.replace("image_", "").split("_")[1:]
+    c = 2 + sum(1 for x in parts if x in ("o", "b", "c", "l", "cl")) + (4 if "d" in parts else 0)
+    return c - (2 if "g16" in parts else 0)
+
+
+@pytest.mark.parametrize("op", _M3_OPS)
+def test_mimg_m3_sampler(op):
+    a = _m3_addr(op)
+    gather = op.startswith("image_gather4")
+    vd = _vr(0, 4) if gather else VReg(0)
+    dst = "v[0:3]" if gather else "v0"
+    _check(lambda I: getattr(I, op)(vd, _vr(4, a), _SR8, _SS, 0x1, "2D"),
+           [f"{op} {dst}, v[4:{4 + a - 1}], s[8:15], s[12:15] dmask:0x1 dim:SQ_RSRC_IMG_2D"])
+
+
+def test_mimg_m3_modifiers():
+    def body(I):
+        I.image_sample(_vr(0, 3), _vr(4, 2), _SR8, _SS, 0x3, "2D", tfe=1)
+        I.image_sample_lz(_vr(0, 2), _vr(4, 2), _SR8, _SS, 0x7, "2D", d16=1, unorm=1, glc=1, slc=1, dlc=1)
+        I.image_gather4(_vr(0, 2), [VReg(4), VReg(9)], _SR8, _SS, 0x4, "2D", d16=1)
+        I.image_sample(VReg(0), VReg(4), _SR8, _SS, 0x1, "2D", a16=1)
+        I.image_get_lod(_vr(0, 2), _vr(4, 2), _SR8, _SS, 0x3, "2D")
+    _check(body, [
+        "image_sample v[0:2], v[4:5], s[8:15], s[12:15] dmask:0x3 dim:SQ_RSRC_IMG_2D tfe",
+        "image_sample_lz v[0:1], v[4:5], s[8:15], s[12:15] dmask:0x7 dim:SQ_RSRC_IMG_2D unorm glc slc dlc d16",
+        "image_gather4 v[0:1], [v4, v9], s[8:15], s[12:15] dmask:0x4 dim:SQ_RSRC_IMG_2D d16",
+        "image_sample v0, v4, s[8:15], s[12:15] dmask:0x1 dim:SQ_RSRC_IMG_2D a16",
+        "image_get_lod v[0:1], v[4:5], s[8:15], s[12:15] dmask:0x3 dim:SQ_RSRC_IMG_2D",
+    ])
+
+
+def test_mimg_m3_rejects_invalid():
+    with pytest.raises(AssertionError):  # gather4: single-bit dmask
+        _emit(lambda I: I.image_gather4(_vr(0, 4), _vr(4, 2), _SR8, _SS, 0x3, "2D"))
+    with pytest.raises(AssertionError):  # d16 on gather4 variants is OPEN (ISA list names only IMAGE_GATHER4)
+        _emit(lambda I: I.image_gather4_lz(_vr(0, 2), _vr(4, 2), _SR8, _SS, 0x1, "2D", d16=1))
+    with pytest.raises(AssertionError):  # d16 not on get_lod
+        _emit(lambda I: I.image_get_lod(VReg(0), _vr(4, 2), _SR8, _SS, 0x1, "2D", d16=1))
+    with pytest.raises(AssertionError):  # S# is 4 SGPRs
+        _emit(lambda I: I.image_sample(VReg(0), _vr(4, 2), _SR8, _SR8, 0x1, "2D"))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
