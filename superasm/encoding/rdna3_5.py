@@ -244,6 +244,21 @@ def _mimg_store(instruction: str, context: Function, vdata: VReg | Sequence[VReg
                      _mimg_srsrc(srsrc), *_mimg_mods(instruction, dmask, dim, 1, glc, slc, dlc, a16, None, d16))
 
 
+# M2 atomics. ISA 10 (image atomics): DMASK = the number of data DWORDs, and
+# only 0x1 (32-bit, non-cmpswap), 0x3 (32-bit cmpswap or 64-bit non-cmpswap)
+# or 0xf (64-bit cmpswap) are valid. llvm-mc accepts other masks; the facade
+# does not. GLC = return the pre-op value (overwrites vdata). UNRM must be 1.
+def _mimg_atomic(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+                 srsrc: Sequence[SReg], dmask: int, dim: str | int, unorm: int = 1, glc: int | None = None,
+                 slc: int | None = None, dlc: int | None = None, a16: int | None = None, tfe: int | None = None):
+    ok = (0x3, 0xF) if instruction == "image_atomic_cmpswap" else (0x1, 0x3)
+    assert dmask in ok, f"{instruction}: dmask must be one of {[hex(x) for x in ok]} (ISA image atomics)"
+    assert unorm == 1, f"{instruction}: UNRM must be 1 for image atomics (ISA)"
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, None, tfe), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), *_mimg_mods(instruction, dmask, dim, 1, glc, slc, dlc, a16, tfe, None))
+    return vdata
+
+
 _MIMG_LOADS = ("image_load", "image_load_mip", "image_load_pck", "image_load_pck_sgn", "image_load_mip_pck",
                "image_load_mip_pck_sgn", "image_msaa_load", "image_get_resinfo")
 _MIMG_STORES = ("image_store", "image_store_mip", "image_store_pck", "image_store_mip_pck")
@@ -254,6 +269,8 @@ def ENC_MIMG(instruction: str):
         return _mimg_load, instruction
     if instruction in _MIMG_STORES:
         return _mimg_store, instruction
+    if instruction.startswith("image_atomic_"):
+        return _mimg_atomic, instruction
     return _not_impl(instruction)
 
 

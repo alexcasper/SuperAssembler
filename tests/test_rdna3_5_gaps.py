@@ -741,5 +741,34 @@ def test_mimg_m1_rejects_invalid():
         _emit(lambda I: I.image_load(VReg(5), VReg(1), _SR8, 0x1, "1D", lwe=1))
 
 
+# MIMG M2 atomics (ISA 10: dmask 0x1/0x3/0xf by width and cmpswap; GLC = return; UNRM=1).
+_M2_OPS = ['add', 'and', 'cmpswap', 'dec', 'inc', 'or', 'smax', 'smin', 'sub', 'swap', 'umax', 'umin', 'xor']
+
+
+@pytest.mark.parametrize("op", _M2_OPS)
+def test_mimg_m2_atomic(op):
+    name = "image_atomic_" + op
+    if op == "cmpswap":
+        body = lambda I: (getattr(I, name)(_vr(0, 2), VReg(2), _SR12, 0x3, "1D", glc=1),
+                          getattr(I, name)(_vr(0, 4), _vr(4, 2), _SR12, 0xF, "2D"))
+        exp = [name + " v[0:1], v2, s[12:19] dmask:0x3 dim:SQ_RSRC_IMG_1D unorm glc",
+               name + " v[0:3], v[4:5], s[12:19] dmask:0xf dim:SQ_RSRC_IMG_2D unorm"]
+    else:
+        body = lambda I: (getattr(I, name)(VReg(1), VReg(2), _SR12, 0x1, "1D", glc=1, slc=1),
+                          getattr(I, name)(_vr(0, 2), _vr(4, 2), _SR12, 0x3, "2D"))
+        exp = [name + " v1, v2, s[12:19] dmask:0x1 dim:SQ_RSRC_IMG_1D unorm glc slc",
+               name + " v[0:1], v[4:5], s[12:19] dmask:0x3 dim:SQ_RSRC_IMG_2D unorm"]
+    _check(body, exp)
+
+
+def test_mimg_m2_rejects_invalid():
+    with pytest.raises(AssertionError):  # 32-bit cmpswap is 0x3, not 0x1
+        _emit(lambda I: I.image_atomic_cmpswap(VReg(1), VReg(2), _SR12, 0x1, "1D"))
+    with pytest.raises(AssertionError):  # 0x7 is not a valid atomic dmask (llvm-mc would accept)
+        _emit(lambda I: I.image_atomic_add(_vr(0, 3), VReg(2), _SR12, 0x7, "1D"))
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.image_atomic_add(VReg(1), VReg(2), _SR12, 0x1, "1D", unorm=0))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
