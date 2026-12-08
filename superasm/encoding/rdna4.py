@@ -16,7 +16,7 @@
 from types import FunctionType
 
 from ..function import Function
-from ..operands import Opr
+from ..operands import Mod, Opr
 from ..regs import SReg, UImm16, VReg, to_opr, to_uimm16
 from ..gen.rdna4_vfields import RDNA4_V_FIELDS
 from . import cdna3, rdna3_5
@@ -101,11 +101,151 @@ def _opr(op):
     return op if op is None or isinstance(op, Opr) else to_opr(op)
 
 
+# ── gfx12 memory options: offen/idxen/offset/th/scope (alex-approved) ──
+# Source: RDNA4 ISA 4 (Tables 13-16, cache controls) and 15 (VBUFFER fields,
+# Table 117 FLAT/GLOBAL/SCRATCH fields).
+# - scope: SCOPE[51:50]: 0 CU, 1 SE, 2 DEV, 3 SYS. Given by name or 0-3.
+# - th: TH[54:52]. Loads use Table 13 (RT NT HT LU NT_RT RT_NT NT_HT; 7 is
+#   reserved). Stores use Table 14 (RT NT HT WB NT_RT RT_NT NT_HT NT_WB).
+#   Given by ISA code name or 0-7. RT (0) is the default and is not emitted.
+#   llvm-mc 20 spells code 3 at SCOPE_SYS as BYPASS (it rejects LU there), so
+#   the facade emits that spelling (same bits). llvm-mc 20 has no spelling
+#   for store code 3 (WB) below SCOPE_SYS (TH_STORE_WB is rejected; newer
+#   LLVM accepts it), so the facade refuses that combination.
+# - Atomics (Table 15): TH[0] = return the pre-op value, TH[1] = NT,
+#   TH[2] = cascade (scope deferred; only meaningful when not returning).
+#   They take nt=/cascade=. TH[0] comes from the form: a FLAT/GLOBAL atomic
+#   returns iff vdst is given. llvm-mc 20 accepts th:TH_ATOMIC_RETURN with no
+#   vdst and silently encodes VDST=v0, so the facade never lets th and vdst
+#   disagree. Buffer atomics share vdata for data and return, so they take
+#   ret=.
+# - offset: IOFFSET[95:72], 24-bit. VBUFFER: "signed byte; must be
+#   non-negative" -> 0..8388607 (llvm-mc also accepts negatives; the facade
+#   does not). FLAT/GLOBAL/SCRATCH: signed -> -8388608..8388607.
+# - VBUFFER: offen/idxen as on gfx11 (vaddr: VGPR, idxen+offen pair, or OFF),
+#   tfe on loads, and format (7-bit FORMAT[61:55]) on tbuffer_*.
+_TH_LOAD = ("RT", "NT", "HT", "LU", "NT_RT", "RT_NT", "NT_HT")
+_TH_STORE = ("RT", "NT", "HT", "WB", "NT_RT", "RT_NT", "NT_HT", "NT_WB")
+_SCOPES = ("CU", "SE", "DEV", "SYS")
+
+
+def _name_code(table, name):
+    return table.index(name) if name in table else None
+
+
+def _scope_code(scope):
+    if scope is None:
+        return 0
+    code = _name_code(_SCOPES, str(scope).upper().removeprefix("SCOPE_")) if isinstance(scope, str) else scope
+    assert isinstance(code, int) and 0 <= code <= 3, f"scope must be one of {_SCOPES} or 0-3"
+    return code
+
+
+def _cpol_mods(instruction, cls, th, scope, nt=None, cascade=None, returning=False):
+    sc = _scope_code(scope)
+    th_mod = None
+    if cls == "atomic":
+        assert not (cascade and returning), f"{instruction}: cascade applies only to non-returning atomics (ISA Table 15)"
+        if returning:
+            # TH=3 (NT|RETURN) is valid per ISA Table 15, but llvm's TH==3 "BYPASS needs
+            # SCOPE_SYS" rule also fires on atomics (llvm 20 and llvm-project@0de4a38),
+            # so this is unassemblable at SCOPE_SYS.
+            assert not (nt and sc == 3), f"{instruction}: llvm-mc cannot assemble returning nt atomics at SCOPE_SYS"
+            name = "NT_RETURN" if nt else "RETURN"
+        elif cascade:
+            name = "CASCADE_NT" if nt else "CASCADE_RT"
+        else:
+            name = "NT" if nt else None
+        th_mod = Mod(f"th:TH_ATOMIC_{name}") if name else None
+    elif th is not None:
+        table = _TH_LOAD if cls == "load" else _TH_STORE
+        code = _name_code(table, str(th).upper().removeprefix(f"TH_{cls.upper()}_")) if isinstance(th, str) else th
+        assert isinstance(code, int) and 0 <= code < len(table), \
+            f"{instruction}: th must be one of {table} or 0-{len(table) - 1} (ISA Table {13 if cls == 'load' else 14})"
+        name = table[code]
+        if code == 3:
+            if sc == 3:
+                name = "BYPASS"  # llvm-mc 20 spelling of TH=3 at SCOPE_SYS
+            else:
+                assert cls == "load", f"{instruction}: llvm-mc 20 cannot assemble store th=WB below SCOPE_SYS"
+        th_mod = Mod(f"th:TH_{cls.upper()}_{name}") if code else None
+    return [th_mod, Mod(f"scope:SCOPE_{_SCOPES[sc]}") if sc else None]
+
+
+def _ioffset(offset, signed):
+    if not offset:
+        return None
+    lo, hi = (-(1 << 23), (1 << 23) - 1) if signed else (0, (1 << 23) - 1)
+    assert isinstance(offset, int) and lo <= offset <= hi, f"offset must be in [{lo}, {hi}] (24-bit IOFFSET)"
+    return Mod(f"offset:{offset}")
+
+
+def _mem_class(instruction: str) -> str:
+    return "atomic" if "_atomic_" in instruction else ("store" if "_store_" in instruction else "load")
+
+
+def _make_vmem_typed(fields, family: str, cls: str):
+    """Typed gfx12 VMEM emitter: XML operand fields positionally, then the
+    memory options as keywords. One per (fields, family, class), registered
+    on this module under a deterministic name."""
+    name = f"_vmem_{family}_{cls}_" + "_".join(fields)
+    impl = globals().get(name)
+    if impl is not None:
+        return impl
+    args = ", ".join(fields)
+    conv = ", ".join(f"_opr({f})" for f in fields)
+    if family == "vbuffer" or family == "tbuffer":
+        kw = ["offen=None", "idxen=None", "offset=None", "th=None", "scope=None"]
+        if family == "tbuffer":
+            kw.insert(0, "format=None")
+        if cls == "load":
+            kw.append("tfe=None")
+        if cls == "atomic":
+            kw = [k for k in kw if not k.startswith("th=")] + ["ret=None", "nt=None", "cascade=None"]
+        body = (f"    vaddr = _rdna3_5._mubuf_check_vaddr(vaddr, offen, idxen)\n"
+                f"    mods = [_fmt(format) if {family == 'tbuffer'} else None,\n"
+                f"            Mod('idxen') if idxen else None, Mod('offen') if offen else None, _ioffset(offset, False)]\n"
+                f"    mods += _cpol(instruction, '{cls}', {'None' if cls == 'atomic' else 'th'}, scope"
+                + (", nt, cascade, bool(ret)" if cls == "atomic" else "") + ")\n"
+                + ("    mods.append(Mod('tfe') if tfe else None)\n" if cls == "load" else "")
+                + f"    context.add_inst(instruction, {conv}, *mods)\n")
+    else:  # vflat / vglobal / vscratch
+        kw = ["offset=None", "th=None", "scope=None"]
+        if cls == "atomic":
+            kw = ["offset=None", "scope=None", "nt=None", "cascade=None"]
+        ret = "vdst is not None" if "vdst" in fields else "False"
+        body = (f"    mods = [_ioffset(offset, True)]\n"
+                f"    mods += _cpol(instruction, '{cls}', {'None' if cls == 'atomic' else 'th'}, scope"
+                + (f", nt, cascade, {ret}" if cls == "atomic" else "") + ")\n"
+                + f"    context.add_inst(instruction, {conv}, *mods)\n")
+    src = f"def {name}(instruction, context, {args}, {', '.join(kw)}):\n{body}"
+    ns: dict = {}
+    exec(src, {"Function": Function, "_opr": _opr, "Mod": Mod, "_ioffset": _ioffset, "_cpol": _cpol_mods,
+               "_rdna3_5": rdna3_5, "_fmt": rdna3_5._mtbuf_format}, ns)
+    impl = ns[name]
+    impl.__module__ = __name__
+    globals()[name] = impl
+    return impl
+
+
+_TYPED_PREFIXES = {"buffer": "vbuffer", "tbuffer": "tbuffer", "flat": "vflat", "global": "vglobal",
+                   "scratch": "vscratch"}
+
+
+def _typed_family(encoding_name: str, instruction: str):
+    if encoding_name not in ("ENC_VBUFFER", "ENC_VFLAT", "ENC_VGLOBAL", "ENC_VSCRATCH", None):
+        return None
+    return _TYPED_PREFIXES.get(instruction.split("_", 1)[0])
+
+
 def _v_selector(encoding_name: str):
     def sel(instruction: str):
         fields = RDNA4_V_FIELDS.get(instruction)
         if not fields:
             return None, instruction
+        fam = _typed_family(encoding_name, instruction)
+        if fam:
+            return _make_vmem_typed(fields, fam, _mem_class(instruction)), instruction
         return _make_mem_impl(fields), instruction
     return sel
 
@@ -114,6 +254,11 @@ def _v_selector(encoding_name: str):
 for _fields in sorted(set(RDNA4_V_FIELDS.values())):
     _make_mem_impl(_fields)
 del _fields
+for _inst, _fields in sorted(RDNA4_V_FIELDS.items()):
+    _fam = _typed_family(None, _inst)
+    if _fam:
+        _make_vmem_typed(_fields, _fam, _mem_class(_inst))
+del _inst, _fields, _fam
 
 
 VBUFFER = _v_selector("ENC_VBUFFER")

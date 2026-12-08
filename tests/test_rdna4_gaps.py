@@ -173,12 +173,178 @@ def test_rdna4_memory_emitters_resolve():
     ])
 
 
-def test_rdna4_memory_modifiers_still_missing():
-    # Open gap (the gfx12 analogue of rec's E1/E2): offen/idxen, offset:, th:, scope:
-    # are not in the generated signatures. Pinned so that closing the gap flips this test.
-    import inspect
-    params = inspect.signature(RDNA4.buffer_load_b128).parameters
-    assert not ({"offen", "offset", "th", "scope"} & set(params))
+# gfx12 memory options (alex-approved typed signatures): offen/idxen/offset/th/scope
+# on every VBUFFER/FLAT/GLOBAL/SCRATCH op. RDNA4 ISA 4 Tables 13-16, 15 VBUFFER,
+# Table 117. This replaces the audit pin test_rdna4_memory_modifiers_still_missing.
+from superasm.encoding import rdna3_5 as _r35  # noqa: E402
+from superasm.gen.rdna4_vfields import RDNA4_V_FIELDS as _VF  # noqa: E402
+
+rdna3_5 = _r35
+RDNA4_V_FIELDS = _VF
+
+
+def vr(a, n):
+    return VReg(a) if n == 1 else [VReg(a + i) for i in range(n)]
+
+
+def sr(a, n):
+    return [SReg(a + i) for i in range(n)]
+
+
+def width(op):
+    if "_atomic_" in op:
+        return rdna3_5._mubuf_atomic_dwords(op)
+    tail = op.rsplit("_", 1)[1]
+    if tail == "block":  # ISA 16.20: 32 VGPRs, each gated by M0[i]
+        return 32
+    if "format" in op:
+        return rdna3_5._mubuf_dwords(op)
+    return {"b64": 2, "b96": 3, "b128": 4}.get(tail, 1)
+
+
+def ret_width(op):
+    # flat-like returning atomics: vdst = the memory width (cmpswap returns one value)
+    wide = op.endswith(("_x2", "_b64", "_u64", "_i64", "_f64"))
+    return 2 if wide else 1
+
+
+def _mem_call(I, op):
+    f = getattr(I, op)
+    fields = RDNA4_V_FIELDS[op]
+    w = width(op)
+    if op.startswith(("buffer_", "tbuffer_")):
+        kw = {"offen": 1, "offset": 4}
+        if op.startswith("tbuffer_"):
+            kw["format"] = 22
+        if "_atomic_" in op:
+            kw.update(ret=1, nt=1, scope="DEV")
+        else:
+            kw.update(th="NT", scope="SE")
+        return f(vr(10, w), VReg(2), sr(4, 4), SReg(3), **kw)
+    args = {}
+    if "vdst" in fields:
+        args["vdst"] = vr(10, ret_width(op) if "_atomic_" in op else w)
+    if "vsrc" in fields:
+        args["vsrc"] = vr(20, w)
+    if op.startswith("flat_"):
+        args["vaddr"] = vr(2, 2)
+    elif op.startswith("global_"):
+        if "vaddr" in fields:
+            args["vaddr"] = VReg(2)
+        args["saddr"] = sr(6, 2)
+    else:  # scratch
+        args["vaddr"] = VReg(2)
+        args["saddr"] = OFF
+    kw = {"offset": -8}
+    if "_atomic_" in op:
+        kw.update(nt=1, scope="DEV")
+    else:
+        kw.update(th="HT", scope="DEV")
+    return f(*[args[x] for x in fields], **kw)
+
+
+_MEM_OPS = sorted(k for k in RDNA4_V_FIELDS if k.startswith(("buffer_", "tbuffer_", "flat_", "global_", "scratch_")))
+
+
+@pytest.mark.parametrize("op", _MEM_OPS)
+def test_gfx12_mem_options_per_op(op):
+    # One pin per instruction: authored with offset + th/scope (atomics: return + nt +
+    # scope), accepted by llvm-mc -mcpu=gfx1201.
+    asm = _emit(lambda I: _mem_call(I, op))
+    assert any(ln.strip().startswith(op + " ") and "scope:SCOPE_" in ln for ln in asm.splitlines()), asm
+    _assemble(asm)
+
+
+def _enc(body):
+    mc = _llvm_mc()
+    if mc is None:
+        pytest.skip("llvm-mc not available")
+    asm = _emit(body)
+    r = subprocess.run([mc, "-triple=amdgcn-amd-amdhsa", "-mcpu=gfx1201", "-show-encoding"], input=asm,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    out = []
+    for ln in r.stdout.splitlines():
+        if "encoding:" in ln and not ln.strip().startswith("s_endpgm"):
+            b = [int(x, 16) for x in ln.split("encoding: [")[1].rstrip("]").split(",")]
+            out.append(int.from_bytes(bytes(b), "little"))
+    return out
+
+
+def test_gfx12_cpol_bits_match_isa():
+    S = sr(6, 2)
+    loads = ["RT", "NT", "HT", "LU", "NT_RT", "RT_NT", "NT_HT"]
+    stores = ["RT", "NT", "HT", "WB", "NT_RT", "RT_NT", "NT_HT", "NT_WB"]
+
+    def body(I):
+        for th in loads:
+            I.global_load_b32(VReg(1), VReg(2), S, th=th)
+        for th in stores:  # WB (3) is only assemblable at SCOPE_SYS in llvm-mc 20
+            I.global_store_b32(VReg(2), VReg(1), S, th=th, scope="SYS" if th == "WB" else None)
+        for sc in ("CU", "SE", "DEV", "SYS"):
+            I.global_load_b32(VReg(1), VReg(2), S, scope=sc)
+        I.global_load_b32(VReg(1), VReg(2), S, offset=-8388608)
+        I.buffer_load_b32(VReg(1), [VReg(2), VReg(3)], sr(4, 4), SReg(3), idxen=1, offen=1, offset=8388607)
+    w = _enc(body)
+    th = [(x >> 52) & 7 for x in w]
+    sc = [(x >> 50) & 3 for x in w]
+    assert th[:7] == list(range(7)) and th[7:15] == list(range(8)), th
+    assert sc[15:19] == [0, 1, 2, 3] and sc[10] == 3, sc
+    assert (w[19] >> 72) & 0xFFFFFF == 0x800000  # IOFFSET[95:72] = -2^23
+    b = w[20]
+    assert (b >> 72) & 0xFFFFFF == 0x7FFFFF and (b >> 62) & 1 == 1 and (b >> 63) & 1 == 1, hex(b)
+
+
+def test_gfx12_th3_spellings():
+    S = sr(6, 2)
+    _check(lambda I: (I.global_load_b32(VReg(1), VReg(2), S, th="LU", scope="DEV"),
+                      I.global_load_b32(VReg(1), VReg(2), S, th=3, scope="SYS"),
+                      I.global_store_b32(VReg(2), VReg(1), S, th="WB", scope="SYS")),
+           ["global_load_b32 v1, v2, s[6:7] th:TH_LOAD_LU scope:SCOPE_DEV",
+            "global_load_b32 v1, v2, s[6:7] th:TH_LOAD_BYPASS scope:SCOPE_SYS",
+            "global_store_b32 v2, v1, s[6:7] th:TH_STORE_BYPASS scope:SCOPE_SYS"])
+
+
+def test_gfx12_atomic_th_forms():
+    S = sr(6, 2)
+
+    def body(I):
+        I.global_atomic_add_u32(VReg(1), VReg(2), VReg(3), S)                # returning (vdst)
+        I.global_atomic_add_u32(None, VReg(2), VReg(3), S)                   # non-returning
+        I.global_atomic_add_u32(None, VReg(2), VReg(3), S, cascade=1, nt=1, scope="DEV")
+        I.global_atomic_add_u32(VReg(1), VReg(2), VReg(3), S, nt=1, scope="DEV")
+        I.buffer_atomic_add_u32(VReg(1), VReg(2), sr(4, 4), SReg(3), offen=1)          # non-returning
+        I.buffer_atomic_cmpswap_b32(vr(0, 2), VReg(2), sr(4, 4), SReg(3), offen=1, ret=1)
+    _check(body, [
+        "global_atomic_add_u32 v1, v2, v3, s[6:7] th:TH_ATOMIC_RETURN",
+        "global_atomic_add_u32 v2, v3, s[6:7]",
+        "global_atomic_add_u32 v2, v3, s[6:7] th:TH_ATOMIC_CASCADE_NT scope:SCOPE_DEV",
+        "global_atomic_add_u32 v1, v2, v3, s[6:7] th:TH_ATOMIC_NT_RETURN scope:SCOPE_DEV",
+        "buffer_atomic_add_u32 v1, v2, s[4:7], s3 offen",
+        "buffer_atomic_cmpswap_b32 v[0:1], v2, s[4:7], s3 offen th:TH_ATOMIC_RETURN",
+    ])
+
+
+def test_gfx12_mem_options_reject_invalid():
+    S = sr(6, 2)
+    bad = [
+        lambda I: I.global_load_b32(VReg(1), VReg(2), S, th=7),                     # load TH 7 reserved
+        lambda I: I.global_load_b32(VReg(1), VReg(2), S, th="WB"),                  # store-only code name
+        lambda I: I.global_store_b32(VReg(2), VReg(1), S, th="WB", scope="SE"),     # llvm-mc 20 cannot spell
+        lambda I: I.global_load_b32(VReg(1), VReg(2), S, scope=4),
+        lambda I: I.global_load_b32(VReg(1), VReg(2), S, offset=1 << 23),           # 24-bit signed
+        lambda I: I.buffer_load_b32(VReg(1), VReg(2), sr(4, 4), SReg(3), offen=1, offset=-4),  # ISA: non-negative
+        lambda I: I.buffer_load_b32(VReg(1), VReg(2), sr(4, 4), SReg(3)),           # VGPR vaddr needs offen/idxen
+        lambda I: I.global_atomic_add_u32(VReg(1), VReg(2), VReg(3), S, cascade=1),  # cascade is non-returning only
+        lambda I: I.global_atomic_add_u32(VReg(1), VReg(2), VReg(3), S, nt=1, scope="SYS"),  # llvm TH=3/SYS rule
+    ]
+    for f in bad:
+        with pytest.raises(AssertionError):
+            _emit(f)
+    with pytest.raises(TypeError):  # atomics take nt/cascade(/ret), not th
+        _emit(lambda I: I.global_atomic_add_u32(None, VReg(2), VReg(3), S, th="NT"))
+    with pytest.raises(TypeError):  # no tfe on stores
+        _emit(lambda I: I.buffer_store_b32(VReg(1), VReg(2), sr(4, 4), SReg(3), offen=1, tfe=1))
 
 
 # gfx12-new family 1: IEEE maximum/minimum (2-src, 3-src, maximumminimum, f16/f32/f64).

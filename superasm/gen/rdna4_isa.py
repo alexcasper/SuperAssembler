@@ -1004,489 +1004,489 @@ class RDNA4:
     def s_wait_storecnt_dscnt(self, simm16: UImm16 | int): 
         """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
         return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt_dscnt, context=self._function, simm16=simm16)
-    def buffer_load_format_x(self, vdata, vaddr, rsrc, soffset): 
+    def buffer_load_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_store_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_load_d16_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the low 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_d16_x(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_x
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_d16_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_x
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the low 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_format_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_d16_xy(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xy
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_d16_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xy
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_format_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_d16_xyz(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xyz
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_d16_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xyz
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xyzw
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xyzw
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_store_d16_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 16 bits of data from the low 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_d16_x(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_x
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_d16_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_x
         """[ENC_VBUFFER] Convert 16 bits of data from the low 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_d16_format_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_d16_xy(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xy
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_d16_xy(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xy
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_d16_format_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_d16_xyz(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xyz
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_d16_xyz(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xyz
         """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xyzw
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xyzw
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_u8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_load_u8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_ubyte(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_u8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_ubyte(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_u8
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_i8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_i8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_sbyte(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_i8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_sbyte(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_i8
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_u16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_u16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_ushort(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_u16
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_ushort(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_u16
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ushort, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_i16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ushort, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_i16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 16 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_sshort(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_i16
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_sshort(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_i16
         """[ENC_VBUFFER] Load 16 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sshort, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sshort, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 32 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_dword(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b32
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_dword(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b32
         """[ENC_VBUFFER] Load 32 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dword, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dword, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 64 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_dwordx2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b64
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_dwordx2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b64
         """[ENC_VBUFFER] Load 64 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_b96(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_b96(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 96 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b96, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_dwordx3(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b96
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b96, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_dwordx3(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b96
         """[ENC_VBUFFER] Load 96 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx3, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_b128(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx3, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_b128(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 128 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b128, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_dwordx4(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b128
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b128, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_dwordx4(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b128
         """[ENC_VBUFFER] Load 128 bits of data from a buffer surface into a vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx4, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx4, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_store_b8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 8 bits of data from a vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_byte(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b8
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_byte(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b8
         """[ENC_VBUFFER] Store 8 bits of data from a vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_b16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 16 bits of data from a vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_short(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b16
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_short(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b16
         """[ENC_VBUFFER] Store 16 bits of data from a vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 32 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_dword(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b32
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_dword(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b32
         """[ENC_VBUFFER] Store 32 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dword, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dword, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 64 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_dwordx2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b64
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_dwordx2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b64
         """[ENC_VBUFFER] Store 64 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b96(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_b96(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 96 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b96, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_dwordx3(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b96
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b96, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_dwordx3(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b96
         """[ENC_VBUFFER] Store 96 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx3, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_b128(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx3, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_b128(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 128 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b128, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_dwordx4(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b128
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b128, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_dwordx4(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b128
         """[ENC_VBUFFER] Store 128 bits of data from vector input registers into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx4, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_u8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx4, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_load_d16_u8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_ubyte_d16(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_u8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_ubyte_d16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_u8
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_i8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_i8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_sbyte_d16(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_i8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_sbyte_d16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_i8
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_b16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_b16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_short_d16(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_b16
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_short_d16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_b16
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_hi_u8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_hi_u8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_ubyte_d16_hi(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_u8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_u8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_ubyte_d16_hi(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_u8
         """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_hi_i8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_hi_i8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_sbyte_d16_hi(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_i8
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_i8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_sbyte_d16_hi(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_i8
         """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_hi_b16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_d16_hi_b16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_short_d16_hi(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_b16
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_short_d16_hi(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_b16
         """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_hi_b8(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_store_d16_hi_b8(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 8 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_byte_d16_hi(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_b8
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b8, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_byte_d16_hi(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_b8
         """[ENC_VBUFFER] Store 8 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_hi_b16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_d16_hi_b16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Store 16 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_short_d16_hi(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_b16
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_short_d16_hi(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_b16
         """[ENC_VBUFFER] Store 16 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_d16_hi_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short_d16_hi, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_load_d16_hi_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the high 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_load_format_d16_hi_x(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_format_x
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_load_format_d16_hi_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_format_x
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the high 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_hi_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_d16_hi_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_hi_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def buffer_store_d16_hi_format_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_store_format_d16_hi_x(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_format_x
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_store_format_d16_hi_x(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_format_x
         """[ENC_VBUFFER] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_hi_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_swap_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_hi_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def buffer_atomic_swap_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_swap(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_swap_b32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_swap(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_swap_b32
         """[ENC_VBUFFER] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_cmpswap_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_cmpswap_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_cmpswap(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_cmpswap_b32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_cmpswap(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_cmpswap_b32
         """[ENC_VBUFFER] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_add_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_add_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Add two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_add(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_add_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_add(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_add_u32
         """[ENC_VBUFFER] Add two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_sub_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_sub_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_sub(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_sub(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_u32
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_sub_clamp_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_sub_clamp_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_clamp_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_csub(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_clamp_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_clamp_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_csub(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_clamp_u32
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_csub_u32(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_clamp_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_csub_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_clamp_u32
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_i32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_i32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_smin(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_i32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_smin(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_i32
         """[ENC_VBUFFER] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_umin(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_umin(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_u32
         """[ENC_VBUFFER] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_i32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_i32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_smax(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_i32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_smax(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_i32
         """[ENC_VBUFFER] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_umax(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_umax(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_u32
         """[ENC_VBUFFER] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_and_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_and_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_and(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_and_b32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_and(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_and_b32
         """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_or_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_or_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_or(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_or_b32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_or(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_or_b32
         """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_xor_b32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_xor_b32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_xor(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_xor_b32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_xor(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_xor_b32
         """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_inc_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_inc_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Increment an unsigned 32-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_inc(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_inc_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_inc(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_inc_u32
         """[ENC_VBUFFER] Increment an unsigned 32-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_dec_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_dec_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Decrement an unsigned 32-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_dec(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_dec_u32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_dec(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_dec_u32
         """[ENC_VBUFFER] Decrement an unsigned 32-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_swap_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_swap_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Swap an unsigned 64-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_swap_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_swap_b64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_swap_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_swap_b64
         """[ENC_VBUFFER] Swap an unsigned 64-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_cmpswap_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_cmpswap_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_cmpswap_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_cmpswap_b64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_cmpswap_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_cmpswap_b64
         """[ENC_VBUFFER] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_add_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_add_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Add two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_add_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_add_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_add_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_add_u64
         """[ENC_VBUFFER] Add two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_sub_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_sub_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_sub_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_sub_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_u64
         """[ENC_VBUFFER] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_i64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_i64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_smin_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_i64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_smin_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_i64
         """[ENC_VBUFFER] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_umin_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_umin_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_u64
         """[ENC_VBUFFER] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_i64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_i64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_smax_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_i64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_smax_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_i64
         """[ENC_VBUFFER] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_umax_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_umax_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_u64
         """[ENC_VBUFFER] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_and_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_and_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_and_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_and_b64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_and_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_and_b64
         """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_or_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_or_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_or_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_or_b64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_or_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_or_b64
         """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_xor_b64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_xor_b64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_xor_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_xor_b64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_xor_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_xor_b64
         """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_inc_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_inc_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Increment an unsigned 64-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_inc_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_inc_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_inc_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_inc_u64
         """[ENC_VBUFFER] Increment an unsigned 64-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_dec_u64(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_dec_u64(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Decrement an unsigned 64-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_dec_x2(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_dec_u64
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u64, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_dec_x2(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_dec_u64
         """[ENC_VBUFFER] Decrement an unsigned 64-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_cond_sub_u32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_x2, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_cond_sub_u32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value in the data register from a location in a buffer surface only if the memory value is greater than or equal to the data register value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cond_sub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_num_f32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cond_sub_u32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_num_f32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_num_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_fmin(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_num_f32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_num_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_fmin(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_num_f32
         """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_min_f32(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_num_f32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_min_f32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_num_f32
         """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_num_f32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_num_f32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_num_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_fmax(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_num_f32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_num_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_fmax(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_num_f32
         """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_max_f32(self, vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_num_f32
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_max_f32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_num_f32
         """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_add_f32(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_add_f32(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Add two single-precision float values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_pk_add_f16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_f32, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_pk_add_f16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Add a packed 2-component half-precision float value from the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_f16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def buffer_atomic_pk_add_bf16(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_f16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def buffer_atomic_pk_add_bf16(self, vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
         """[ENC_VBUFFER] Add a packed 2-component BF16 float value from the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_bf16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_bf16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+    def tbuffer_load_format_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_store_format_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_d16_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_load_d16_format_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_d16_x(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_x
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_d16_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_x
         """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_d16_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_d16_format_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_d16_xy(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xy
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_d16_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xy
         """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_d16_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_d16_format_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_d16_xyz(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xyz
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_d16_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xyz
         """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_load_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xyzw
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_load_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xyzw
         """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_d16_format_x(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+    def tbuffer_store_d16_format_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 16 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_d16_x(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_x
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_d16_x(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_x
         """[ENC_VBUFFER] Convert 16 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_d16_format_xy(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_x, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_d16_format_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_d16_xy(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xy
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_d16_xy(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xy
         """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_d16_format_xyz(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xy, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_d16_format_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_d16_xyz(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xyz
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_d16_xyz(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyz
         """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset): 
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_d16_format_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-    def tbuffer_store_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xyzw
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+    def tbuffer_store_format_d16_xyzw(self, vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyzw
         """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-        return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
+        return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
     def ds_add_u32(self, addr, data0): 
         """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share."""
         return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u32, context=self._function, addr=addr, data0=data0)
@@ -2033,684 +2033,684 @@ class RDNA4:
     def exp(self, target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): # Alias of export
         """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
         return rdna3_5._exp(instruction=Instructions.exp, context=self._function, target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
-    def flat_load_u8(self, vdst, vaddr): 
+    def flat_load_u8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_ubyte(self, vdst, vaddr): # Alias of flat_load_u8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_ubyte(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_u8
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_i8(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_i8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_i8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_sbyte(self, vdst, vaddr): # Alias of flat_load_i8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_sbyte(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_i8
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_u16(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_u16(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_ushort(self, vdst, vaddr): # Alias of flat_load_u16
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_ushort(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_u16
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_i16(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_i16(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 16 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_i16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_sshort(self, vdst, vaddr): # Alias of flat_load_i16
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_sshort(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_i16
         """[ENC_VFLAT] Load 16 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_b32(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_b32(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 32 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b32, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_dword(self, vdst, vaddr): # Alias of flat_load_b32
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_dword(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b32
         """[ENC_VFLAT] Load 32 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dword, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_b64(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dword, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_b64(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 64 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b64, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_dwordx2(self, vdst, vaddr): # Alias of flat_load_b64
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_dwordx2(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b64
         """[ENC_VFLAT] Load 64 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_b96(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_b96(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 96 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b96, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_dwordx3(self, vdst, vaddr): # Alias of flat_load_b96
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_dwordx3(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b96
         """[ENC_VFLAT] Load 96 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_b128(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_b128(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 128 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b128, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_dwordx4(self, vdst, vaddr): # Alias of flat_load_b128
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_dwordx4(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b128
         """[ENC_VFLAT] Load 128 bits of data from the flat aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_store_b8(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_store_b8(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 8 bits of data from a vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_byte(self, vaddr, vsrc): # Alias of flat_store_b8
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_byte(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b8
         """[ENC_VFLAT] Store 8 bits of data from a vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_b16(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_b16(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 16 bits of data from a vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_short(self, vaddr, vsrc): # Alias of flat_store_b16
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_short(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b16
         """[ENC_VFLAT] Store 16 bits of data from a vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_b32(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_b32(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 32 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_dword(self, vaddr, vsrc): # Alias of flat_store_b32
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_dword(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b32
         """[ENC_VFLAT] Store 32 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_b64(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_b64(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 64 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_dwordx2(self, vaddr, vsrc): # Alias of flat_store_b64
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_dwordx2(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b64
         """[ENC_VFLAT] Store 64 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_b96(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_b96(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 96 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_dwordx3(self, vaddr, vsrc): # Alias of flat_store_b96
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_dwordx3(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b96
         """[ENC_VFLAT] Store 96 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_b128(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_b128(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 128 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_dwordx4(self, vaddr, vsrc): # Alias of flat_store_b128
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_dwordx4(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b128
         """[ENC_VFLAT] Store 128 bits of data from vector input registers into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_load_d16_u8(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_load_d16_u8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_ubyte_d16(self, vdst, vaddr): # Alias of flat_load_d16_u8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_ubyte_d16(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_u8
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_d16_i8(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_d16_i8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_sbyte_d16(self, vdst, vaddr): # Alias of flat_load_d16_i8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_sbyte_d16(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_i8
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_d16_b16(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_d16_b16(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_short_d16(self, vdst, vaddr): # Alias of flat_load_d16_b16
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_short_d16(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_b16
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_d16_hi_u8(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_d16_hi_u8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_ubyte_d16_hi(self, vdst, vaddr): # Alias of flat_load_d16_hi_u8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_ubyte_d16_hi(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_u8
         """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_d16_hi_i8(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_d16_hi_i8(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_sbyte_d16_hi(self, vdst, vaddr): # Alias of flat_load_d16_hi_i8
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_sbyte_d16_hi(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_i8
         """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_d16_hi_b16(self, vdst, vaddr): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_d16_hi_b16(self, vdst, vaddr, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_load_short_d16_hi(self, vdst, vaddr): # Alias of flat_load_d16_hi_b16
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_load_short_d16_hi(self, vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_b16
         """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr)
-    def flat_store_d16_hi_b8(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+    def flat_store_d16_hi_b8(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_byte_d16_hi(self, vaddr, vsrc): # Alias of flat_store_d16_hi_b8
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_byte_d16_hi(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_d16_hi_b8
         """[ENC_VFLAT] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_d16_hi_b16(self, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_d16_hi_b16(self, vaddr, vsrc, offset = None, th = None, scope = None): 
         """[ENC_VFLAT] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_store_short_d16_hi(self, vaddr, vsrc): # Alias of flat_store_d16_hi_b16
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_store_short_d16_hi(self, vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_d16_hi_b16
         """[ENC_VFLAT] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-        return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_swap_b32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+    def flat_atomic_swap_b32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Swap an unsigned 32-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_swap(self, vdst, vaddr, vsrc): # Alias of flat_atomic_swap_b32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_swap(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_swap_b32
         """[ENC_VFLAT] Swap an unsigned 32-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_cmpswap_b32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_cmpswap_b32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_cmpswap(self, vdst, vaddr, vsrc): # Alias of flat_atomic_cmpswap_b32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_cmpswap(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_cmpswap_b32
         """[ENC_VFLAT] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_add_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_add_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Add two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_add(self, vdst, vaddr, vsrc): # Alias of flat_atomic_add_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_add(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_add_u32
         """[ENC_VFLAT] Add two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_sub_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_sub_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_sub(self, vdst, vaddr, vsrc): # Alias of flat_atomic_sub_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_sub(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_u32
         """[ENC_VFLAT] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_sub_clamp_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_sub_clamp_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Subtract an unsigned 32-bit integer location in the flat aperture from a value in the data register and clamp the result to zero. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_clamp_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_csub_u32(self, vdst, vaddr, vsrc): # Alias of flat_atomic_sub_clamp_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_clamp_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_csub_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_clamp_u32
         """[ENC_VFLAT] Subtract an unsigned 32-bit integer location in the flat aperture from a value in the data register and clamp the result to zero. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_csub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_i32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_csub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_i32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_smin(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_i32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_smin(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_i32
         """[ENC_VFLAT] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_umin(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_umin(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_u32
         """[ENC_VFLAT] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_i32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_i32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_smax(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_i32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_smax(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_i32
         """[ENC_VFLAT] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_umax(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_umax(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_u32
         """[ENC_VFLAT] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_and_b32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_and_b32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_and(self, vdst, vaddr, vsrc): # Alias of flat_atomic_and_b32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_and(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_and_b32
         """[ENC_VFLAT] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_or_b32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_or_b32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_or(self, vdst, vaddr, vsrc): # Alias of flat_atomic_or_b32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_or(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_or_b32
         """[ENC_VFLAT] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_xor_b32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_xor_b32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_xor(self, vdst, vaddr, vsrc): # Alias of flat_atomic_xor_b32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_xor(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_xor_b32
         """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_inc_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_inc_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Increment an unsigned 32-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_inc(self, vdst, vaddr, vsrc): # Alias of flat_atomic_inc_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_inc(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_inc_u32
         """[ENC_VFLAT] Increment an unsigned 32-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_dec_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_dec_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Decrement an unsigned 32-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_dec(self, vdst, vaddr, vsrc): # Alias of flat_atomic_dec_u32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_dec(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_dec_u32
         """[ENC_VFLAT] Decrement an unsigned 32-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_swap_b64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_swap_b64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Swap an unsigned 64-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_swap_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_swap_b64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_swap_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_swap_b64
         """[ENC_VFLAT] Swap an unsigned 64-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_cmpswap_b64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_cmpswap_b64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_cmpswap_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_cmpswap_b64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_cmpswap_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_cmpswap_b64
         """[ENC_VFLAT] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_add_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_add_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Add two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_add_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_add_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_add_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_add_u64
         """[ENC_VFLAT] Add two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_sub_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_sub_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_sub_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_sub_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_sub_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_u64
         """[ENC_VFLAT] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_i64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_i64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_smin_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_i64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_smin_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_i64
         """[ENC_VFLAT] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_umin_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_umin_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_u64
         """[ENC_VFLAT] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_i64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_i64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_smax_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_i64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_smax_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_i64
         """[ENC_VFLAT] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_umax_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_umax_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_u64
         """[ENC_VFLAT] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_and_b64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_and_b64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_and_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_and_b64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_and_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_and_b64
         """[ENC_VFLAT] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_or_b64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_or_b64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_or_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_or_b64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_or_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_or_b64
         """[ENC_VFLAT] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_xor_b64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_xor_b64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_xor_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_xor_b64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_xor_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_xor_b64
         """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_inc_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_inc_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Increment an unsigned 64-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_inc_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_inc_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_inc_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_inc_u64
         """[ENC_VFLAT] Increment an unsigned 64-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_dec_u64(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_dec_u64(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Decrement an unsigned 64-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_dec_x2(self, vdst, vaddr, vsrc): # Alias of flat_atomic_dec_u64
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_dec_x2(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_dec_u64
         """[ENC_VFLAT] Decrement an unsigned 64-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_cond_sub_u32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_cond_sub_u32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Subtract an unsigned 32-bit integer value in the data register from a location in the flat aperture only if the memory value is greater than or equal to the data register value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cond_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_num_f32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cond_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_num_f32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_fmin(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_num_f32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_fmin(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_num_f32
         """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_min_f32(self, vdst, vaddr, vsrc): # Alias of flat_atomic_min_num_f32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_min_f32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_num_f32
         """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_num_f32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_num_f32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_fmax(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_num_f32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_fmax(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_num_f32
         """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_max_f32(self, vdst, vaddr, vsrc): # Alias of flat_atomic_max_num_f32
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_max_f32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_num_f32
         """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_add_f32(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_add_f32(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Add two single-precision float values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_pk_add_f16(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_pk_add_f16(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Add a packed 2-component half-precision float value from the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_f16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def flat_atomic_pk_add_bf16(self, vdst, vaddr, vsrc): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_f16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def flat_atomic_pk_add_bf16(self, vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VFLAT] Add a packed 2-component BF16 float value from the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_bf16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-    def global_load_u8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_bf16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_load_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_ubyte(self, vdst, vaddr, saddr): # Alias of global_load_u8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_ubyte(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_u8
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_sbyte(self, vdst, vaddr, saddr): # Alias of global_load_i8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_sbyte(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_i8
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_u16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_u16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_ushort(self, vdst, vaddr, saddr): # Alias of global_load_u16
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_ushort(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_u16
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_i16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_i16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 16 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_sshort(self, vdst, vaddr, saddr): # Alias of global_load_i16
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_sshort(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_i16
         """[ENC_VGLOBAL] Load 16 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_b32(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_b32(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_dword(self, vdst, vaddr, saddr): # Alias of global_load_b32
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_dword(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b32
         """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dword, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_b64(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dword, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_b64(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 64 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_dwordx2(self, vdst, vaddr, saddr): # Alias of global_load_b64
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_dwordx2(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b64
         """[ENC_VGLOBAL] Load 64 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_b96(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_b96(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 96 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_dwordx3(self, vdst, vaddr, saddr): # Alias of global_load_b96
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_dwordx3(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b96
         """[ENC_VGLOBAL] Load 96 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_b128(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_b128(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 128 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_dwordx4(self, vdst, vaddr, saddr): # Alias of global_load_b128
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_dwordx4(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b128
         """[ENC_VGLOBAL] Load 128 bits of data from the global aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_store_b8(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b8(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 8 bits of data from a vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_byte(self, vaddr, vsrc, saddr): # Alias of global_store_b8
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_byte(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b8
         """[ENC_VGLOBAL] Store 8 bits of data from a vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_b16(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b16(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 16 bits of data from a vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_short(self, vaddr, vsrc, saddr): # Alias of global_store_b16
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_short(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b16
         """[ENC_VGLOBAL] Store 16 bits of data from a vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_b32(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b32(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 32 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_dword(self, vaddr, vsrc, saddr): # Alias of global_store_b32
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_dword(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b32
         """[ENC_VGLOBAL] Store 32 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_b64(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b64(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 64 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_dwordx2(self, vaddr, vsrc, saddr): # Alias of global_store_b64
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_dwordx2(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b64
         """[ENC_VGLOBAL] Store 64 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_b96(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b96(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 96 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_dwordx3(self, vaddr, vsrc, saddr): # Alias of global_store_b96
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_dwordx3(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b96
         """[ENC_VGLOBAL] Store 96 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_b128(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_b128(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 128 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_dwordx4(self, vaddr, vsrc, saddr): # Alias of global_store_b128
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_dwordx4(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b128
         """[ENC_VGLOBAL] Store 128 bits of data from vector input registers into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_load_d16_u8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_ubyte_d16(self, vdst, vaddr, saddr): # Alias of global_load_d16_u8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_ubyte_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_u8
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_d16_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_sbyte_d16(self, vdst, vaddr, saddr): # Alias of global_load_d16_i8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_sbyte_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_i8
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_d16_b16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_b16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_short_d16(self, vdst, vaddr, saddr): # Alias of global_load_d16_b16
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_short_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_b16
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_d16_hi_u8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_hi_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_ubyte_d16_hi(self, vdst, vaddr, saddr): # Alias of global_load_d16_hi_u8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_ubyte_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_u8
         """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_d16_hi_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_hi_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_sbyte_d16_hi(self, vdst, vaddr, saddr): # Alias of global_load_d16_hi_i8
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_sbyte_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_i8
         """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_d16_hi_b16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_d16_hi_b16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_short_d16_hi(self, vdst, vaddr, saddr): # Alias of global_load_d16_hi_b16
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_short_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_b16
         """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_store_d16_hi_b8(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_d16_hi_b8(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_byte_d16_hi(self, vaddr, vsrc, saddr): # Alias of global_store_d16_hi_b8
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_byte_d16_hi(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_d16_hi_b8
         """[ENC_VGLOBAL] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_d16_hi_b16(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_d16_hi_b16(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_store_short_d16_hi(self, vaddr, vsrc, saddr): # Alias of global_store_d16_hi_b16
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_short_d16_hi(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_d16_hi_b16
         """[ENC_VGLOBAL] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_load_addtid_b32(self, vdst, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_addtid_b32(self, vdst, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register. The memory base address is provided in a scalar register and the lane ID is used as an offset."""
-        return rdna4._vmem_vdst_saddr(instruction=Instructions.global_load_addtid_b32, context=self._function, vdst=vdst, saddr=saddr)
-    def global_load_dword_addtid(self, vdst, saddr): # Alias of global_load_addtid_b32
+        return rdna4._vmem_vglobal_load_vdst_saddr(instruction=Instructions.global_load_addtid_b32, context=self._function, vdst=vdst, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_dword_addtid(self, vdst, saddr, offset = None, th = None, scope = None): # Alias of global_load_addtid_b32
         """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register. The memory base address is provided in a scalar register and the lane ID is used as an offset."""
-        return rdna4._vmem_vdst_saddr(instruction=Instructions.global_load_dword_addtid, context=self._function, vdst=vdst, saddr=saddr)
-    def global_store_addtid_b32(self, vsrc, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_saddr(instruction=Instructions.global_load_dword_addtid, context=self._function, vdst=vdst, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_addtid_b32(self, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_vsrc_saddr(instruction=Instructions.global_store_addtid_b32, context=self._function, vsrc=vsrc, saddr=saddr)
-    def global_store_dword_addtid(self, vsrc, saddr): # Alias of global_store_addtid_b32
+        return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_addtid_b32, context=self._function, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_dword_addtid(self, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_addtid_b32
         """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-        return rdna4._vmem_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=self._function, vsrc=vsrc, saddr=saddr)
-    def global_atomic_swap_b32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=self._function, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_atomic_swap_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_swap(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_swap_b32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_swap(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_swap_b32
         """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_cmpswap_b32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_cmpswap_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_cmpswap(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_cmpswap_b32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_cmpswap(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_cmpswap_b32
         """[ENC_VGLOBAL] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_add_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_add_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Add two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_add(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_add_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_add(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_add_u32
         """[ENC_VGLOBAL] Add two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_sub_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_sub_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_sub(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_sub(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_u32
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_sub_clamp_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_sub_clamp_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_clamp_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_csub(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_clamp_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_clamp_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_csub(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_clamp_u32
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_csub_u32(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_clamp_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_csub_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_clamp_u32
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_i32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_i32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_smin(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_i32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_smin(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_i32
         """[ENC_VGLOBAL] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_umin(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_umin(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_u32
         """[ENC_VGLOBAL] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_i32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_i32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_smax(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_i32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_smax(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_i32
         """[ENC_VGLOBAL] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_umax(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_umax(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_u32
         """[ENC_VGLOBAL] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_and_b32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_and_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_and(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_and_b32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_and(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_and_b32
         """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_or_b32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_or_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_or(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_or_b32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_or(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_or_b32
         """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_xor_b32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_xor_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_xor(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_xor_b32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_xor(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_xor_b32
         """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_inc_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_inc_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Increment an unsigned 32-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_inc(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_inc_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_inc(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_inc_u32
         """[ENC_VGLOBAL] Increment an unsigned 32-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_dec_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_dec_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Decrement an unsigned 32-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_dec(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_dec_u32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_dec(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u32
         """[ENC_VGLOBAL] Decrement an unsigned 32-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_swap_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_swap_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Swap an unsigned 64-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_swap_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_swap_b64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_swap_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_swap_b64
         """[ENC_VGLOBAL] Swap an unsigned 64-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_cmpswap_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_cmpswap_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_cmpswap_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_cmpswap_b64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_cmpswap_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_cmpswap_b64
         """[ENC_VGLOBAL] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_add_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_add_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Add two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_add_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_add_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_add_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_add_u64
         """[ENC_VGLOBAL] Add two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_sub_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_sub_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_sub_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_sub_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_u64
         """[ENC_VGLOBAL] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_i64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_i64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_smin_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_i64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_smin_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_i64
         """[ENC_VGLOBAL] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_umin_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_umin_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_u64
         """[ENC_VGLOBAL] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_i64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_i64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_smax_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_i64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_smax_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_i64
         """[ENC_VGLOBAL] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_umax_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_umax_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_u64
         """[ENC_VGLOBAL] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_and_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_and_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_and_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_and_b64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_and_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_and_b64
         """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_or_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_or_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_or_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_or_b64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_or_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_or_b64
         """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_xor_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_xor_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_xor_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_xor_b64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_xor_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_xor_b64
         """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_inc_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_inc_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Increment an unsigned 64-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_inc_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_inc_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_inc_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_inc_u64
         """[ENC_VGLOBAL] Increment an unsigned 64-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_dec_u64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_dec_u64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_dec_x2(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_dec_u64
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_dec_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u64
         """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_cond_sub_u32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_cond_sub_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value in the data register from a location in the global aperture only if the memory value is greater than or equal to the data register value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_num_f32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_num_f32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_fmin(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_num_f32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_fmin(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_num_f32
         """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_min_f32(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_num_f32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmin, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_min_f32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_num_f32
         """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_num_f32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_num_f32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_fmax(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_num_f32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_num_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_fmax(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_num_f32
         """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_max_f32(self, vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_num_f32
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmax, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_max_f32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_num_f32
         """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_load_block(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_load_block(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load a block of data from the global aperture."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_block, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_store_block(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_block, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_store_block(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Store a block of data to the global aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_block, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_add_f32(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_block, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_atomic_add_f32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Add two single-precision float values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_load_tr_b128(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_f32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_load_tr_b128(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load a 16x16 matrix of 16-bit data from the global aperture, transpose data between row-major and column-major order, and store the result into a 128-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_load_tr_b64(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_load_tr_b64(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VGLOBAL] Load a 16x16 matrix of 8-bit data from the global aperture, transpose data between row-major and column-major order, and store the result into a 64-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def global_atomic_pk_add_f16(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_atomic_pk_add_f16(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Add a packed 2-component half-precision float value from the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_f16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_pk_add_bf16(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_f16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_pk_add_bf16(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Add a packed 2-component BF16 float value from the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_bf16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def global_atomic_ordered_add_b64(self, vdst, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_bf16, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_atomic_ordered_add_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Given an (ID, value) pair in memory, increment the value by a given amount if the ID matches an ID provided by the shader."""
-        return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
+        return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
     def image_load(self, vdata, rsrc): 
         """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
         return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load, context=self._function, vdata=vdata, rsrc=rsrc)
@@ -5741,144 +5741,144 @@ class RDNA4:
     def image_gather4h(self, vdata, rsrc, samp): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 4x1 row vector on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
         return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4h, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def scratch_load_u8(self, vdst, vaddr, saddr): 
+    def scratch_load_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_ubyte(self, vdst, vaddr, saddr): # Alias of scratch_load_u8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_ubyte(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_u8
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_sbyte(self, vdst, vaddr, saddr): # Alias of scratch_load_i8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_sbyte(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_i8
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_u16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_u16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_ushort(self, vdst, vaddr, saddr): # Alias of scratch_load_u16
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_ushort(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_u16
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_i16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ushort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_i16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 16 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_sshort(self, vdst, vaddr, saddr): # Alias of scratch_load_i16
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_sshort(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_i16
         """[ENC_VSCRATCH] Load 16 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_b32(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sshort, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_b32(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 32 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_dword(self, vdst, vaddr, saddr): # Alias of scratch_load_b32
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b32, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_dword(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b32
         """[ENC_VSCRATCH] Load 32 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dword, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_b64(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dword, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_b64(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 64 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_dwordx2(self, vdst, vaddr, saddr): # Alias of scratch_load_b64
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b64, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_dwordx2(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b64
         """[ENC_VSCRATCH] Load 64 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_b96(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx2, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_b96(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 96 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_dwordx3(self, vdst, vaddr, saddr): # Alias of scratch_load_b96
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b96, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_dwordx3(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b96
         """[ENC_VSCRATCH] Load 96 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_b128(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx3, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_b128(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 128 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_dwordx4(self, vdst, vaddr, saddr): # Alias of scratch_load_b128
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b128, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_dwordx4(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b128
         """[ENC_VSCRATCH] Load 128 bits of data from the scratch aperture into a vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_store_b8(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx4, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b8(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 8 bits of data from a vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_byte(self, vaddr, vsrc, saddr): # Alias of scratch_store_b8
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_byte(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b8
         """[ENC_VSCRATCH] Store 8 bits of data from a vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_b16(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b16(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 16 bits of data from a vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_short(self, vaddr, vsrc, saddr): # Alias of scratch_store_b16
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_short(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b16
         """[ENC_VSCRATCH] Store 16 bits of data from a vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_b32(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b32(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 32 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_dword(self, vaddr, vsrc, saddr): # Alias of scratch_store_b32
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b32, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_dword(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b32
         """[ENC_VSCRATCH] Store 32 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_b64(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dword, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b64(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 64 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_dwordx2(self, vaddr, vsrc, saddr): # Alias of scratch_store_b64
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b64, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_dwordx2(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b64
         """[ENC_VSCRATCH] Store 64 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_b96(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx2, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b96(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 96 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_dwordx3(self, vaddr, vsrc, saddr): # Alias of scratch_store_b96
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b96, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_dwordx3(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b96
         """[ENC_VSCRATCH] Store 96 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_b128(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx3, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_b128(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 128 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_dwordx4(self, vaddr, vsrc, saddr): # Alias of scratch_store_b128
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b128, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_dwordx4(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b128
         """[ENC_VSCRATCH] Store 128 bits of data from vector input registers into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_load_d16_u8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx4, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_ubyte_d16(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_u8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_ubyte_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_u8
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_d16_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_sbyte_d16(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_i8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_sbyte_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_i8
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_d16_b16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_b16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_short_d16(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_b16
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_short_d16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_b16
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the low 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_d16_hi_u8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_hi_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_ubyte_d16_hi(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_u8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_ubyte_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_u8
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_d16_hi_i8(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_hi_i8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_sbyte_d16_hi(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_i8
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_i8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_sbyte_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_i8
         """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_d16_hi_b16(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_d16_hi_b16(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_load_short_d16_hi(self, vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_b16
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_b16, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_short_d16_hi(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_b16
         """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the high 16 bits of a 32-bit vector register."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_store_d16_hi_b8(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16_hi, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_d16_hi_b8(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_byte_d16_hi(self, vaddr, vsrc, saddr): # Alias of scratch_store_d16_hi_b8
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b8, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_byte_d16_hi(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_d16_hi_b8
         """[ENC_VSCRATCH] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_d16_hi_b16(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_d16_hi_b16(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_store_short_d16_hi(self, vaddr, vsrc, saddr): # Alias of scratch_store_d16_hi_b16
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b16, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_short_d16_hi(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_d16_hi_b16
         """[ENC_VSCRATCH] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-    def scratch_load_block(self, vdst, vaddr, saddr): 
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short_d16_hi, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_load_block(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load a block of data from the scratch aperture."""
-        return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_block, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr)
-    def scratch_store_block(self, vaddr, vsrc, saddr): 
+        return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_block, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+    def scratch_store_block(self, vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Store a block of data to the scratch aperture."""
-        return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_block, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
+        return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_block, context=self._function, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
 
 #### GLOBAL CONTEXT ISA:
 
@@ -6868,489 +6868,489 @@ def s_wait_loadcnt_dscnt(simm16: UImm16 | int):
 def s_wait_storecnt_dscnt(simm16: UImm16 | int): 
     """[ENC_SOPP] Wait until STORECNT is less than or equal to SIMM16[13:8] and DSCNT is less than or equal to SIMM16[5:0]."""
     return rdna4._sopp_wait_simm16(instruction=Instructions.s_wait_storecnt_dscnt, context=Context.get(), simm16=simm16)
-def buffer_load_format_x(vdata, vaddr, rsrc, soffset): 
+def buffer_load_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_store_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_load_d16_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the low 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_d16_x(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_x
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_d16_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_x
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the low 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_format_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_d16_xy(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xy
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_d16_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xy
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_format_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_d16_xyz(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xyz
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_d16_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xyz
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_format_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_d16_xyzw(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_format_xyzw
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_d16_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_format_xyzw
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_store_d16_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 16 bits of data from the low 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_d16_x(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_x
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_d16_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_x
     """[ENC_VBUFFER] Convert 16 bits of data from the low 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_d16_format_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_d16_xy(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xy
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_d16_xy(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xy
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_d16_format_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_d16_xyz(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xyz
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_d16_xyz(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xyz
     """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_d16_format_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_d16_xyzw(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_format_xyzw
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_d16_xyzw(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_format_xyzw
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_u8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_load_u8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_ubyte(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_u8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_ubyte(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_u8
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_i8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_i8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_sbyte(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_i8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_sbyte(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_i8
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_u16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_u16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_ushort(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_u16
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_u16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_ushort(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_u16
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ushort, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_i16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ushort, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_i16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 16 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_sshort(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_i16
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_i16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_sshort(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_i16
     """[ENC_VBUFFER] Load 16 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sshort, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sshort, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 32 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_dword(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b32
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_dword(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b32
     """[ENC_VBUFFER] Load 32 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dword, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dword, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 64 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_dwordx2(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b64
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_dwordx2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b64
     """[ENC_VBUFFER] Load 64 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_b96(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_b96(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 96 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b96, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_dwordx3(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b96
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b96, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_dwordx3(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b96
     """[ENC_VBUFFER] Load 96 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx3, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_b128(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx3, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_b128(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 128 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b128, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_dwordx4(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_b128
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_b128, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_dwordx4(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_b128
     """[ENC_VBUFFER] Load 128 bits of data from a buffer surface into a vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx4, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_dwordx4, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_store_b8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 8 bits of data from a vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_byte(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b8
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_byte(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b8
     """[ENC_VBUFFER] Store 8 bits of data from a vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_b16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 16 bits of data from a vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_short(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b16
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_short(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b16
     """[ENC_VBUFFER] Store 16 bits of data from a vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 32 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_dword(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b32
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_dword(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b32
     """[ENC_VBUFFER] Store 32 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dword, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dword, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 64 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_dwordx2(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b64
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_dwordx2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b64
     """[ENC_VBUFFER] Store 64 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b96(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_b96(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 96 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b96, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_dwordx3(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b96
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b96, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_dwordx3(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b96
     """[ENC_VBUFFER] Store 96 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx3, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_b128(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx3, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_b128(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 128 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b128, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_dwordx4(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_b128
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_b128, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_dwordx4(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_b128
     """[ENC_VBUFFER] Store 128 bits of data from vector input registers into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx4, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_u8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_dwordx4, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_load_d16_u8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_ubyte_d16(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_u8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_ubyte_d16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_u8
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_i8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_i8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_sbyte_d16(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_i8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_sbyte_d16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_i8
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_b16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_b16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_short_d16(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_b16
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_short_d16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_b16
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_hi_u8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_hi_u8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_ubyte_d16_hi(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_u8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_u8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_ubyte_d16_hi(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_u8
     """[ENC_VBUFFER] Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_hi_i8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_ubyte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_hi_i8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_sbyte_d16_hi(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_i8
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_i8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_sbyte_d16_hi(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_i8
     """[ENC_VBUFFER] Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_hi_b16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_sbyte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_d16_hi_b16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_short_d16_hi(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_b16
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_short_d16_hi(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_b16
     """[ENC_VBUFFER] Load 16 bits of unsigned data from a buffer surface and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_hi_b8(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_short_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_store_d16_hi_b8(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 8 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_byte_d16_hi(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_b8
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b8, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_byte_d16_hi(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_b8
     """[ENC_VBUFFER] Store 8 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_hi_b16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_byte_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_d16_hi_b16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Store 16 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_short_d16_hi(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_b16
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_b16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_short_d16_hi(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_b16
     """[ENC_VBUFFER] Store 16 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_d16_hi_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_short_d16_hi, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_load_d16_hi_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the high 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_load_format_d16_hi_x(vdata, vaddr, rsrc, soffset): # Alias of buffer_load_d16_hi_format_x
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_d16_hi_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_load_format_d16_hi_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of buffer_load_d16_hi_format_x
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the high 16 bits of a 32-bit vector register. The resource descriptor specifies the data format of the surface."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_hi_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_d16_hi_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_load_format_d16_hi_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def buffer_store_d16_hi_format_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_store_format_d16_hi_x(vdata, vaddr, rsrc, soffset): # Alias of buffer_store_d16_hi_format_x
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_d16_hi_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_store_format_d16_hi_x(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of buffer_store_d16_hi_format_x
     """[ENC_VBUFFER] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_hi_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_swap_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_store_format_d16_hi_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def buffer_atomic_swap_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_swap(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_swap_b32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_swap(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_swap_b32
     """[ENC_VBUFFER] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_cmpswap_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_cmpswap_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_cmpswap(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_cmpswap_b32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_cmpswap(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_cmpswap_b32
     """[ENC_VBUFFER] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_add_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_add_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Add two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_add(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_add_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_add(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_add_u32
     """[ENC_VBUFFER] Add two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_sub_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_sub_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_sub(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_sub(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_u32
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_sub_clamp_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_sub_clamp_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_clamp_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_csub(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_clamp_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_clamp_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_csub(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_clamp_u32
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_csub_u32(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_clamp_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_csub_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_clamp_u32
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer location in a buffer surface from a value in the data register and clamp the result to zero. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_i32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_csub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_i32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_smin(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_i32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_smin(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_i32
     """[ENC_VBUFFER] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_umin(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_umin(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_u32
     """[ENC_VBUFFER] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_i32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_i32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_smax(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_i32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_smax(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_i32
     """[ENC_VBUFFER] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_umax(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_umax(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_u32
     """[ENC_VBUFFER] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_and_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_and_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_and(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_and_b32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_and(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_and_b32
     """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_or_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_or_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_or(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_or_b32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_or(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_or_b32
     """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_xor_b32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_xor_b32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_xor(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_xor_b32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_xor(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_xor_b32
     """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_inc_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_inc_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Increment an unsigned 32-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_inc(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_inc_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_inc(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_inc_u32
     """[ENC_VBUFFER] Increment an unsigned 32-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_dec_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_dec_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Decrement an unsigned 32-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_dec(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_dec_u32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_dec(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_dec_u32
     """[ENC_VBUFFER] Decrement an unsigned 32-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_swap_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_swap_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Swap an unsigned 64-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_swap_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_swap_b64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_swap_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_swap_b64
     """[ENC_VBUFFER] Swap an unsigned 64-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_cmpswap_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_swap_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_cmpswap_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_cmpswap_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_cmpswap_b64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_cmpswap_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_cmpswap_b64
     """[ENC_VBUFFER] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a buffer surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_add_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cmpswap_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_add_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Add two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_add_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_add_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_add_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_add_u64
     """[ENC_VBUFFER] Add two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_sub_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_sub_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_sub_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_sub_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_sub_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_sub_u64
     """[ENC_VBUFFER] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_i64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_sub_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_i64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_smin_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_i64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_i64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_smin_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_i64
     """[ENC_VBUFFER] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smin_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_umin_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_umin_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_u64
     """[ENC_VBUFFER] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_i64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umin_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_i64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_smax_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_i64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_i64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_smax_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_i64
     """[ENC_VBUFFER] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_smax_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_umax_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_umax_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_u64
     """[ENC_VBUFFER] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_and_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_umax_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_and_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_and_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_and_b64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_and_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_and_b64
     """[ENC_VBUFFER] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_or_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_and_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_or_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_or_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_or_b64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_or_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_or_b64
     """[ENC_VBUFFER] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_xor_b64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_or_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_xor_b64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_xor_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_xor_b64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_b64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_xor_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_xor_b64
     """[ENC_VBUFFER] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_inc_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_xor_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_inc_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Increment an unsigned 64-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_inc_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_inc_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_inc_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_inc_u64
     """[ENC_VBUFFER] Increment an unsigned 64-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_dec_u64(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_inc_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_dec_u64(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Decrement an unsigned 64-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_dec_x2(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_dec_u64
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_u64, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_dec_x2(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_dec_u64
     """[ENC_VBUFFER] Decrement an unsigned 64-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_cond_sub_u32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_dec_x2, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_cond_sub_u32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Subtract an unsigned 32-bit integer value in the data register from a location in a buffer surface only if the memory value is greater than or equal to the data register value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cond_sub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_num_f32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_cond_sub_u32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_num_f32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_num_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_fmin(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_num_f32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_num_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_fmin(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_num_f32
     """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_min_f32(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_min_num_f32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_min_f32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_min_num_f32
     """[ENC_VBUFFER] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_num_f32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_min_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_num_f32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_num_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_fmax(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_num_f32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_num_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_fmax(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_num_f32
     """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_max_f32(vdata, vaddr, rsrc, soffset): # Alias of buffer_atomic_max_num_f32
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_fmax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_max_f32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): # Alias of buffer_atomic_max_num_f32
     """[ENC_VBUFFER] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a buffer surface. Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_add_f32(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_max_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_add_f32(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Add two single-precision float values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_pk_add_f16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_add_f32, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_pk_add_f16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Add a packed 2-component half-precision float value from the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_f16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def buffer_atomic_pk_add_bf16(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_f16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def buffer_atomic_pk_add_bf16(vdata, vaddr, rsrc, soffset, offen = None, idxen = None, offset = None, scope = None, ret = None, nt = None, cascade = None): 
     """[ENC_VBUFFER] Add a packed 2-component BF16 float value from the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_bf16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_vbuffer_atomic_vdata_vaddr_rsrc_soffset(instruction=Instructions.buffer_atomic_pk_add_bf16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, scope=scope, ret=ret, nt=nt, cascade=cascade)
+def tbuffer_load_format_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_store_format_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_d16_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_load_d16_format_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_d16_x(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_x
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_d16_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_x
     """[ENC_VBUFFER] Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_d16_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_d16_format_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_d16_xy(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xy
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_d16_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xy
     """[ENC_VBUFFER] Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_d16_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_d16_format_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_d16_xyz(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xyz
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_d16_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xyz
     """[ENC_VBUFFER] Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_d16_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_d16_format_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): 
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_load_format_d16_xyzw(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_load_d16_format_xyzw
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_load_format_d16_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None, tfe = None): # Alias of tbuffer_load_d16_format_xyzw
     """[ENC_VBUFFER] Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_d16_format_x(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_load_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_load_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope, tfe=tfe)
+def tbuffer_store_d16_format_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 16 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_d16_x(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_x
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_d16_x(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_x
     """[ENC_VBUFFER] Convert 16 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_d16_format_xy(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_x, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_d16_format_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_d16_xy(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xy
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_d16_xy(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xy
     """[ENC_VBUFFER] Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_d16_format_xyz(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xy, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_d16_format_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_d16_xyz(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xyz
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_d16_xyz(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyz
     """[ENC_VBUFFER] Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_d16_format_xyzw(vdata, vaddr, rsrc, soffset): 
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_d16_format_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): 
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
-def tbuffer_store_format_d16_xyzw(vdata, vaddr, rsrc, soffset): # Alias of tbuffer_store_d16_format_xyzw
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_d16_format_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
+def tbuffer_store_format_d16_xyzw(vdata, vaddr, rsrc, soffset, format = None, offen = None, idxen = None, offset = None, th = None, scope = None): # Alias of tbuffer_store_d16_format_xyzw
     """[ENC_VBUFFER] Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
-    return rdna4._vmem_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset)
+    return rdna4._vmem_tbuffer_store_vdata_vaddr_rsrc_soffset(instruction=Instructions.tbuffer_store_format_d16_xyzw, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, soffset=soffset, format=format, offen=offen, idxen=idxen, offset=offset, th=th, scope=scope)
 def ds_add_u32(addr, data0): 
     """[ENC_VDS] Add two unsigned 32-bit integer values stored in the data register and a location in a data share."""
     return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_u32, context=Context.get(), addr=addr, data0=data0)
@@ -7897,684 +7897,684 @@ def export(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off,
 def exp(target: str, vsrc0: VReg | Off, vsrc1: VReg | Off, vsrc2: VReg | Off, vsrc3: VReg | Off, done: int | None = None, row_en: int | None = None): # Alias of export
     """[ENC_VEXPORT] Export graphics data to the next stage of the render pipeline. The target and up to four channels of data are specified as operands."""
     return rdna3_5._exp(instruction=Instructions.exp, context=Context.get(), target=target, vsrc0=vsrc0, vsrc1=vsrc1, vsrc2=vsrc2, vsrc3=vsrc3, done=done, row_en=row_en)
-def flat_load_u8(vdst, vaddr): 
+def flat_load_u8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_ubyte(vdst, vaddr): # Alias of flat_load_u8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_ubyte(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_u8
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_i8(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_i8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_sbyte(vdst, vaddr): # Alias of flat_load_i8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_sbyte(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_i8
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_u16(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_u16(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_ushort(vdst, vaddr): # Alias of flat_load_u16
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_ushort(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_u16
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_i16(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_i16(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 16 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_sshort(vdst, vaddr): # Alias of flat_load_i16
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_sshort(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_i16
     """[ENC_VFLAT] Load 16 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_b32(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_b32(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 32 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_dword(vdst, vaddr): # Alias of flat_load_b32
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_dword(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b32
     """[ENC_VFLAT] Load 32 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_b64(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_b64(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 64 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_dwordx2(vdst, vaddr): # Alias of flat_load_b64
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_dwordx2(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b64
     """[ENC_VFLAT] Load 64 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_b96(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_b96(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 96 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_dwordx3(vdst, vaddr): # Alias of flat_load_b96
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_dwordx3(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b96
     """[ENC_VFLAT] Load 96 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_b128(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_b128(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 128 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_dwordx4(vdst, vaddr): # Alias of flat_load_b128
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_dwordx4(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_b128
     """[ENC_VFLAT] Load 128 bits of data from the flat aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_store_b8(vaddr, vsrc): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_store_b8(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 8 bits of data from a vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_byte(vaddr, vsrc): # Alias of flat_store_b8
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_byte(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b8
     """[ENC_VFLAT] Store 8 bits of data from a vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_b16(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_b16(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 16 bits of data from a vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_short(vaddr, vsrc): # Alias of flat_store_b16
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_short(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b16
     """[ENC_VFLAT] Store 16 bits of data from a vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_b32(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_b32(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 32 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_dword(vaddr, vsrc): # Alias of flat_store_b32
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_dword(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b32
     """[ENC_VFLAT] Store 32 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_b64(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_b64(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 64 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_dwordx2(vaddr, vsrc): # Alias of flat_store_b64
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_dwordx2(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b64
     """[ENC_VFLAT] Store 64 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_b96(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_b96(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 96 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_dwordx3(vaddr, vsrc): # Alias of flat_store_b96
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_dwordx3(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b96
     """[ENC_VFLAT] Store 96 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_b128(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_b128(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 128 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_dwordx4(vaddr, vsrc): # Alias of flat_store_b128
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_dwordx4(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_b128
     """[ENC_VFLAT] Store 128 bits of data from vector input registers into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_load_d16_u8(vdst, vaddr): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_load_d16_u8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_ubyte_d16(vdst, vaddr): # Alias of flat_load_d16_u8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_ubyte_d16(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_u8
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_d16_i8(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_d16_i8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_sbyte_d16(vdst, vaddr): # Alias of flat_load_d16_i8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_sbyte_d16(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_i8
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_d16_b16(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_d16_b16(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_short_d16(vdst, vaddr): # Alias of flat_load_d16_b16
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_short_d16(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_b16
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_d16_hi_u8(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_d16_hi_u8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_ubyte_d16_hi(vdst, vaddr): # Alias of flat_load_d16_hi_u8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_ubyte_d16_hi(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_u8
     """[ENC_VFLAT] Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_d16_hi_i8(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_d16_hi_i8(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_sbyte_d16_hi(vdst, vaddr): # Alias of flat_load_d16_hi_i8
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_sbyte_d16_hi(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_i8
     """[ENC_VFLAT] Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_d16_hi_b16(vdst, vaddr): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_d16_hi_b16(vdst, vaddr, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_load_short_d16_hi(vdst, vaddr): # Alias of flat_load_d16_hi_b16
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_load_short_d16_hi(vdst, vaddr, offset = None, th = None, scope = None): # Alias of flat_load_d16_hi_b16
     """[ENC_VFLAT] Load 16 bits of unsigned data from the flat aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr(instruction=Instructions.flat_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr)
-def flat_store_d16_hi_b8(vaddr, vsrc): 
+    return rdna4._vmem_vflat_load_vdst_vaddr(instruction=Instructions.flat_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, offset=offset, th=th, scope=scope)
+def flat_store_d16_hi_b8(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_byte_d16_hi(vaddr, vsrc): # Alias of flat_store_d16_hi_b8
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_byte_d16_hi(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_d16_hi_b8
     """[ENC_VFLAT] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_d16_hi_b16(vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_d16_hi_b16(vaddr, vsrc, offset = None, th = None, scope = None): 
     """[ENC_VFLAT] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_store_short_d16_hi(vaddr, vsrc): # Alias of flat_store_d16_hi_b16
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_store_short_d16_hi(vaddr, vsrc, offset = None, th = None, scope = None): # Alias of flat_store_d16_hi_b16
     """[ENC_VFLAT] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture."""
-    return rdna4._vmem_vaddr_vsrc(instruction=Instructions.flat_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_swap_b32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_store_vaddr_vsrc(instruction=Instructions.flat_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, offset=offset, th=th, scope=scope)
+def flat_atomic_swap_b32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Swap an unsigned 32-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_swap(vdst, vaddr, vsrc): # Alias of flat_atomic_swap_b32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_swap(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_swap_b32
     """[ENC_VFLAT] Swap an unsigned 32-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_cmpswap_b32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_cmpswap_b32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_cmpswap(vdst, vaddr, vsrc): # Alias of flat_atomic_cmpswap_b32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_cmpswap(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_cmpswap_b32
     """[ENC_VFLAT] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_add_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_add_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Add two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_add(vdst, vaddr, vsrc): # Alias of flat_atomic_add_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_add(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_add_u32
     """[ENC_VFLAT] Add two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_sub_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_sub_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_sub(vdst, vaddr, vsrc): # Alias of flat_atomic_sub_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_sub(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_u32
     """[ENC_VFLAT] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_sub_clamp_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_sub_clamp_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Subtract an unsigned 32-bit integer location in the flat aperture from a value in the data register and clamp the result to zero. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_clamp_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_csub_u32(vdst, vaddr, vsrc): # Alias of flat_atomic_sub_clamp_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_clamp_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_csub_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_clamp_u32
     """[ENC_VFLAT] Subtract an unsigned 32-bit integer location in the flat aperture from a value in the data register and clamp the result to zero. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_csub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_i32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_csub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_i32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_smin(vdst, vaddr, vsrc): # Alias of flat_atomic_min_i32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_smin(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_i32
     """[ENC_VFLAT] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_umin(vdst, vaddr, vsrc): # Alias of flat_atomic_min_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_umin(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_u32
     """[ENC_VFLAT] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_i32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_i32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_smax(vdst, vaddr, vsrc): # Alias of flat_atomic_max_i32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_smax(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_i32
     """[ENC_VFLAT] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_umax(vdst, vaddr, vsrc): # Alias of flat_atomic_max_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_umax(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_u32
     """[ENC_VFLAT] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_and_b32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_and_b32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_and(vdst, vaddr, vsrc): # Alias of flat_atomic_and_b32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_and(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_and_b32
     """[ENC_VFLAT] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_or_b32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_or_b32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_or(vdst, vaddr, vsrc): # Alias of flat_atomic_or_b32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_or(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_or_b32
     """[ENC_VFLAT] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_xor_b32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_xor_b32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_xor(vdst, vaddr, vsrc): # Alias of flat_atomic_xor_b32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_xor(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_xor_b32
     """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_inc_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_inc_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Increment an unsigned 32-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_inc(vdst, vaddr, vsrc): # Alias of flat_atomic_inc_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_inc(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_inc_u32
     """[ENC_VFLAT] Increment an unsigned 32-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_dec_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_dec_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Decrement an unsigned 32-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_dec(vdst, vaddr, vsrc): # Alias of flat_atomic_dec_u32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_dec(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_dec_u32
     """[ENC_VFLAT] Decrement an unsigned 32-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_swap_b64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_swap_b64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Swap an unsigned 64-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_swap_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_swap_b64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_swap_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_swap_b64
     """[ENC_VFLAT] Swap an unsigned 64-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_cmpswap_b64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_swap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_cmpswap_b64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_cmpswap_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_cmpswap_b64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_cmpswap_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_cmpswap_b64
     """[ENC_VFLAT] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the flat aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_add_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cmpswap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_add_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Add two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_add_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_add_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_add_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_add_u64
     """[ENC_VFLAT] Add two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_sub_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_sub_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_sub_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_sub_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_sub_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_sub_u64
     """[ENC_VFLAT] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_i64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_sub_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_i64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_smin_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_min_i64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_smin_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_i64
     """[ENC_VFLAT] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_umin_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_min_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_umin_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_u64
     """[ENC_VFLAT] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_i64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_i64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_smax_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_max_i64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_smax_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_i64
     """[ENC_VFLAT] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_smax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_umax_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_max_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_umax_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_u64
     """[ENC_VFLAT] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_and_b64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_umax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_and_b64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_and_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_and_b64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_and_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_and_b64
     """[ENC_VFLAT] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_or_b64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_and_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_or_b64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_or_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_or_b64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_or_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_or_b64
     """[ENC_VFLAT] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_xor_b64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_or_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_xor_b64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_xor_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_xor_b64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_xor_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_xor_b64
     """[ENC_VFLAT] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_inc_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_xor_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_inc_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Increment an unsigned 64-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_inc_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_inc_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_inc_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_inc_u64
     """[ENC_VFLAT] Increment an unsigned 64-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_dec_u64(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_inc_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_dec_u64(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Decrement an unsigned 64-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_dec_x2(vdst, vaddr, vsrc): # Alias of flat_atomic_dec_u64
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_dec_x2(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_dec_u64
     """[ENC_VFLAT] Decrement an unsigned 64-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_cond_sub_u32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_dec_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_cond_sub_u32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Subtract an unsigned 32-bit integer value in the data register from a location in the flat aperture only if the memory value is greater than or equal to the data register value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cond_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_num_f32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_cond_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_num_f32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_fmin(vdst, vaddr, vsrc): # Alias of flat_atomic_min_num_f32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_fmin(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_num_f32
     """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_min_f32(vdst, vaddr, vsrc): # Alias of flat_atomic_min_num_f32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_min_f32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_min_num_f32
     """[ENC_VFLAT] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_num_f32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_min_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_num_f32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_fmax(vdst, vaddr, vsrc): # Alias of flat_atomic_max_num_f32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_fmax(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_num_f32
     """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_max_f32(vdst, vaddr, vsrc): # Alias of flat_atomic_max_num_f32
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_fmax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_max_f32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): # Alias of flat_atomic_max_num_f32
     """[ENC_VFLAT] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the flat aperture. Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_add_f32(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_max_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_add_f32(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Add two single-precision float values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_pk_add_f16(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_add_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_pk_add_f16(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Add a packed 2-component half-precision float value from the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_f16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def flat_atomic_pk_add_bf16(vdst, vaddr, vsrc): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_f16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def flat_atomic_pk_add_bf16(vdst, vaddr, vsrc, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VFLAT] Add a packed 2-component BF16 float value from the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_bf16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc)
-def global_load_u8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vflat_atomic_vdst_vaddr_vsrc(instruction=Instructions.flat_atomic_pk_add_bf16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_load_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_ubyte(vdst, vaddr, saddr): # Alias of global_load_u8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_ubyte(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_u8
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_sbyte(vdst, vaddr, saddr): # Alias of global_load_i8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_sbyte(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_i8
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_u16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_u16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_ushort(vdst, vaddr, saddr): # Alias of global_load_u16
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_ushort(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_u16
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_i16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_i16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 16 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_sshort(vdst, vaddr, saddr): # Alias of global_load_i16
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_sshort(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_i16
     """[ENC_VGLOBAL] Load 16 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_b32(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_b32(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_dword(vdst, vaddr, saddr): # Alias of global_load_b32
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_dword(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b32
     """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_b64(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_b64(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 64 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_dwordx2(vdst, vaddr, saddr): # Alias of global_load_b64
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_dwordx2(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b64
     """[ENC_VGLOBAL] Load 64 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_b96(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_b96(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 96 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_dwordx3(vdst, vaddr, saddr): # Alias of global_load_b96
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_dwordx3(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b96
     """[ENC_VGLOBAL] Load 96 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_b128(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_b128(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 128 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_dwordx4(vdst, vaddr, saddr): # Alias of global_load_b128
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_dwordx4(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_b128
     """[ENC_VGLOBAL] Load 128 bits of data from the global aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_store_b8(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b8(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 8 bits of data from a vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_byte(vaddr, vsrc, saddr): # Alias of global_store_b8
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_byte(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b8
     """[ENC_VGLOBAL] Store 8 bits of data from a vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_b16(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b16(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 16 bits of data from a vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_short(vaddr, vsrc, saddr): # Alias of global_store_b16
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_short(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b16
     """[ENC_VGLOBAL] Store 16 bits of data from a vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_b32(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b32(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 32 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_dword(vaddr, vsrc, saddr): # Alias of global_store_b32
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_dword(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b32
     """[ENC_VGLOBAL] Store 32 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_b64(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b64(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 64 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_dwordx2(vaddr, vsrc, saddr): # Alias of global_store_b64
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_dwordx2(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b64
     """[ENC_VGLOBAL] Store 64 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_b96(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b96(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 96 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_dwordx3(vaddr, vsrc, saddr): # Alias of global_store_b96
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_dwordx3(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b96
     """[ENC_VGLOBAL] Store 96 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_b128(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_b128(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 128 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_dwordx4(vaddr, vsrc, saddr): # Alias of global_store_b128
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_dwordx4(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_b128
     """[ENC_VGLOBAL] Store 128 bits of data from vector input registers into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_load_d16_u8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_ubyte_d16(vdst, vaddr, saddr): # Alias of global_load_d16_u8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_ubyte_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_u8
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_d16_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_sbyte_d16(vdst, vaddr, saddr): # Alias of global_load_d16_i8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_sbyte_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_i8
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_d16_b16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_b16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_short_d16(vdst, vaddr, saddr): # Alias of global_load_d16_b16
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_short_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_b16
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_d16_hi_u8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_hi_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_ubyte_d16_hi(vdst, vaddr, saddr): # Alias of global_load_d16_hi_u8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_ubyte_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_u8
     """[ENC_VGLOBAL] Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_d16_hi_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_hi_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_sbyte_d16_hi(vdst, vaddr, saddr): # Alias of global_load_d16_hi_i8
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_sbyte_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_i8
     """[ENC_VGLOBAL] Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_d16_hi_b16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_d16_hi_b16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_short_d16_hi(vdst, vaddr, saddr): # Alias of global_load_d16_hi_b16
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_short_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of global_load_d16_hi_b16
     """[ENC_VGLOBAL] Load 16 bits of unsigned data from the global aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_store_d16_hi_b8(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_d16_hi_b8(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_byte_d16_hi(vaddr, vsrc, saddr): # Alias of global_store_d16_hi_b8
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_byte_d16_hi(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_d16_hi_b8
     """[ENC_VGLOBAL] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_d16_hi_b16(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_d16_hi_b16(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_store_short_d16_hi(vaddr, vsrc, saddr): # Alias of global_store_d16_hi_b16
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_short_d16_hi(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_d16_hi_b16
     """[ENC_VGLOBAL] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_load_addtid_b32(vdst, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_addtid_b32(vdst, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register. The memory base address is provided in a scalar register and the lane ID is used as an offset."""
-    return rdna4._vmem_vdst_saddr(instruction=Instructions.global_load_addtid_b32, context=Context.get(), vdst=vdst, saddr=saddr)
-def global_load_dword_addtid(vdst, saddr): # Alias of global_load_addtid_b32
+    return rdna4._vmem_vglobal_load_vdst_saddr(instruction=Instructions.global_load_addtid_b32, context=Context.get(), vdst=vdst, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_dword_addtid(vdst, saddr, offset = None, th = None, scope = None): # Alias of global_load_addtid_b32
     """[ENC_VGLOBAL] Load 32 bits of data from the global aperture into a vector register. The memory base address is provided in a scalar register and the lane ID is used as an offset."""
-    return rdna4._vmem_vdst_saddr(instruction=Instructions.global_load_dword_addtid, context=Context.get(), vdst=vdst, saddr=saddr)
-def global_store_addtid_b32(vsrc, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_saddr(instruction=Instructions.global_load_dword_addtid, context=Context.get(), vdst=vdst, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_addtid_b32(vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_vsrc_saddr(instruction=Instructions.global_store_addtid_b32, context=Context.get(), vsrc=vsrc, saddr=saddr)
-def global_store_dword_addtid(vsrc, saddr): # Alias of global_store_addtid_b32
+    return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_addtid_b32, context=Context.get(), vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_dword_addtid(vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_addtid_b32
     """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
-    return rdna4._vmem_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=Context.get(), vsrc=vsrc, saddr=saddr)
-def global_atomic_swap_b32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=Context.get(), vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_atomic_swap_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_swap(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_swap_b32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_swap(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_swap_b32
     """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_cmpswap_b32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_cmpswap_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_cmpswap(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_cmpswap_b32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_cmpswap(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_cmpswap_b32
     """[ENC_VGLOBAL] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_add_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_add_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Add two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_add(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_add_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_add(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_add_u32
     """[ENC_VGLOBAL] Add two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_sub_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_sub_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_sub(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_sub(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_u32
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_sub_clamp_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_sub_clamp_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_clamp_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_csub(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_clamp_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_clamp_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_csub(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_clamp_u32
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_csub_u32(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_clamp_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_csub_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_clamp_u32
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer location in the global aperture from a value in the data register and clamp the result to zero. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_i32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_csub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_i32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_smin(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_i32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_smin(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_i32
     """[ENC_VGLOBAL] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_umin(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_umin(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_u32
     """[ENC_VGLOBAL] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_i32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_i32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_smax(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_i32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_smax(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_i32
     """[ENC_VGLOBAL] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_umax(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_umax(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_u32
     """[ENC_VGLOBAL] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_and_b32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_and_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_and(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_and_b32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_and(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_and_b32
     """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_or_b32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_or_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_or(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_or_b32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_or(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_or_b32
     """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_xor_b32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_xor_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_xor(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_xor_b32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_xor(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_xor_b32
     """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_inc_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_inc_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Increment an unsigned 32-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_inc(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_inc_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_inc(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_inc_u32
     """[ENC_VGLOBAL] Increment an unsigned 32-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_dec_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_dec_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Decrement an unsigned 32-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_dec(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_dec_u32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_dec(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u32
     """[ENC_VGLOBAL] Decrement an unsigned 32-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_swap_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_swap_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Swap an unsigned 64-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_swap_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_swap_b64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_swap_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_swap_b64
     """[ENC_VGLOBAL] Swap an unsigned 64-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_cmpswap_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_cmpswap_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_cmpswap_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_cmpswap_b64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_cmpswap_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_cmpswap_b64
     """[ENC_VGLOBAL] Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the global aperture. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_add_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cmpswap_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_add_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Add two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_add_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_add_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_add_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_add_u64
     """[ENC_VGLOBAL] Add two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_sub_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_sub_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_sub_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_sub_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_sub_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_sub_u64
     """[ENC_VGLOBAL] Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_i64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_sub_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_i64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_smin_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_i64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_smin_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_i64
     """[ENC_VGLOBAL] Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_umin_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_umin_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_u64
     """[ENC_VGLOBAL] Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_i64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umin_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_i64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_smax_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_i64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_i64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_smax_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_i64
     """[ENC_VGLOBAL] Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_smax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_umax_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_umax_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_u64
     """[ENC_VGLOBAL] Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_and_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_umax_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_and_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_and_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_and_b64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_and_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_and_b64
     """[ENC_VGLOBAL] Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_or_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_and_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_or_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_or_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_or_b64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_or_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_or_b64
     """[ENC_VGLOBAL] Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_xor_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_or_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_xor_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_xor_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_xor_b64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_xor_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_xor_b64
     """[ENC_VGLOBAL] Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_inc_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_xor_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_inc_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Increment an unsigned 64-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_inc_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_inc_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_inc_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_inc_u64
     """[ENC_VGLOBAL] Increment an unsigned 64-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_dec_u64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_inc_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_dec_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_dec_x2(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_dec_u64
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_u64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_dec_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u64
     """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_cond_sub_u32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_cond_sub_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value in the data register from a location in the global aperture only if the memory value is greater than or equal to the data register value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_num_f32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_num_f32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_fmin(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_num_f32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_fmin(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_num_f32
     """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_min_f32(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_min_num_f32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmin, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_min_f32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_min_num_f32
     """[ENC_VGLOBAL] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_num_f32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_min_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_num_f32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_fmax(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_num_f32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_num_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_fmax(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_num_f32
     """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_max_f32(vdst, vaddr, vsrc, saddr): # Alias of global_atomic_max_num_f32
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_fmax, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_max_f32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_max_num_f32
     """[ENC_VGLOBAL] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in the global aperture. Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_load_block(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_max_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_load_block(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load a block of data from the global aperture."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_block, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_store_block(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_block, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_store_block(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Store a block of data to the global aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.global_store_block, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_add_f32(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_store_vaddr_vsrc_saddr(instruction=Instructions.global_store_block, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_atomic_add_f32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Add two single-precision float values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_load_tr_b128(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_add_f32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_load_tr_b128(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load a 16x16 matrix of 16-bit data from the global aperture, transpose data between row-major and column-major order, and store the result into a 128-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_load_tr_b64(vdst, vaddr, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_load_tr_b64(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VGLOBAL] Load a 16x16 matrix of 8-bit data from the global aperture, transpose data between row-major and column-major order, and store the result into a 64-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def global_atomic_pk_add_f16(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_load_vdst_vaddr_saddr(instruction=Instructions.global_load_tr_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_atomic_pk_add_f16(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Add a packed 2-component half-precision float value from the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_f16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_pk_add_bf16(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_f16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_pk_add_bf16(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Add a packed 2-component BF16 float value from the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_bf16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def global_atomic_ordered_add_b64(vdst, vaddr, vsrc, saddr): 
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_pk_add_bf16, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_atomic_ordered_add_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Given an (ID, value) pair in memory, increment the value by a given amount if the ID matches an ID provided by the shader."""
-    return rdna4._vmem_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr)
+    return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
 def image_load(vdata, rsrc): 
     """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
     return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load, context=Context.get(), vdata=vdata, rsrc=rsrc)
@@ -11605,141 +11605,141 @@ def image_gather4_c_b_cl(vdata, rsrc, samp):
 def image_gather4h(vdata, rsrc, samp): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 4x1 row vector on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
     return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4h, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def scratch_load_u8(vdst, vaddr, saddr): 
+def scratch_load_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_ubyte(vdst, vaddr, saddr): # Alias of scratch_load_u8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_ubyte(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_u8
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_sbyte(vdst, vaddr, saddr): # Alias of scratch_load_i8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_sbyte(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_i8
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_u16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_u16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_ushort(vdst, vaddr, saddr): # Alias of scratch_load_u16
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_ushort(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_u16
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_i16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ushort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_i16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 16 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_sshort(vdst, vaddr, saddr): # Alias of scratch_load_i16
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_i16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_sshort(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_i16
     """[ENC_VSCRATCH] Load 16 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_b32(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sshort, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_b32(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 32 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_dword(vdst, vaddr, saddr): # Alias of scratch_load_b32
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_dword(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b32
     """[ENC_VSCRATCH] Load 32 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_b64(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dword, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_b64(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 64 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_dwordx2(vdst, vaddr, saddr): # Alias of scratch_load_b64
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_dwordx2(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b64
     """[ENC_VSCRATCH] Load 64 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_b96(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx2, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_b96(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 96 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_dwordx3(vdst, vaddr, saddr): # Alias of scratch_load_b96
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b96, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_dwordx3(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b96
     """[ENC_VSCRATCH] Load 96 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_b128(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx3, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_b128(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 128 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_dwordx4(vdst, vaddr, saddr): # Alias of scratch_load_b128
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_b128, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_dwordx4(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_b128
     """[ENC_VSCRATCH] Load 128 bits of data from the scratch aperture into a vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_store_b8(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_dwordx4, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b8(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 8 bits of data from a vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_byte(vaddr, vsrc, saddr): # Alias of scratch_store_b8
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_byte(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b8
     """[ENC_VSCRATCH] Store 8 bits of data from a vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_b16(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b16(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 16 bits of data from a vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_short(vaddr, vsrc, saddr): # Alias of scratch_store_b16
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_short(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b16
     """[ENC_VSCRATCH] Store 16 bits of data from a vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_b32(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b32(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 32 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_dword(vaddr, vsrc, saddr): # Alias of scratch_store_b32
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b32, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_dword(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b32
     """[ENC_VSCRATCH] Store 32 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_b64(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dword, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b64(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 64 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_dwordx2(vaddr, vsrc, saddr): # Alias of scratch_store_b64
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b64, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_dwordx2(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b64
     """[ENC_VSCRATCH] Store 64 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_b96(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx2, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b96(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 96 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_dwordx3(vaddr, vsrc, saddr): # Alias of scratch_store_b96
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b96, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_dwordx3(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b96
     """[ENC_VSCRATCH] Store 96 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_b128(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx3, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_b128(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 128 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_dwordx4(vaddr, vsrc, saddr): # Alias of scratch_store_b128
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_b128, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_dwordx4(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_b128
     """[ENC_VSCRATCH] Store 128 bits of data from vector input registers into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_load_d16_u8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_dwordx4, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_ubyte_d16(vdst, vaddr, saddr): # Alias of scratch_load_d16_u8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_ubyte_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_u8
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_d16_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_sbyte_d16(vdst, vaddr, saddr): # Alias of scratch_load_d16_i8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_sbyte_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_i8
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_d16_b16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_b16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_short_d16(vdst, vaddr, saddr): # Alias of scratch_load_d16_b16
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_short_d16(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_b16
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the low 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_d16_hi_u8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_hi_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_ubyte_d16_hi(vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_u8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_ubyte_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_u8
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_d16_hi_i8(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_ubyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_hi_i8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_sbyte_d16_hi(vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_i8
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_i8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_sbyte_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_i8
     """[ENC_VSCRATCH] Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_d16_hi_b16(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_sbyte_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_d16_hi_b16(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_load_short_d16_hi(vdst, vaddr, saddr): # Alias of scratch_load_d16_hi_b16
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_d16_hi_b16, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_short_d16_hi(vdst, vaddr, saddr, offset = None, th = None, scope = None): # Alias of scratch_load_d16_hi_b16
     """[ENC_VSCRATCH] Load 16 bits of unsigned data from the scratch aperture and store the result into the high 16 bits of a 32-bit vector register."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_store_d16_hi_b8(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_short_d16_hi, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_d16_hi_b8(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_byte_d16_hi(vaddr, vsrc, saddr): # Alias of scratch_store_d16_hi_b8
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b8, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_byte_d16_hi(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_d16_hi_b8
     """[ENC_VSCRATCH] Store 8 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_d16_hi_b16(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_byte_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_d16_hi_b16(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_store_short_d16_hi(vaddr, vsrc, saddr): # Alias of scratch_store_d16_hi_b16
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_d16_hi_b16, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_short_d16_hi(vaddr, vsrc, saddr, offset = None, th = None, scope = None): # Alias of scratch_store_d16_hi_b16
     """[ENC_VSCRATCH] Store 16 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
-def scratch_load_block(vdst, vaddr, saddr): 
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_short_d16_hi, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_load_block(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load a block of data from the scratch aperture."""
-    return rdna4._vmem_vdst_vaddr_saddr(instruction=Instructions.scratch_load_block, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr)
-def scratch_store_block(vaddr, vsrc, saddr): 
+    return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_block, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
+def scratch_store_block(vaddr, vsrc, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Store a block of data to the scratch aperture."""
-    return rdna4._vmem_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_block, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr)
+    return rdna4._vmem_vscratch_store_vaddr_vsrc_saddr(instruction=Instructions.scratch_store_block, context=Context.get(), vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
