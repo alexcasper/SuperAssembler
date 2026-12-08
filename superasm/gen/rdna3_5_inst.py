@@ -516,6 +516,8 @@ class Instructions(StrEnum):
     buffer_load_format_d16_hi_x = "buffer_load_format_d16_hi_x" #ENC_MUBUF
     buffer_store_d16_hi_format_x = "buffer_store_d16_hi_format_x" #ENC_MUBUF
     buffer_store_format_d16_hi_x = "buffer_store_format_d16_hi_x" #ENC_MUBUF
+    buffer_gl0_inv = "buffer_gl0_inv" #ENC_MUBUF
+    buffer_gl1_inv = "buffer_gl1_inv" #ENC_MUBUF
     buffer_atomic_swap_b32 = "buffer_atomic_swap_b32" #ENC_MUBUF
     buffer_atomic_swap = "buffer_atomic_swap" #ENC_MUBUF
     buffer_atomic_cmpswap_b32 = "buffer_atomic_cmpswap_b32" #ENC_MUBUF

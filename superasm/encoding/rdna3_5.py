@@ -667,7 +667,18 @@ for _n in (1, 2, 3, 4):
 del _n
 
 
+# buffer_gl0_inv / buffer_gl1_inv: MUBUF cache control with no operands and no
+# modifiers (llvm-mc rejects glc on them). Per the ISA (16-MUBUF ops 43/44):
+# GL0_INV writes back and invalidates the shader L0, and GL1_INV invalidates
+# GL1 only. Each "returns ACK to shader". The instruction entries do not say
+# which wait counter tracks that ACK, so none is asserted here.
+def _mubuf_cache_inv(instruction: str, context: Function) -> None:
+    context.add_inst(instruction)
+
+
 def MUBUF(instruction: str):
+    if instruction in ("buffer_gl0_inv", "buffer_gl1_inv"):
+        return _mubuf_cache_inv, instruction
     for kind in ("load", "store"):
         if instruction.startswith(f"buffer_{kind}_"):
             return globals()[f"_mubuf_{kind}_x{_mubuf_dwords(instruction)}"], instruction

@@ -577,5 +577,16 @@ def test_mubuf_rejects_invalid():
         _emit(lambda I: I.buffer_store_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, tfe=1))
 
 
+# buffer_gl0_inv / buffer_gl1_inv (ISA 16-MUBUF ops 43/44): no operands.
+def test_buffer_gl_inv():
+    def body(I):
+        I.buffer_gl0_inv()
+        I.buffer_gl1_inv()
+    _check(body, ["buffer_gl0_inv", "buffer_gl1_inv"])
+    enc = _encodings(_emit(body))
+    assert enc["buffer_gl0_inv"] == "[0x00,0x00,0xac,0xe0,0x00,0x00,0x00,0x00]", enc
+    assert enc["buffer_gl1_inv"] == "[0x00,0x00,0xb0,0xe0,0x00,0x00,0x00,0x00]", enc
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

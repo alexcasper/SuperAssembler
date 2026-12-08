@@ -1552,6 +1552,12 @@ class RDNA3_5:
     def buffer_store_format_d16_hi_x(self, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off, srsrc: Sequence[SReg], soffset: SReg | int, offen: int | None = None, idxen: int | None = None, offset: int | None = None, glc: int | None = None, slc: int | None = None, dlc: int | None = None): # Alias of buffer_store_d16_hi_format_x
         """[ENC_MUBUF] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
         return rdna3_5._mubuf_store_x1(instruction=Instructions.buffer_store_format_d16_hi_x, context=self._function, vdata=vdata, vaddr=vaddr, srsrc=srsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, glc=glc, slc=slc, dlc=dlc)
+    def buffer_gl0_inv(self): 
+        """[ENC_MUBUF] Write back and invalidate the shader L0. Returns ACK to shader."""
+        return rdna3_5._mubuf_cache_inv(instruction=Instructions.buffer_gl0_inv, context=self._function)
+    def buffer_gl1_inv(self): 
+        """[ENC_MUBUF] Invalidate the GL1 cache only. Returns ACK to shader."""
+        return rdna3_5._mubuf_cache_inv(instruction=Instructions.buffer_gl1_inv, context=self._function)
     def buffer_atomic_swap_b32(self, vdata: VReg | AccReg, vaddr: VReg | Sequence[VReg] | Off, srsrc: Sequence[SReg] | Sequence[TtmpReg], soffset: SReg | FlatScratchHi | FlatScratchLo | FlatScratch | XNackMaskHi | XNackMaskLo | XNackMask | VccHi | VccLo | VccZ | Vcc | TtmpReg | M0 | ExecHi | ExecLo | ExecZ | Exec | Scc | IConstLit | IConstEnum | FConst | IVal = 0, idxen: int | None = None, offen: int | None = None, offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
         """[ENC_MUBUF] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the GLC bit is set."""
         return cdna3.MUBUF_atomic_x1(instruction=Instructions.buffer_atomic_swap_b32, context=self._function, vdata=vdata, vaddr=vaddr, srsrc=srsrc, soffset=soffset, idxen=idxen, offen=offen, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
@@ -8418,6 +8424,12 @@ def buffer_store_d16_hi_format_x(vdata: VReg | Sequence[VReg], vaddr: VReg | Seq
 def buffer_store_format_d16_hi_x(vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off, srsrc: Sequence[SReg], soffset: SReg | int, offen: int | None = None, idxen: int | None = None, offset: int | None = None, glc: int | None = None, slc: int | None = None, dlc: int | None = None): # Alias of buffer_store_d16_hi_format_x
     """[ENC_MUBUF] Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface. The instruction specifies the data format of the surface, overriding the resource descriptor."""
     return rdna3_5._mubuf_store_x1(instruction=Instructions.buffer_store_format_d16_hi_x, context=Context.get(), vdata=vdata, vaddr=vaddr, srsrc=srsrc, soffset=soffset, offen=offen, idxen=idxen, offset=offset, glc=glc, slc=slc, dlc=dlc)
+def buffer_gl0_inv(): 
+    """[ENC_MUBUF] Write back and invalidate the shader L0. Returns ACK to shader."""
+    return rdna3_5._mubuf_cache_inv(instruction=Instructions.buffer_gl0_inv, context=Context.get())
+def buffer_gl1_inv(): 
+    """[ENC_MUBUF] Invalidate the GL1 cache only. Returns ACK to shader."""
+    return rdna3_5._mubuf_cache_inv(instruction=Instructions.buffer_gl1_inv, context=Context.get())
 def buffer_atomic_swap_b32(vdata: VReg | AccReg, vaddr: VReg | Sequence[VReg] | Off, srsrc: Sequence[SReg] | Sequence[TtmpReg], soffset: SReg | FlatScratchHi | FlatScratchLo | FlatScratch | XNackMaskHi | XNackMaskLo | XNackMask | VccHi | VccLo | VccZ | Vcc | TtmpReg | M0 | ExecHi | ExecLo | ExecZ | Exec | Scc | IConstLit | IConstEnum | FConst | IVal = 0, idxen: int | None = None, offen: int | None = None, offset12: int | None = None, sc0: int | None = None, nt: int | None = None, sc1: int | None = None): 
     """[ENC_MUBUF] Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the GLC bit is set."""
     return cdna3.MUBUF_atomic_x1(instruction=Instructions.buffer_atomic_swap_b32, context=Context.get(), vdata=vdata, vaddr=vaddr, srsrc=srsrc, soffset=soffset, idxen=idxen, offen=offen, offset12=offset12, sc0=sc0, nt=nt, sc1=sc1)
