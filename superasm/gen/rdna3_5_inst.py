@@ -461,6 +461,8 @@ class Instructions(StrEnum):
     image_atomic_dec = "image_atomic_dec" #MIMG_NSA1
     image_get_resinfo = "image_get_resinfo" #MIMG_NSA1
     image_msaa_load = "image_msaa_load" #MIMG_NSA1
+    image_bvh_intersect_ray = "image_bvh_intersect_ray" #MIMG_NSA1
+    image_bvh64_intersect_ray = "image_bvh64_intersect_ray" #MIMG_NSA1
     image_sample = "image_sample" #MIMG_NSA1
     image_sample_d = "image_sample_d" #MIMG_NSA1
     image_sample_l = "image_sample_l" #MIMG_NSA1

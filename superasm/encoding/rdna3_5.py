@@ -276,6 +276,27 @@ def _mimg_sample(instruction: str, context: Function, vdata: VReg | Sequence[VRe
     return vdata
 
 
+# M4 ray tracing: image_bvh_intersect_ray / image_bvh64_intersect_ray. Per
+# RDNA3.5 ISA 10.9 (Table 53 and its restrictions): data is 4 VGPRs; the
+# T# is 4 SGPRs (R128=1); DMASK=0xf, UNRM=1, DIM=0, D16/LWE/TFE=0 are all
+# fixed, so llvm-mc sets them implicitly and the facade exposes none.
+# Address VGPRs: BVH 11 (8 with a16), BVH64 12 (9 with a16), either as one
+# contiguous tuple or as NSA groups such as [node, extent, origin[3],
+# dir[3], inv_dir[3]]. llvm-mc also rejects glc/slc/dlc here.
+def _mimg_bvh(instruction: str, context: Function, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]],
+              srsrc: Sequence[SReg], a16: int | None = None):
+    want = (12 if "bvh64" in instruction else 11) - (3 if a16 else 0)
+    got = sum(len(x) if isinstance(x, (list, tuple)) else 1 for x in vaddr)
+    assert got == want, f"{instruction}: {want} address VGPRs (ISA Table 53), got {got}"
+    assert isinstance(vdata, (list, tuple)) and len(vdata) == 4, "BVH returns 4 VGPRs"
+    assert isinstance(srsrc, (list, tuple)) and len(srsrc) == 4, "BVH T# is 4 SGPRs (R128=1)"
+    flat = [r for x in vaddr for r in (x if isinstance(x, (list, tuple)) else [x])]
+    contiguous = all(flat[k + 1].index == flat[k].index + 1 for k in range(len(flat) - 1))
+    addr = to_opr(flat) if contiguous else _mimg_vaddr(vaddr)
+    context.add_inst(instruction, to_opr(vdata), addr, to_opr(srsrc), Mod("a16") if a16 else None)
+    return vdata
+
+
 _MIMG_LOADS = ("image_load", "image_load_mip", "image_load_pck", "image_load_pck_sgn", "image_load_mip_pck",
                "image_load_mip_pck_sgn", "image_msaa_load", "image_get_resinfo")
 _MIMG_STORES = ("image_store", "image_store_mip", "image_store_pck", "image_store_mip_pck")
@@ -290,6 +311,8 @@ def ENC_MIMG(instruction: str):
         return _mimg_atomic, instruction
     if instruction.startswith(("image_sample", "image_gather4")) or instruction == "image_get_lod":
         return _mimg_sample, instruction
+    if instruction in ("image_bvh_intersect_ray", "image_bvh64_intersect_ray"):
+        return _mimg_bvh, instruction
     return _not_impl(instruction)
 
 

@@ -820,5 +820,34 @@ def test_mimg_m3_rejects_invalid():
         _emit(lambda I: I.image_sample(VReg(0), _vr(4, 2), _SR8, _SR8, 0x1, "2D"))
 
 
+# MIMG M4 ray tracing (ISA 10.9, Table 53).
+def test_mimg_m4_bvh():
+    S4 = [SReg(12 + i) for i in range(4)]
+
+    def body(I):
+        I.image_bvh_intersect_ray(_vr(0, 4), _vr(4, 11), S4)
+        I.image_bvh_intersect_ray(_vr(0, 4), _vr(4, 8), S4, a16=1)
+        I.image_bvh_intersect_ray(_vr(0, 4), [VReg(4), VReg(5), _vr(6, 3), _vr(20, 3), _vr(30, 3)], S4)
+        I.image_bvh64_intersect_ray(_vr(0, 4), _vr(4, 12), S4)
+        I.image_bvh64_intersect_ray(_vr(0, 4), [_vr(4, 2), VReg(6), _vr(7, 3), _vr(20, 3)], S4, a16=1)
+    _check(body, [
+        "image_bvh_intersect_ray v[0:3], v[4:14], s[12:15]",
+        "image_bvh_intersect_ray v[0:3], v[4:11], s[12:15] a16",
+        "image_bvh_intersect_ray v[0:3], [v4, v5, v[6:8], v[20:22], v[30:32]], s[12:15]",
+        "image_bvh64_intersect_ray v[0:3], v[4:15], s[12:15]",
+        "image_bvh64_intersect_ray v[0:3], [v[4:5], v6, v[7:9], v[20:22]], s[12:15] a16",
+    ])
+
+
+def test_mimg_m4_rejects_invalid():
+    S4 = [SReg(12 + i) for i in range(4)]
+    with pytest.raises(AssertionError):  # a16 needs 8, not 11
+        _emit(lambda I: I.image_bvh_intersect_ray(_vr(0, 4), _vr(4, 11), S4, a16=1))
+    with pytest.raises(AssertionError):  # 8-SGPR T# not supported (R128=1)
+        _emit(lambda I: I.image_bvh_intersect_ray(_vr(0, 4), _vr(4, 11), _SR8))
+    with pytest.raises(TypeError):  # no tfe/d16/cache bits on BVH
+        _emit(lambda I: I.image_bvh_intersect_ray(_vr(0, 4), _vr(4, 11), S4, tfe=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
