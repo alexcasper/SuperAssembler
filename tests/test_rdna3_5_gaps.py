@@ -304,11 +304,11 @@ def test_e1_mubuf_widths():
     srd = [SReg(i) for i in range(4)]
 
     def body(I):
-        I.buffer_load_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset12=16)
+        I.buffer_load_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset=16)
         I.buffer_load_b96(vr(0, 3), VReg(8), srd, SReg(5), offen=1)
         I.buffer_load_b64(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
         I.buffer_load_b32(VReg(0), VReg(8), srd, SReg(5), offen=1)
-        I.buffer_store_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset12=32)
+        I.buffer_store_b128(vr(0, 4), VReg(8), srd, SReg(5), offen=1, offset=32)
         I.buffer_store_b64(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
         I.buffer_load_format_xyzw(vr(0, 4), VReg(8), srd, SReg(5), offen=1)
         I.buffer_load_d16_format_xyzw(vr(0, 2), VReg(8), srd, SReg(5), offen=1)
@@ -519,6 +519,62 @@ def test_ldsdir_rejects_out_of_range():
         _emit(lambda I: I.lds_param_load(VReg(1), 0, "q"))
     with pytest.raises(AssertionError):
         _emit(lambda I: I.lds_direct_load(VReg(1), wait_vdst=16))
+
+
+# Typed gfx11 MUBUF load/store signatures (ISA 15 MUBUF): offen/idxen/offset/glc/slc/dlc/tfe.
+def test_mubuf_typed_signature():
+    vr = lambda a, n: [VReg(a + i) for i in range(n)]
+    srd = [SReg(i) for i in range(4)]
+
+    def body(I):
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, offset=4095)
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), idxen=1)
+        I.buffer_load_b32(VReg(0), vr(2, 2), srd, SReg(4), idxen=1, offen=1)
+        I.buffer_load_b32(VReg(0), OFF, srd, SReg(4), offset=16)
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, glc=1, slc=1, dlc=1)
+        I.buffer_load_b32(vr(0, 2), VReg(1), srd, SReg(4), offen=1, tfe=1)
+        I.buffer_load_b128(vr(4, 5), VReg(1), srd, 0, offen=1, tfe=1)
+        I.buffer_store_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, offset=8, glc=1, slc=1, dlc=1)
+        I.buffer_store_b128(vr(4, 4), VReg(1), srd, 0, offen=1, dlc=1)
+    _check(body, [
+        "buffer_load_b32 v0, v1, s[0:3], s4 offen offset:4095",
+        "buffer_load_b32 v0, v1, s[0:3], s4 idxen",
+        "buffer_load_b32 v0, v[2:3], s[0:3], s4 idxen offen",
+        "buffer_load_b32 v0, off, s[0:3], s4 offset:16",
+        "buffer_load_b32 v0, v1, s[0:3], s4 offen glc slc dlc",
+        "buffer_load_b32 v[0:1], v1, s[0:3], s4 offen tfe",
+        "buffer_load_b128 v[4:8], v1, s[0:3], 0x0 offen tfe",
+        "buffer_store_b32 v0, v1, s[0:3], s4 offen offset:8 glc slc dlc",
+        "buffer_store_b128 v[4:7], v1, s[0:3], 0x0 offen dlc",
+    ])
+
+
+def test_mubuf_cache_bits_match_isa():
+    # GLC[14], DLC[13], SLC[12], OFFSET[11:0] (ISA 15 MUBUF)
+    srd = [SReg(i) for i in range(4)]
+    enc = _encodings(_emit(lambda I: (
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, offset=4095, glc=1),
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, slc=1),
+        I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, dlc=1))))
+    lo = {k: (lambda b: b[0] | b[1] << 8)([int(x, 16) for x in e.strip("[]").split(",")]) for k, e in enc.items()}
+    g = next(v for k, v in lo.items() if "glc" in k)
+    assert g & 0xFFF == 4095 and (g >> 14) & 1 == 1, hex(g)
+    assert (next(v for k, v in lo.items() if " slc" in k) >> 12) & 1 == 1
+    assert (next(v for k, v in lo.items() if " dlc" in k) >> 13) & 1 == 1
+
+
+def test_mubuf_rejects_invalid():
+    srd = [SReg(i) for i in range(4)]
+    with pytest.raises(AssertionError):  # llvm-mc silently truncates 4096 -> 0
+        _emit(lambda I: I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, offset=4096))
+    with pytest.raises(AssertionError):  # tfe needs N+1 destination VGPRs
+        _emit(lambda I: I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, tfe=1))
+    with pytest.raises(AssertionError):  # VGPR vaddr needs offen/idxen
+        _emit(lambda I: I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4)))
+    with pytest.raises(TypeError):  # gfx940 names are gone
+        _emit(lambda I: I.buffer_load_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, sc0=1))
+    with pytest.raises(TypeError):  # no tfe on stores (llvm-mc rejects)
+        _emit(lambda I: I.buffer_store_b32(VReg(0), VReg(1), srd, SReg(4), offen=1, tfe=1))
 
 
 if __name__ == "__main__":

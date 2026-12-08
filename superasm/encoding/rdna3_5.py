@@ -585,13 +585,19 @@ VOPC = _tolerant(cdna3.VOPC)
 MUBUF_CDNA3 = _tolerant(cdna3.MUBUF)
 
 
-# gfx11 MUBUF loads/stores: pick the data width from the gfx11 mnemonic.
-# The CDNA3 selector keys on gfx9 names (dwordx2/x3/x4), so gfx11
-# buffer_{load,store}_b64/_b96/_b128 fell through to the 1-VGPR encoder.
-# That is rec's escape E1: an 8x buffer_load_b128 in the g64 dot4 fragment.
-# gfx11 d16 formats pack two 16-bit components per VGPR, so
-# d16_format_xyzw is 2 VGPRs, not 4. The CDNA3 suffix match would get this
-# wrong for the gfx11 names.
+# Typed, modifier-aware gfx11 MUBUF load/store signatures (approved by alex,
+# 2026-12-07). The CDNA3 encoders expose gfx940 options (sc0/nt/sc1/lds),
+# which gfx11 llvm-mc rejects, and have no glc/slc/dlc. This signature
+# follows RDNA3.5 ISA 15 (MUBUF):
+#   OFFSET[11:0] unsigned byte offset (0-4095), SLC[12], DLC[13], GLC[14],
+#   TFE[53], OFFEN[54], IDXEN[55]. GLC means globally coherent (bypass L0).
+#   SLC and DLC together select the L2 policy; DLC=1 means device coherent.
+# - vaddr: one VGPR (offen or idxen), a VGPR pair (idxen+offen: index first,
+#   then offset), or OFF.
+# - offset is range-checked here. llvm-mc 20 accepts offset:4096 but encodes
+#   offset 0, a silent truncation, so the facade asserts 0 <= offset <= 4095.
+# - tfe (loads only; llvm-mc rejects it on stores) adds one status VGPR, so
+#   the destination is N+1 registers.
 _MUBUF_FMT_DWORDS = {"x": 1, "xy": 2, "xyz": 3, "xyzw": 4}
 _MUBUF_D16_FMT_DWORDS = {"x": 1, "xy": 1, "xyz": 2, "xyzw": 2}
 _MUBUF_B_DWORDS = {"b64": 2, "b96": 3, "b128": 4}
@@ -606,11 +612,65 @@ def _mubuf_dwords(instruction: str) -> int:
     return _MUBUF_B_DWORDS.get(tail, 1)
 
 
+def _mubuf_mods(offen, idxen, offset, glc, slc, dlc, tfe):
+    if offset is not None:
+        assert 0 <= offset <= 4095, "MUBUF offset is 12-bit unsigned (0-4095); llvm-mc silently truncates larger values"
+    # llvm-mc 20 modifier order: idxen, offen, offset, glc, slc, dlc, tfe
+    out = [Mod("idxen") if idxen else None, Mod("offen") if offen else None,
+           Mod(f"offset:{offset}") if offset else None,
+           Mod("glc") if glc else None, Mod("slc") if slc else None, Mod("dlc") if dlc else None,
+           Mod("tfe") if tfe else None]
+    return out
+
+
+def _mubuf_check_vaddr(vaddr, offen, idxen):
+    if isinstance(vaddr, Off):
+        assert not (offen or idxen), "vaddr=OFF cannot be combined with offen/idxen"
+        return vaddr
+    n = len(vaddr) if isinstance(vaddr, (list, tuple)) else 1
+    assert n == (2 if (offen and idxen) else 1), "vaddr: 2 VGPRs for idxen+offen, else 1"
+    assert offen or idxen, "a VGPR vaddr needs offen and/or idxen (or pass OFF)"
+    return to_opr(vaddr)
+
+
+def _mubuf_data(vdata, n):
+    if n == 1 and isinstance(vdata, VReg):
+        return vdata
+    assert isinstance(vdata, (list, tuple)) and len(vdata) == n, f"data must be {n} VGPR(s)"
+    return to_opr(vdata)
+
+
+def _make_mubuf(kind: str, n: int):
+    if kind == "load":
+        def impl(instruction: str, context: Function, vdst: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off,
+                 srsrc: Sequence[SReg], soffset: SReg | int, offen: int | None = None, idxen: int | None = None,
+                 offset: int | None = None, glc: int | None = None, slc: int | None = None, dlc: int | None = None,
+                 tfe: int | None = None):
+            context.add_inst(instruction, _mubuf_data(vdst, n + (1 if tfe else 0)), _mubuf_check_vaddr(vaddr, offen, idxen),
+                             to_opr(srsrc), to_opr(soffset), *_mubuf_mods(offen, idxen, offset, glc, slc, dlc, tfe))
+            return vdst
+    else:
+        def impl(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off,
+                 srsrc: Sequence[SReg], soffset: SReg | int, offen: int | None = None, idxen: int | None = None,
+                 offset: int | None = None, glc: int | None = None, slc: int | None = None, dlc: int | None = None):
+            context.add_inst(instruction, _mubuf_data(vdata, n), _mubuf_check_vaddr(vaddr, offen, idxen),
+                             to_opr(srsrc), to_opr(soffset), *_mubuf_mods(offen, idxen, offset, glc, slc, dlc, None))
+    name = f"_mubuf_{kind}_x{n}"
+    impl.__name__ = impl.__qualname__ = name
+    globals()[name] = impl
+    return impl
+
+
+for _n in (1, 2, 3, 4):
+    _make_mubuf("load", _n)
+    _make_mubuf("store", _n)
+del _n
+
+
 def MUBUF(instruction: str):
     for kind in ("load", "store"):
         if instruction.startswith(f"buffer_{kind}_"):
-            n = _mubuf_dwords(instruction)
-            return getattr(cdna3, f"MUBUF_{kind}_x{n}"), instruction
+            return globals()[f"_mubuf_{kind}_x{_mubuf_dwords(instruction)}"], instruction
     return MUBUF_CDNA3(instruction)
 MTBUF = _tolerant(cdna3.MTBUF)
 
