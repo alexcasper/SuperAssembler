@@ -714,7 +714,54 @@ def MUBUF(instruction: str):
         if instruction.startswith(f"buffer_{kind}_"):
             return globals()[f"_mubuf_{kind}_x{_mubuf_dwords(instruction)}"], instruction
     return MUBUF_CDNA3(instruction)
-MTBUF = _tolerant(cdna3.MTBUF)
+MTBUF_CDNA3 = _tolerant(cdna3.MTBUF)
+
+
+# Typed gfx11 MTBUF (tbuffer_*) signatures: the MUBUF fields plus
+# FORMAT[25:19], a 7-bit unified buffer format from the ISA "Buffer Image
+# format" table (RDNA3.5 ISA 15 MTBUF). It is taken as the raw field value
+# 0-127 and emitted as format:N. llvm-mc rejects 128. When omitted, llvm-mc
+# encodes its default (1). The CDNA3 encoders used gfx9 dfmt/nfmt and gfx940
+# cache options. No tfe: the ISA has a TFE bit, but llvm-mc 20 rejects tfe on
+# every gfx11 tbuffer form, so it cannot be assembled.
+def _mtbuf_format(fmt):
+    if fmt is None:
+        return None
+    assert isinstance(fmt, int) and 0 <= fmt <= 127, "MTBUF format is the 7-bit FORMAT field (0-127)"
+    return Mod(f"format:{fmt}")
+
+
+def _make_mtbuf(kind: str, n: int):
+    if kind == "load":
+        def impl(instruction: str, context: Function, vdst: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off,
+                 srsrc: Sequence[SReg], soffset: SReg | int, format: int | None = None, offen: int | None = None,
+                 idxen: int | None = None, offset: int | None = None, glc: int | None = None, slc: int | None = None,
+                 dlc: int | None = None):
+            context.add_inst(instruction, _mubuf_data(vdst, n), _mubuf_check_vaddr(vaddr, offen, idxen), to_opr(srsrc),
+                             to_opr(soffset), _mtbuf_format(format), *_mubuf_mods(offen, idxen, offset, glc, slc, dlc, None))
+            return vdst
+    else:
+        def impl(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg] | Off,
+                 srsrc: Sequence[SReg], soffset: SReg | int, format: int | None = None, offen: int | None = None,
+                 idxen: int | None = None, offset: int | None = None, glc: int | None = None, slc: int | None = None,
+                 dlc: int | None = None):
+            context.add_inst(instruction, _mubuf_data(vdata, n), _mubuf_check_vaddr(vaddr, offen, idxen), to_opr(srsrc),
+                             to_opr(soffset), _mtbuf_format(format), *_mubuf_mods(offen, idxen, offset, glc, slc, dlc, None))
+    impl.__name__ = impl.__qualname__ = f"_mtbuf_{kind}_x{n}"
+    globals()[impl.__name__] = impl
+
+
+for _n in (1, 2, 3, 4):
+    _make_mtbuf("load", _n)
+    _make_mtbuf("store", _n)
+del _n
+
+
+def MTBUF(instruction: str):
+    for kind in ("load", "store"):
+        if instruction.startswith(f"tbuffer_{kind}_"):
+            return globals()[f"_mtbuf_{kind}_x{_mubuf_dwords(instruction)}"], instruction
+    return MTBUF_CDNA3(instruction)
 
 
 def VOP1_VOP_DPP16(instruction: str) -> tuple[FunctionType | None, str]:

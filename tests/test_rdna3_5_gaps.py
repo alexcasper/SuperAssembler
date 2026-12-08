@@ -624,5 +624,44 @@ def test_mubuf_atomics_reject_wrong_width_and_tfe():
         _emit(lambda I: I.buffer_atomic_add_u32(VReg(0), VReg(1), srd, SReg(4), offen=1, tfe=1))
 
 
+# Typed gfx11 MTBUF (tbuffer_*): MUBUF fields + FORMAT[25:19] (ISA 15 MTBUF).
+def test_mtbuf_typed_signature():
+    vr = lambda a, n: [VReg(a + i) for i in range(n)]
+    srd = [SReg(i) for i in range(4)]
+
+    def body(I):
+        I.tbuffer_load_format_x(VReg(0), VReg(1), srd, SReg(4), format=22, offen=1)
+        I.tbuffer_load_format_xyzw(vr(0, 4), VReg(1), srd, SReg(4), format=77, offen=1, offset=4, glc=1, slc=1, dlc=1)
+        I.tbuffer_load_d16_format_xyzw(vr(0, 2), VReg(1), srd, SReg(4), format=22, offen=1)
+        I.tbuffer_load_d16_format_x(VReg(0), vr(2, 2), srd, SReg(4), format=1, idxen=1, offen=1)
+        I.tbuffer_store_format_xy(vr(0, 2), VReg(1), srd, SReg(4), format=22, offen=1)
+        I.tbuffer_store_d16_format_xyz(vr(0, 2), OFF, srd, SReg(4), format=22, offset=16)
+        I.tbuffer_load_format_x(VReg(0), VReg(1), srd, SReg(4), offen=1)
+    _check(body, [
+        "tbuffer_load_format_x v0, v1, s[0:3], s4 format:22 offen",
+        "tbuffer_load_format_xyzw v[0:3], v1, s[0:3], s4 format:77 offen offset:4 glc slc dlc",
+        "tbuffer_load_d16_format_xyzw v[0:1], v1, s[0:3], s4 format:22 offen",
+        "tbuffer_load_d16_format_x v0, v[2:3], s[0:3], s4 format:1 idxen offen",
+        "tbuffer_store_format_xy v[0:1], v1, s[0:3], s4 format:22 offen",
+        "tbuffer_store_d16_format_xyz v[0:1], off, s[0:3], s4 format:22 offset:16",
+        "tbuffer_load_format_x v0, v1, s[0:3], s4 offen",
+    ])
+
+
+def test_mtbuf_format_field_matches_isa():
+    srd = [SReg(i) for i in range(4)]
+    enc = _encodings(_emit(lambda I: I.tbuffer_load_format_x(VReg(0), VReg(1), srd, SReg(4), format=77, offen=1)))
+    b = [int(x, 16) for x in next(iter(enc.values())).strip("[]").split(",")]
+    assert ((b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24) >> 19) & 0x7F == 77, b
+
+
+def test_mtbuf_rejects_invalid():
+    srd = [SReg(i) for i in range(4)]
+    with pytest.raises(AssertionError):
+        _emit(lambda I: I.tbuffer_load_format_x(VReg(0), VReg(1), srd, SReg(4), format=128, offen=1))
+    with pytest.raises(TypeError):  # llvm-mc 20 cannot assemble tfe on gfx11 tbuffer
+        _emit(lambda I: I.tbuffer_load_format_x([VReg(0), VReg(1)], VReg(1), srd, SReg(4), format=22, offen=1, tfe=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
