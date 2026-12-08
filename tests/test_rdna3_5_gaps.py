@@ -663,5 +663,83 @@ def test_mtbuf_rejects_invalid():
         _emit(lambda I: I.tbuffer_load_format_x([VReg(0), VReg(1)], VReg(1), srd, SReg(4), format=22, offen=1, tfe=1))
 
 
+# MIMG M1 (no sampler): ISA 10 Table 48 / 15 MIMG. One pin per instruction.
+_SR8 = [SReg(8 + i) for i in range(8)]
+_SR12 = [SReg(12 + i) for i in range(8)]
+
+
+def _vr(a, n):
+    return [VReg(a + i) for i in range(n)]
+
+
+_M1_CASES = {
+    "image_load": (lambda I: I.image_load(_vr(5, 2), VReg(1), _SR8, 0x3, "1D"),
+                   "image_load v[5:6], v1, s[8:15] dmask:0x3 dim:SQ_RSRC_IMG_1D"),
+    "image_load_mip": (lambda I: I.image_load_mip(_vr(5, 4), _vr(1, 3), _SR8, 0xF, "2D", glc=1, slc=1, dlc=1),
+                       "image_load_mip v[5:8], v[1:3], s[8:15] dmask:0xf dim:SQ_RSRC_IMG_2D glc slc dlc"),
+    "image_load_pck": (lambda I: I.image_load_pck(_vr(5, 2), VReg(1), _SR8, 0x3, 0),
+                       "image_load_pck v[5:6], v1, s[8:15] dmask:0x3 dim:SQ_RSRC_IMG_1D"),
+    "image_load_pck_sgn": (lambda I: I.image_load_pck_sgn(VReg(5), _vr(1, 2), _SR8, 0x1, "2D"),
+                           "image_load_pck_sgn v5, v[1:2], s[8:15] dmask:0x1 dim:SQ_RSRC_IMG_2D"),
+    "image_load_mip_pck": (lambda I: I.image_load_mip_pck(_vr(5, 3), _vr(1, 3), _SR8, 0x7, "1D_ARRAY"),
+                           "image_load_mip_pck v[5:7], v[1:3], s[8:15] dmask:0x7 dim:SQ_RSRC_IMG_1D_ARRAY"),
+    "image_load_mip_pck_sgn": (lambda I: I.image_load_mip_pck_sgn(VReg(5), _vr(1, 2), _SR8, 0x8, "1D"),
+                               "image_load_mip_pck_sgn v5, v[1:2], s[8:15] dmask:0x8 dim:SQ_RSRC_IMG_1D"),
+    "image_msaa_load": (lambda I: I.image_msaa_load(_vr(5, 2), _vr(1, 3), _SR8, 0x1, "2D_MSAA", d16=1),
+                        "image_msaa_load v[5:6], v[1:3], s[8:15] dmask:0x1 dim:SQ_RSRC_IMG_2D_MSAA d16"),
+    "image_get_resinfo": (lambda I: I.image_get_resinfo(_vr(5, 4), VReg(1), _SR8, 0xF, "CUBE"),
+                          "image_get_resinfo v[5:8], v1, s[8:15] dmask:0xf dim:SQ_RSRC_IMG_CUBE"),
+    "image_store": (lambda I: I.image_store(_vr(1, 2), VReg(2), _SR12, 0x3, "1D", a16=1),
+                    "image_store v[1:2], v2, s[12:19] dmask:0x3 dim:SQ_RSRC_IMG_1D unorm a16"),
+    "image_store_mip": (lambda I: I.image_store_mip(_vr(0, 2), _vr(2, 3), _SR12, 0xF, "2D", d16=1),
+                        "image_store_mip v[0:1], v[2:4], s[12:19] dmask:0xf dim:SQ_RSRC_IMG_2D unorm d16"),
+    "image_store_pck": (lambda I: I.image_store_pck(VReg(1), VReg(2), _SR12, 0x1, "1D"),
+                        "image_store_pck v1, v2, s[12:19] dmask:0x1 dim:SQ_RSRC_IMG_1D unorm"),
+    "image_store_mip_pck": (lambda I: I.image_store_mip_pck(_vr(0, 4), [VReg(4), VReg(9), VReg(6), VReg(11)], _SR12, 0xF, "2D_ARRAY"),
+                            "image_store_mip_pck v[0:3], [v4, v9, v6, v11], s[12:19] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY unorm"),
+}
+
+
+@pytest.mark.parametrize("op", sorted(_M1_CASES))
+def test_mimg_m1(op):
+    body, expect = _M1_CASES[op]
+    _check(body, [expect])
+
+
+def test_mimg_m1_tfe_and_nsa():
+    def body(I):
+        I.image_load(_vr(5, 5), _vr(1, 2), _SR8, 0xF, "2D", tfe=1)
+        I.image_load(_vr(5, 2), [VReg(1), VReg(3)], _SR8, 0x3, "2D")
+    _check(body, ["image_load v[5:9], v[1:2], s[8:15] dmask:0xf dim:SQ_RSRC_IMG_2D tfe",
+                  "image_load v[5:6], [v1, v3], s[8:15] dmask:0x3 dim:SQ_RSRC_IMG_2D"])
+
+
+def test_mimg_fields_match_isa():
+    # DIM[4:2], UNRM[7], DMASK[11:8] (ISA 15 MIMG)
+    enc = _encodings(_emit(lambda I: I.image_store(_vr(0, 3), _vr(4, 3), _SR12, 0xB, "2D_ARRAY")))
+    b = [int(x, 16) for x in next(iter(enc.values())).strip("[]").split(",")]
+    w = b[0] | b[1] << 8
+    assert (w >> 2) & 7 == 5 and (w >> 7) & 1 == 1 and (w >> 8) & 0xF == 0xB, hex(w)
+
+
+def test_mimg_m1_rejects_invalid():
+    with pytest.raises(AssertionError):  # UNRM must be 1 for stores (llvm-mc would accept 0)
+        _emit(lambda I: I.image_store(VReg(1), VReg(2), _SR12, 0x1, "1D", unorm=0))
+    with pytest.raises(AssertionError):  # data width vs dmask
+        _emit(lambda I: I.image_load(VReg(5), VReg(1), _SR8, 0x3, "1D"))
+    with pytest.raises(AssertionError):  # d16 not on the ISA list
+        _emit(lambda I: I.image_load_pck(VReg(5), VReg(1), _SR8, 0x1, "1D", d16=1))
+    with pytest.raises(AssertionError):  # msaa_load: single-bit dmask
+        _emit(lambda I: I.image_msaa_load(_vr(5, 4), _vr(1, 3), _SR8, 0x3, "2D_MSAA"))
+    with pytest.raises(AssertionError):  # 4-SGPR T# (r128) not assemblable
+        _emit(lambda I: I.image_load(VReg(5), VReg(1), _SR8[:4], 0x1, "1D"))
+    with pytest.raises(AssertionError):  # >5 NSA components
+        _emit(lambda I: I.image_load(VReg(5), [VReg(1), VReg(3), VReg(5), VReg(7), VReg(9), VReg(11)], _SR8, 0x1, "3D"))
+    with pytest.raises(AssertionError):  # bad dim
+        _emit(lambda I: I.image_load(VReg(5), VReg(1), _SR8, 0x1, "4D"))
+    with pytest.raises(TypeError):  # lwe is open (ISA vs llvm sizing), not offered
+        _emit(lambda I: I.image_load(VReg(5), VReg(1), _SR8, 0x1, "1D", lwe=1))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
