@@ -2723,153 +2723,141 @@ class RDNA4:
     def global_atomic_ordered_add_b64(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Given an (ID, value) pair in memory, increment the value by a given amount if the ID matches an ID provided by the shader."""
         return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
-    def image_load(self, vdata, rsrc): 
+    def image_load(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_load_mip(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_load_mip(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_load_pck(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load_mip, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_load_pck(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are zero-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_pck, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_load_pck_sgn(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load_pck, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_load_pck_sgn(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are sign-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_pck_sgn, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_load_mip_pck(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load_pck_sgn, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_load_mip_pck(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are zero-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip_pck, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_load_mip_pck_sgn(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load_mip_pck, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_load_mip_pck_sgn(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are sign-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip_pck_sgn, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_store(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_load_mip_pck_sgn, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_store(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Store a texel from a vector register to the largest miplevel in an image surface. The texel data is converted using the format conversion specified by the resource descriptor prior to storage."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_store_mip(self, vdata, rsrc): 
+        return rdna4._vimage_store(instruction=Instructions.image_store, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+    def image_store_mip(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Store a texel from a vector register to a user-specified miplevel in an image surface. The texel data is converted using the format conversion specified by the resource descriptor prior to storage."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_mip, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_store_pck(self, vdata, rsrc): 
+        return rdna4._vimage_store(instruction=Instructions.image_store_mip, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+    def image_store_pck(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Store a texel from a vector register to the largest miplevel in an image surface. The texel data is already packed and the format specified in the resource descriptor is ignored."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_pck, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_store_mip_pck(self, vdata, rsrc): 
+        return rdna4._vimage_store(instruction=Instructions.image_store_pck, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+    def image_store_mip_pck(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Store a texel from a vector register to a user-specified miplevel in an image surface. The texel data is already packed and the format specified in the resource descriptor is ignored."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_mip_pck, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_swap(self, vdata, rsrc): 
+        return rdna4._vimage_store(instruction=Instructions.image_store_mip_pck, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+    def image_atomic_swap(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Swap an unsigned 32-bit integer value in the data register with a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_swap, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_cmpswap(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_swap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_cmpswap(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in an image surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_cmpswap, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_add_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_cmpswap, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_add_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Add two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_add(self, vdata, rsrc): # Alias of image_atomic_add_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_add(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_add_uint
         """[ENC_VIMAGE] Add two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_sub_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_sub_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_sub_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_sub(self, vdata, rsrc): # Alias of image_atomic_sub_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_sub_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_sub(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_sub_uint
         """[ENC_VIMAGE] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_sub, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_min_int(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_sub, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_min_int(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_int, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_smin(self, vdata, rsrc): # Alias of image_atomic_min_int
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_int, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_smin(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_int
         """[ENC_VIMAGE] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_smin, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_min_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_smin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_min_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_umin(self, vdata, rsrc): # Alias of image_atomic_min_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_umin(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_uint
         """[ENC_VIMAGE] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_umin, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_max_int(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_umin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_max_int(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_int, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_smax(self, vdata, rsrc): # Alias of image_atomic_max_int
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_int, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_smax(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_int
         """[ENC_VIMAGE] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_smax, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_max_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_smax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_max_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_umax(self, vdata, rsrc): # Alias of image_atomic_max_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_umax(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_uint
         """[ENC_VIMAGE] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_umax, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_and(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_umax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_and(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_and, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_or(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_and, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_or(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_or, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_xor(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_or, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_xor(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_xor, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_inc_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_xor, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_inc_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Increment an unsigned 32-bit integer value from a location in an image surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_inc_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_inc(self, vdata, rsrc): # Alias of image_atomic_inc_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_inc_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_inc(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_inc_uint
         """[ENC_VIMAGE] Increment an unsigned 32-bit integer value from a location in an image surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_inc, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_dec_uint(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_inc, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_dec_uint(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Decrement an unsigned 32-bit integer value from a location in an image surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_dec_uint, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_dec(self, vdata, rsrc): # Alias of image_atomic_dec_uint
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_dec_uint, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_dec(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_dec_uint
         """[ENC_VIMAGE] Decrement an unsigned 32-bit integer value from a location in an image surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_dec, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_get_resinfo(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_dec, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_get_resinfo(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VIMAGE] Gather resource information for a given miplevel provided in the address register. Returns 4 integer values into registers 3:0 as { num_mip_levels, depth, height, width }. No memory access is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_get_resinfo, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_bvh_intersect_ray(self, vdata, rsrc): 
+        return rdna4._vimage_load(instruction=Instructions.image_get_resinfo, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_bvh_intersect_ray(self, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): 
         """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 32 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def bvh_intersect_ray(self, vdata, rsrc): # Alias of image_bvh_intersect_ray
+        return rdna4._vimage_bvh(instruction=Instructions.image_bvh_intersect_ray, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+    def bvh_intersect_ray(self, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): # Alias of image_bvh_intersect_ray
         """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 32 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_bvh64_intersect_ray(self, vdata, rsrc): 
+        return rdna4._vimage_bvh(instruction=Instructions.bvh_intersect_ray, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+    def image_bvh64_intersect_ray(self, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): 
         """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 64 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh64_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def bvh64_intersect_ray(self, vdata, rsrc): # Alias of image_bvh64_intersect_ray
+        return rdna4._vimage_bvh(instruction=Instructions.image_bvh64_intersect_ray, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+    def bvh64_intersect_ray(self, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): # Alias of image_bvh64_intersect_ray
         """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 64 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh64_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_bvh_dual_intersect_ray(self, vdata, rsrc): 
-        """[ENC_VIMAGE] This instruction supports testing two QBVH nodes against the same ray per lane using both intersection engines. It is typically used to implement the BVH4x2 traversal algorithm."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh_dual_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def bvh_dual_intersect_ray(self, vdata, rsrc): # Alias of image_bvh_dual_intersect_ray
-        """[ENC_VIMAGE] This instruction supports testing two QBVH nodes against the same ray per lane using both intersection engines. It is typically used to implement the BVH4x2 traversal algorithm."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh_dual_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_bvh8_intersect_ray(self, vdata, rsrc): 
-        """[ENC_VIMAGE] This instruction supports testing one BVH8 node against one ray per lane using both intersection engines."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh8_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def bvh8_intersect_ray(self, vdata, rsrc): # Alias of image_bvh8_intersect_ray
-        """[ENC_VIMAGE] This instruction supports testing one BVH8 node against one ray per lane using both intersection engines."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh8_intersect_ray, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_add_flt(self, vdata, rsrc): 
+        return rdna4._vimage_bvh(instruction=Instructions.bvh64_intersect_ray, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+    def image_atomic_add_flt(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Add two single-precision float values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add_flt, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_min_flt(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add_flt, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_min_flt(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_flt, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_fmin(self, vdata, rsrc): # Alias of image_atomic_min_flt
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_flt, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_fmin(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_flt
         """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_fmin, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_min_num_flt(self, vdata, rsrc): # Alias of image_atomic_min_flt
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_fmin, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_min_num_flt(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_flt
         """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_num_flt, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_max_flt(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_num_flt, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_max_flt(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_flt, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_fmax(self, vdata, rsrc): # Alias of image_atomic_max_flt
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_flt, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_fmax(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_flt
         """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_fmax, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_max_num_flt(self, vdata, rsrc): # Alias of image_atomic_max_flt
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_fmax, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_max_num_flt(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_flt
         """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_num_flt, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_pk_add_f16(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_num_flt, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_pk_add_f16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Add a packed 2-component half-precision float value from the data register to a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_pk_add_f16, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_atomic_pk_add_bf16(self, vdata, rsrc): 
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_pk_add_f16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+    def image_atomic_pk_add_bf16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
         """[ENC_VIMAGE] Add a packed 2-component BF16 float value from the data register to a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_pk_add_bf16, context=self._function, vdata=vdata, rsrc=rsrc)
+        return rdna4._vimage_atomic(instruction=Instructions.image_atomic_pk_add_bf16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
     def v_interp_p10_f32(self, vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
         """[ENC_VINTERP] Given the P10 parameter of an attribute, the I coordinate and the P0 parameter as single-precision float inputs, compute the first part of parameter interpolation and store the intermediate result into a vector register. Use V_INTERP_P2_F32 to complete the operation."""
         return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p10_f32, context=self._function, vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
@@ -5579,180 +5567,180 @@ class RDNA4:
     def v_cmpx_class_f64_e64(self, sdst: Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec, src0: Sequence[VReg] | Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec | VccZ | ExecZ | Scc | IConstLit | IConstEnum | FConst | IVal, src1: VReg | SReg | FlatScratchHi | FlatScratchLo | XNackMaskHi | XNackMaskLo | VccHi | VccLo | TtmpReg | M0 | ExecHi | ExecLo | Scc | IConstLit | IConstEnum | FConst | IVal): # Alias of v_cmpx_class_f64
         """[VOP3_INST_LITERAL] Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a double-precision float, and set the per-lane condition code to the result. Store the result into the EXEC mask."""
         return cdna3.VOP3_sdst64_a319e6_src0_f73668_src1_d578c4(instruction=Instructions.v_cmpx_class_f64_e64, context=self._function, sdst=sdst, src0=src0, src1=src1)
-    def image_msaa_load(self, vdata, rsrc): 
+    def image_msaa_load(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Load up to 4 samples of 1 component from an MSAA resource with a user-specified fragment ID. No sampling is performed."""
-        return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_msaa_load, context=self._function, vdata=vdata, rsrc=rsrc)
-    def image_sample(self, vdata, rsrc, samp): 
+        return rdna4._vimage_load(instruction=Instructions.image_msaa_load, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_l(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_l(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_l, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_b(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_l, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_b(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_lz(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_b, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_lz(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_lz, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_lz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_l(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_l(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_l, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_b(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_l, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_b(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_lz(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_b, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_lz(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_lz, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_lz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_l_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_l_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_l_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_b_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_l_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_b_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_lz_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_b_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_lz_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_lz_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_lz_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_l_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_l_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_l_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_b_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_l_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_b_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_lz_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_b_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_lz_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_lz_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_lz_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_l(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_l(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_l, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_b(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_l, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_b(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD bias are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_b, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_lz(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_b, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_lz(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_lz, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_lz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_lz(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_lz(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_lz, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_lz, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_lz_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_lz_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for user offsets are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_lz_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_lz_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_lz_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_lz_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, user offsets are provided by the address registers. Mipmap level is set to zero."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_lz_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_get_lod(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_lz_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_get_lod(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Return the calculated level of detail (LOD) for the provided input as two single-precision float values. No memory access is performed."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_get_lod, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_get_lod, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_o_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_o_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_o_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_o_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_o_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_o_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_o_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_o_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_b_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_b_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_b_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_b_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_b_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_b_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_b_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_b_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_b_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_b_cl_o(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_b_cl_o(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, LOD clamp, user offsets are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_cl_o, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_cl_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_b_cl_o, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_cl_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_cl_o_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_cl_o_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, user offsets, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_o_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_c_d_cl_o_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_cl_o_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_c_d_cl_o_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, user offsets, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_o_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_sample_d_cl_g16(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_o_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_sample_d_cl_g16(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, 16-bit derivatives are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_g16, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_sample_d_cl_g16, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_b_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_b_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD bias, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_b_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_b_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_l(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_l(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_l, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_b(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_l, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_b(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD bias are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_b, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4_c_b_cl(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_b, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4_c_b_cl(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD bias, LOD clamp are provided by the address registers."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_b_cl, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
-    def image_gather4h(self, vdata, rsrc, samp): 
+        return rdna4._vsample(instruction=Instructions.image_gather4_c_b_cl, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+    def image_gather4h(self, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
         """[ENC_VSAMPLE] Gather 4 single-component texels from a 4x1 row vector on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
-        return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4h, context=self._function, vdata=vdata, rsrc=rsrc, samp=samp)
+        return rdna4._vsample(instruction=Instructions.image_gather4h, context=self._function, vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
     def scratch_load_u8(self, vdst, vaddr, saddr, offset = None, th = None, scope = None): 
         """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
         return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=self._function, vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)
@@ -8599,153 +8587,141 @@ def global_atomic_pk_add_bf16(vdst, vaddr, vsrc, saddr, offset = None, scope = N
 def global_atomic_ordered_add_b64(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Given an (ID, value) pair in memory, increment the value by a given amount if the ID matches an ID provided by the shader."""
     return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_ordered_add_b64, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
-def image_load(vdata, rsrc): 
+def image_load(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_load_mip(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_load_mip(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. Perform the format conversion specified by the resource descriptor. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_load_pck(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load_mip, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_load_pck(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are zero-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_pck, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_load_pck_sgn(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load_pck, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_load_pck_sgn(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from the largest miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are sign-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_pck_sgn, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_load_mip_pck(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load_pck_sgn, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_load_mip_pck(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are zero-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip_pck, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_load_mip_pck_sgn(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load_mip_pck, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_load_mip_pck_sgn(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Load a texel from a user-specified miplevel in an image surface and store the result into a vector register. 8- and 16-bit components are sign-extended. The format specified in the resource descriptor is ignored. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_load_mip_pck_sgn, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_store(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_load_mip_pck_sgn, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_store(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Store a texel from a vector register to the largest miplevel in an image surface. The texel data is converted using the format conversion specified by the resource descriptor prior to storage."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_store_mip(vdata, rsrc): 
+    return rdna4._vimage_store(instruction=Instructions.image_store, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+def image_store_mip(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Store a texel from a vector register to a user-specified miplevel in an image surface. The texel data is converted using the format conversion specified by the resource descriptor prior to storage."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_mip, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_store_pck(vdata, rsrc): 
+    return rdna4._vimage_store(instruction=Instructions.image_store_mip, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+def image_store_pck(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Store a texel from a vector register to the largest miplevel in an image surface. The texel data is already packed and the format specified in the resource descriptor is ignored."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_pck, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_store_mip_pck(vdata, rsrc): 
+    return rdna4._vimage_store(instruction=Instructions.image_store_pck, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+def image_store_mip_pck(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Store a texel from a vector register to a user-specified miplevel in an image surface. The texel data is already packed and the format specified in the resource descriptor is ignored."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_store_mip_pck, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_swap(vdata, rsrc): 
+    return rdna4._vimage_store(instruction=Instructions.image_store_mip_pck, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, d16=d16)
+def image_atomic_swap(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Swap an unsigned 32-bit integer value in the data register with a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_swap, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_cmpswap(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_swap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_cmpswap(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Compare two unsigned 32-bit integer values stored in the data comparison register and a location in an image surface. Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_cmpswap, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_add_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_cmpswap, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_add_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Add two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_add(vdata, rsrc): # Alias of image_atomic_add_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_add(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_add_uint
     """[ENC_VIMAGE] Add two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_sub_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_sub_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_sub_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_sub(vdata, rsrc): # Alias of image_atomic_sub_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_sub_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_sub(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_sub_uint
     """[ENC_VIMAGE] Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_sub, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_min_int(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_sub, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_min_int(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_int, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_smin(vdata, rsrc): # Alias of image_atomic_min_int
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_int, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_smin(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_int
     """[ENC_VIMAGE] Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_smin, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_min_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_smin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_min_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_umin(vdata, rsrc): # Alias of image_atomic_min_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_umin(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_uint
     """[ENC_VIMAGE] Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_umin, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_max_int(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_umin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_max_int(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_int, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_smax(vdata, rsrc): # Alias of image_atomic_max_int
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_int, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_smax(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_int
     """[ENC_VIMAGE] Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_smax, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_max_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_smax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_max_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_umax(vdata, rsrc): # Alias of image_atomic_max_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_umax(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_uint
     """[ENC_VIMAGE] Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_umax, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_and(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_umax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_and(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_and, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_or(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_and, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_or(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_or, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_xor(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_or, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_xor(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_xor, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_inc_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_xor, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_inc_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Increment an unsigned 32-bit integer value from a location in an image surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_inc_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_inc(vdata, rsrc): # Alias of image_atomic_inc_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_inc_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_inc(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_inc_uint
     """[ENC_VIMAGE] Increment an unsigned 32-bit integer value from a location in an image surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_inc, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_dec_uint(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_inc, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_dec_uint(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Decrement an unsigned 32-bit integer value from a location in an image surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_dec_uint, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_dec(vdata, rsrc): # Alias of image_atomic_dec_uint
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_dec_uint, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_dec(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_dec_uint
     """[ENC_VIMAGE] Decrement an unsigned 32-bit integer value from a location in an image surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_dec, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_get_resinfo(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_dec, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_get_resinfo(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VIMAGE] Gather resource information for a given miplevel provided in the address register. Returns 4 integer values into registers 3:0 as { num_mip_levels, depth, height, width }. No memory access is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_get_resinfo, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_bvh_intersect_ray(vdata, rsrc): 
+    return rdna4._vimage_load(instruction=Instructions.image_get_resinfo, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_bvh_intersect_ray(vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): 
     """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 32 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def bvh_intersect_ray(vdata, rsrc): # Alias of image_bvh_intersect_ray
+    return rdna4._vimage_bvh(instruction=Instructions.image_bvh_intersect_ray, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+def bvh_intersect_ray(vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): # Alias of image_bvh_intersect_ray
     """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 32 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_bvh64_intersect_ray(vdata, rsrc): 
+    return rdna4._vimage_bvh(instruction=Instructions.bvh_intersect_ray, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+def image_bvh64_intersect_ray(vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): 
     """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 64 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh64_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def bvh64_intersect_ray(vdata, rsrc): # Alias of image_bvh64_intersect_ray
+    return rdna4._vimage_bvh(instruction=Instructions.image_bvh64_intersect_ray, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+def bvh64_intersect_ray(vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]], rsrc: Sequence[SReg], a16: int | None = None): # Alias of image_bvh64_intersect_ray
     """[ENC_VIMAGE] Test the intersection of rays with either box nodes or triangle nodes within a bounded volume hierarchy using 64 bit node pointers. Store the results of the test into a vector register. This instruction does not take a sampler constant."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh64_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_bvh_dual_intersect_ray(vdata, rsrc): 
-    """[ENC_VIMAGE] This instruction supports testing two QBVH nodes against the same ray per lane using both intersection engines. It is typically used to implement the BVH4x2 traversal algorithm."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh_dual_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def bvh_dual_intersect_ray(vdata, rsrc): # Alias of image_bvh_dual_intersect_ray
-    """[ENC_VIMAGE] This instruction supports testing two QBVH nodes against the same ray per lane using both intersection engines. It is typically used to implement the BVH4x2 traversal algorithm."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh_dual_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_bvh8_intersect_ray(vdata, rsrc): 
-    """[ENC_VIMAGE] This instruction supports testing one BVH8 node against one ray per lane using both intersection engines."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_bvh8_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def bvh8_intersect_ray(vdata, rsrc): # Alias of image_bvh8_intersect_ray
-    """[ENC_VIMAGE] This instruction supports testing one BVH8 node against one ray per lane using both intersection engines."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.bvh8_intersect_ray, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_add_flt(vdata, rsrc): 
+    return rdna4._vimage_bvh(instruction=Instructions.bvh64_intersect_ray, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, a16=a16)
+def image_atomic_add_flt(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Add two single-precision float values stored in the data register and a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_add_flt, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_min_flt(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_add_flt, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_min_flt(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_flt, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_fmin(vdata, rsrc): # Alias of image_atomic_min_flt
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_flt, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_fmin(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_flt
     """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_fmin, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_min_num_flt(vdata, rsrc): # Alias of image_atomic_min_flt
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_fmin, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_min_num_flt(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_min_flt
     """[ENC_VIMAGE] Select the IEEE minimumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_min_num_flt, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_max_flt(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_min_num_flt, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_max_flt(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_flt, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_fmax(vdata, rsrc): # Alias of image_atomic_max_flt
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_flt, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_fmax(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_flt
     """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_fmax, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_max_num_flt(vdata, rsrc): # Alias of image_atomic_max_flt
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_fmax, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_max_num_flt(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): # Alias of image_atomic_max_flt
     """[ENC_VIMAGE] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in an image surface. Update the image surface with the selected value. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_max_num_flt, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_pk_add_f16(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_max_num_flt, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_pk_add_f16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Add a packed 2-component half-precision float value from the data register to a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_pk_add_f16, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_atomic_pk_add_bf16(vdata, rsrc): 
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_pk_add_f16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
+def image_atomic_pk_add_bf16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None, cascade: int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None): 
     """[ENC_VIMAGE] Add a packed 2-component BF16 float value from the data register to a location in an image surface. Store the original value from image surface into a vector register iff the temporal hint enables atomic return."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_atomic_pk_add_bf16, context=Context.get(), vdata=vdata, rsrc=rsrc)
+    return rdna4._vimage_atomic(instruction=Instructions.image_atomic_pk_add_bf16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, ret=ret, nt=nt, cascade=cascade, scope=scope, a16=a16, tfe=tfe)
 def v_interp_p10_f32(vdst: VReg, src0: VReg, src1: VReg, src2: VReg, wait_exp: int | None = None, clamp: int | None = None): 
     """[ENC_VINTERP] Given the P10 parameter of an attribute, the I coordinate and the P0 parameter as single-precision float inputs, compute the first part of parameter interpolation and store the intermediate result into a vector register. Use V_INTERP_P2_F32 to complete the operation."""
     return rdna3_5._vinterp_f32(instruction=Instructions.v_interp_p10_f32, context=Context.get(), vdst=vdst, src0=src0, src1=src1, src2=src2, wait_exp=wait_exp, clamp=clamp)
@@ -11455,180 +11431,180 @@ def v_cmpx_class_f64(vcc: Vcc, src0: Sequence[VReg] | Sequence[SReg] | FlatScrat
 def v_cmpx_class_f64_e64(sdst: Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec, src0: Sequence[VReg] | Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec | VccZ | ExecZ | Scc | IConstLit | IConstEnum | FConst | IVal, src1: VReg | SReg | FlatScratchHi | FlatScratchLo | XNackMaskHi | XNackMaskLo | VccHi | VccLo | TtmpReg | M0 | ExecHi | ExecLo | Scc | IConstLit | IConstEnum | FConst | IVal): # Alias of v_cmpx_class_f64
     """[VOP3_INST_LITERAL] Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a double-precision float, and set the per-lane condition code to the result. Store the result into the EXEC mask."""
     return cdna3.VOP3_sdst64_a319e6_src0_f73668_src1_d578c4(instruction=Instructions.v_cmpx_class_f64_e64, context=Context.get(), sdst=sdst, src0=src0, src1=src1)
-def image_msaa_load(vdata, rsrc): 
+def image_msaa_load(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Load up to 4 samples of 1 component from an MSAA resource with a user-specified fragment ID. No sampling is performed."""
-    return rdna4._vmem_vdata_rsrc(instruction=Instructions.image_msaa_load, context=Context.get(), vdata=vdata, rsrc=rsrc)
-def image_sample(vdata, rsrc, samp): 
+    return rdna4._vimage_load(instruction=Instructions.image_msaa_load, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, dmask=dmask, dim=dim, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_l(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_l(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_l, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_b(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_l, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_b(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_lz(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_b, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_lz(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_lz, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_lz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_l(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_l(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_l, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_b(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_l, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_b(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_lz(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_b, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_lz(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_lz, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_lz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_l_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_l_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_l_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_b_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_l_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_b_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_lz_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_b_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_lz_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_lz_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_lz_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_l_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_l_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_l_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_b_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_l_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_b_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_lz_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_b_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_lz_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_lz_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_lz_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_l(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_l(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_l, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_b(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_l, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_b(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD bias are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_b, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_lz(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_b, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_lz(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_lz, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_lz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_lz(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_lz(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_lz, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_lz, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_lz_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_lz_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for user offsets are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_lz_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_lz_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_lz_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_lz_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, user offsets are provided by the address registers. Mipmap level is set to zero."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_lz_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_get_lod(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_lz_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_get_lod(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Return the calculated level of detail (LOD) for the provided input as two single-precision float values. No memory access is performed."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_get_lod, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_get_lod, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_o_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_o_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user offsets, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_o_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_o_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_o_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_o_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user offsets, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_o_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_o_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_b_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_b_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_b_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_b_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_b_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_b_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for user derivatives, LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_b_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_b_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD bias, LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_b_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_b_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, user derivatives, LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_b_cl_o(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_b_cl_o(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD bias, LOD clamp, user offsets are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_b_cl_o, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_cl_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_b_cl_o, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_cl_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_cl_o_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_cl_o_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, user offsets, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_o_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_c_d_cl_o_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_cl_o_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_c_d_cl_o_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for PCF, LOD clamp, user offsets, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_c_d_cl_o_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_sample_d_cl_g16(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_c_d_cl_o_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_sample_d_cl_g16(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Sample texels from an image surface using texel coordinates provided by the address input registers and store the result into vector registers. Additional data for LOD clamp, 16-bit derivatives are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_sample_d_cl_g16, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_sample_d_cl_g16, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_b_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_b_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for LOD bias, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_b_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_b_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_l(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_l(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_l, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_b(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_l, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_b(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD bias are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_b, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4_c_b_cl(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_b, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4_c_b_cl(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 2x2 matrix on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1. Additional data for PCF, LOD bias, LOD clamp are provided by the address registers."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4_c_b_cl, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
-def image_gather4h(vdata, rsrc, samp): 
+    return rdna4._vsample(instruction=Instructions.image_gather4_c_b_cl, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
+def image_gather4h(vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg], samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None, scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None): 
     """[ENC_VSAMPLE] Gather 4 single-component texels from a 4x1 row vector on an image surface. Store the result into vector registers. The DMASK selects which channel to read from (R, G, B, A) and must only have one bit set to 1."""
-    return rdna4._vmem_vdata_rsrc_samp(instruction=Instructions.image_gather4h, context=Context.get(), vdata=vdata, rsrc=rsrc, samp=samp)
+    return rdna4._vsample(instruction=Instructions.image_gather4h, context=Context.get(), vdata=vdata, vaddr=vaddr, rsrc=rsrc, samp=samp, dmask=dmask, dim=dim, unorm=unorm, th=th, scope=scope, a16=a16, tfe=tfe, d16=d16)
 def scratch_load_u8(vdst, vaddr, saddr, offset = None, th = None, scope = None): 
     """[ENC_VSCRATCH] Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register."""
     return rdna4._vmem_vscratch_load_vdst_vaddr_saddr(instruction=Instructions.scratch_load_u8, context=Context.get(), vdst=vdst, vaddr=vaddr, saddr=saddr, offset=offset, th=th, scope=scope)

@@ -13,6 +13,7 @@
 # instruction names, so the emitters are positional pass-throughs.
 # Stubbed: VOPDXY dual-issue encodings, DPP8, VOP3-family DPP16/DPP8.
 
+from collections.abc import Sequence
 from types import FunctionType
 
 from ..function import Function
@@ -238,6 +239,123 @@ def _typed_family(encoding_name: str, instruction: str):
     return _TYPED_PREFIXES.get(instruction.split("_", 1)[0])
 
 
+# ── gfx12 VIMAGE / VSAMPLE: typed image signatures (alex-approved) ────
+# Source: RDNA4 ISA 10 (field table, 10.9 BVH) and 15 (Tables 113 VIMAGE,
+# VSAMPLE). The table-driven emitters had only (vdata, rsrc[, samp]), with no
+# address, dmask or dim, so no image access could be authored.
+# Differences from the gfx11 MIMG facade (rdna3_5):
+# - Address: VADDR0-4 on VIMAGE (5 fields) or VADDR0-3 on VSAMPLE (4). Each
+#   field is one VGPR or a consecutive group (ISA 10). Pass a VGPR or a list
+#   of components (VGPR or contiguous VGPR list). llvm-mc 20 requires the
+#   bracketed form for more than one component and rejects a plain tuple.
+# - UNRM and LWE exist only in VSAMPLE. VIMAGE stores/atomics have no UNRM bit.
+# - th/scope follow the gfx12 cache-policy rules (Tables 13-15). Image
+#   atomics take ret=/nt=/cascade= (vdata carries data and return).
+# - T#: 8 SGPRs. llvm-mc 20 rejects a 4-SGPR T# and r128 on gfx1201
+#   (OPEN, as on gfx11).
+# - lwe: not offered (OPEN, as on gfx11). ISA 10 says LWE writes DST+1, but
+#   llvm-mc 20 sizes data from dmask/d16/tfe only.
+# - d16: limited to the ISA list (gather4 variants other than GATHER4 are
+#   OPEN). Atomic dmask: 0x1/0x3/0xf (ISA 10, image atomics).
+# - Modifier order (llvm-mc 20): dmask dim unorm th scope a16 tfe d16.
+# - image_bvh8_intersect_ray / image_bvh_dual_intersect_ray are in the RDNA4
+#   ISA (10.9), but llvm-mc 20 rejects both as invalid instructions, so they
+#   cannot be pinned with this toolchain. Not offered (toolchain-blocked).
+def _img_vaddr(vaddr, nfields):
+    if isinstance(vaddr, VReg):
+        return vaddr
+    parts = list(vaddr)
+    assert 1 <= len(parts) <= nfields, f"image address: at most {nfields} components (VADDR0-{nfields - 1})"
+    for x in parts:
+        if isinstance(x, (list, tuple)):
+            assert all(x[k + 1].index == x[k].index + 1 for k in range(len(x) - 1)), "address group must be contiguous"
+    if len(parts) == 1:
+        return to_opr(parts[0])
+    return rdna3_5._NsaAddr(parts)
+
+
+def _img_mods(instruction, cls, dmask, dim, unorm, th, scope, a16, tfe, d16, nt=None, cascade=None, ret=None):
+    if d16:
+        assert instruction in rdna3_5._MIMG_D16_OK or instruction.startswith("image_sample"), \
+            f"{instruction}: d16 not allowed (ISA D16 opcode list)"
+    return [Mod(f"dmask:{dmask:#x}"), rdna3_5._mimg_dim(dim), Mod("unorm") if unorm else None,
+            *_cpol_mods(instruction, cls, th, scope, nt, cascade, bool(ret)),
+            Mod("a16") if a16 else None, Mod("tfe") if tfe else None, Mod("d16") if d16 else None]
+
+
+def _img_t8(srsrc):
+    assert isinstance(srsrc, (list, tuple)) and len(srsrc) == 8, "gfx1201 image T# is 8 SGPRs (r128 not assemblable)"
+    return to_opr(srsrc)
+
+
+def _vimage_load(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg],
+                 dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None,
+                 a16: int | None = None, tfe: int | None = None, d16: int | None = None):
+    fixed4 = instruction == "image_msaa_load"
+    context.add_inst(instruction, rdna3_5._mimg_data(instruction, vdata, dmask, d16, tfe, fixed4), _img_vaddr(vaddr, 5),
+                     _img_t8(rsrc), *_img_mods(instruction, "load", dmask, dim, None, th, scope, a16, tfe, d16))
+    return vdata
+
+
+def _vimage_store(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg],
+                  dmask: int, dim: str | int, th: str | int | None = None, scope: str | int | None = None,
+                  a16: int | None = None, d16: int | None = None):
+    context.add_inst(instruction, rdna3_5._mimg_data(instruction, vdata, dmask, d16, None), _img_vaddr(vaddr, 5),
+                     _img_t8(rsrc), *_img_mods(instruction, "store", dmask, dim, None, th, scope, a16, None, d16))
+
+
+def _vimage_atomic(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg],
+                   dmask: int, dim: str | int, ret: int | None = None, nt: int | None = None,
+                   cascade: int | None = None, scope: str | int | None = None, a16: int | None = None,
+                   tfe: int | None = None):
+    ok = (0x3, 0xF) if instruction == "image_atomic_cmpswap" else (0x1, 0x3)
+    assert dmask in ok, f"{instruction}: dmask must be one of {[hex(x) for x in ok]} (ISA image atomics)"
+    context.add_inst(instruction, rdna3_5._mimg_data(instruction, vdata, dmask, None, tfe), _img_vaddr(vaddr, 5),
+                     _img_t8(rsrc), *_img_mods(instruction, "atomic", dmask, dim, None, None, scope, a16, tfe, None,
+                                               nt, cascade, ret))
+    return vdata
+
+
+def _vsample(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr, rsrc: Sequence[SReg],
+             samp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, th: str | int | None = None,
+             scope: str | int | None = None, a16: int | None = None, tfe: int | None = None, d16: int | None = None):
+    assert isinstance(samp, (list, tuple)) and len(samp) == 4, "S# is 4 SGPRs"
+    fixed4 = instruction.startswith("image_gather4")
+    context.add_inst(instruction, rdna3_5._mimg_data(instruction, vdata, dmask, d16, tfe, fixed4), _img_vaddr(vaddr, 4),
+                     _img_t8(rsrc), to_opr(samp),
+                     *_img_mods(instruction, "load", dmask, dim, unorm, th, scope, a16, tfe, d16))
+    return vdata
+
+
+# BVH (ISA 10.9): fixed DMASK/UNRM/R128/D16=0, 4-SGPR T#, no th (llvm-mc rejects it).
+# BVH 11 (8 with a16) / BVH64 12 (9 with a16) address VGPRs in up to 5 fields.
+def _vimage_bvh(instruction: str, context: Function, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]],
+                rsrc: Sequence[SReg], a16: int | None = None):
+    want = (12 if "bvh64" in instruction else 11) - (3 if a16 else 0)
+    got = sum(len(x) if isinstance(x, (list, tuple)) else 1 for x in vaddr)
+    assert got == want, f"{instruction}: {want} address VGPRs (ISA 10.9), got {got}"
+    assert isinstance(vdata, (list, tuple)) and len(vdata) == 4, "BVH returns 4 VGPRs"
+    assert isinstance(rsrc, (list, tuple)) and len(rsrc) == 4, "BVH T# is 4 SGPRs (R128=1)"
+    context.add_inst(instruction, to_opr(vdata), _img_vaddr(vaddr, 5), to_opr(rsrc), Mod("a16") if a16 else None)
+    return vdata
+
+
+def _image_selector(instruction: str):
+    if instruction in ("image_bvh8_intersect_ray", "image_bvh_dual_intersect_ray"):
+        return None, instruction  # toolchain-blocked (llvm-mc 20 rejects); see header
+    if instruction in ("image_bvh_intersect_ray", "image_bvh64_intersect_ray"):
+        return _vimage_bvh, instruction
+    if instruction.startswith(("image_sample", "image_gather4")) or instruction == "image_get_lod":
+        return _vsample, instruction
+    if instruction.startswith("image_atomic_"):
+        return _vimage_atomic, instruction
+    if instruction.startswith("image_store"):
+        return _vimage_store, instruction
+    if instruction.startswith(("image_load", "image_msaa_load", "image_get_resinfo")):
+        return _vimage_load, instruction
+    return None, instruction
+
+
 # Cache control (RDNA4 ISA 16.20 GLOBAL ops 43/44/79 and Table 16): no
 # operands; acts on the cache levels selected by SCOPE (CU=NOP, SE/DEV act on
 # CU$, SYS also acts on L2$). Wait counters per the ISA:
@@ -290,9 +408,9 @@ VDSDIR = _v_selector("ENC_VDSDIR")
 VEXPORT = _v_selector("ENC_VEXPORT")
 VFLAT = _v_selector("ENC_VFLAT")
 VGLOBAL = _v_selector("ENC_VGLOBAL")
-VIMAGE = _v_selector("ENC_VIMAGE")
+VIMAGE = _image_selector
 VINTERP = _v_selector("ENC_VINTERP")
-VSAMPLE = _v_selector("ENC_VSAMPLE")
+VSAMPLE = _image_selector
 VSCRATCH = _v_selector("ENC_VSCRATCH")
 
 # gfx12 split-counter waits are SOPP with a uimm16 operand, for example

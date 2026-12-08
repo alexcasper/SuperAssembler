@@ -559,5 +559,113 @@ def test_gfx12_cache_control_and_ds_nop():
         _emit(lambda I: I.global_inv(th="NT"))
 
 
+# gfx12 VIMAGE / VSAMPLE typed signatures: one pin per instruction (2D unless noted),
+# with th/scope set; ISA 10 / 15 Tables 113 (VIMAGE) and VSAMPLE.
+_IMG_OPS = sorted(k for k in RDNA4_V_FIELDS if k.startswith("image_")
+                  and k not in ("image_bvh8_intersect_ray", "image_bvh_dual_intersect_ray"))
+_T8 = sr(8, 8)
+_S4 = sr(16, 4)
+
+
+def _sampler_addr(op):
+    parts = op.replace("image_", "").split("_")[1:]
+    c = 2 + sum(1 for x in parts if x in ("o", "b", "c", "l", "cl")) + (4 if "d" in parts else 0)
+    return c - (2 if "g16" in parts else 0)
+
+
+def _fields4(a, base=40):
+    # up to 4 VSAMPLE fields: singles, then the remainder as one contiguous group
+    regs = list(range(base, base + a))
+    if a <= 4:
+        return [VReg(r) for r in regs]
+    return [VReg(r) for r in regs[:3]] + [[VReg(r) for r in regs[3:]]]
+
+
+def _img_call(I, op):
+    f = getattr(I, op)
+    if op in ("image_bvh_intersect_ray", "image_bvh64_intersect_ray"):
+        n = 12 if "64" in op else 11
+        return f(vr(0, 4), [VReg(40), VReg(41), vr(42, 3), vr(46, 3), vr(50, 3)] if n == 11 else
+                 [vr(40, 2), VReg(42), vr(43, 3), vr(47, 3), vr(51, 3)], sr(12, 4))
+    if op.startswith(("image_sample", "image_gather4")) or op == "image_get_lod":
+        a = _sampler_addr(op)
+        vd = vr(0, 4) if op.startswith("image_gather4") else VReg(0)
+        return f(vd, _fields4(a), _T8, _S4, 0x1, "2D", th="NT", scope="SE")
+    if op.startswith("image_atomic_"):
+        if op == "image_atomic_cmpswap":
+            return f(vr(0, 2), [VReg(40), VReg(41)], _T8, 0x3, "2D", ret=1, nt=1, scope="DEV")
+        return f(VReg(0), [VReg(40), VReg(41)], _T8, 0x1, "2D", ret=1, scope="DEV")
+    mip = 1 if "_mip" in op else 0
+    if op == "image_msaa_load":
+        return f(vr(0, 4), [VReg(40), VReg(41), VReg(42)], _T8, 0x1, "2D_MSAA", th="HT", scope="SYS")
+    if op == "image_get_resinfo":
+        return f(vr(0, 4), VReg(40), _T8, 0xF, "1D")
+    addr = [VReg(40 + i) for i in range(2 + mip)]
+    if op.startswith("image_store"):
+        return f(vr(0, 2), addr, _T8, 0x3, "2D", th="NT_WB", scope="DEV")
+    return f(vr(0, 2), addr, _T8, 0x3, "2D", th="LU", scope="SE")
+
+
+@pytest.mark.parametrize("op", _IMG_OPS)
+def test_gfx12_image_per_op(op):
+    asm = _emit(lambda I: _img_call(I, op))
+    assert any(ln.strip().startswith(op + " ") for ln in asm.splitlines()), asm
+    _assemble(asm)
+
+
+def test_gfx12_image_forms():
+    def body(I):
+        I.image_load(vr(0, 5), [VReg(40), VReg(41)], _T8, 0xF, "2D", th="NT", scope="SYS", tfe=1)
+        I.image_load(vr(0, 2), VReg(40), _T8, 0x7, 0, a16=1, d16=1)
+        I.image_sample(VReg(0), [VReg(4), VReg(9)], _T8, _S4, 0x1, "2D", unorm=1, th="HT", scope="SE")
+        I.image_sample_d(VReg(0), [VReg(4), VReg(5), VReg(6), vr(10, 3)], _T8, _S4, 0x1, "2D")
+        I.image_gather4(vr(0, 2), [VReg(4), VReg(5)], _T8, _S4, 0x8, "2D", d16=1)
+        I.image_atomic_add_uint(VReg(0), [VReg(4), VReg(5)], _T8, 0x1, "2D")              # non-returning
+        I.image_atomic_add_uint(VReg(0), [VReg(4), VReg(5)], _T8, 0x1, "2D", cascade=1, nt=1, scope="DEV")
+        I.image_bvh64_intersect_ray(vr(0, 4), [vr(4, 2), VReg(6), vr(7, 3), vr(10, 3)], sr(12, 4), a16=1)
+    _check(body, [
+        "image_load v[0:4], [v40, v41], s[8:15] dmask:0xf dim:SQ_RSRC_IMG_2D th:TH_LOAD_NT scope:SCOPE_SYS tfe",
+        "image_load v[0:1], v40, s[8:15] dmask:0x7 dim:SQ_RSRC_IMG_1D a16 d16",
+        "image_sample v0, [v4, v9], s[8:15], s[16:19] dmask:0x1 dim:SQ_RSRC_IMG_2D unorm th:TH_LOAD_HT scope:SCOPE_SE",
+        "image_sample_d v0, [v4, v5, v6, v[10:12]], s[8:15], s[16:19] dmask:0x1 dim:SQ_RSRC_IMG_2D",
+        "image_gather4 v[0:1], [v4, v5], s[8:15], s[16:19] dmask:0x8 dim:SQ_RSRC_IMG_2D d16",
+        "image_atomic_add_uint v0, [v4, v5], s[8:15] dmask:0x1 dim:SQ_RSRC_IMG_2D",
+        "image_atomic_add_uint v0, [v4, v5], s[8:15] dmask:0x1 dim:SQ_RSRC_IMG_2D th:TH_ATOMIC_CASCADE_NT scope:SCOPE_DEV",
+        "image_bvh64_intersect_ray v[0:3], [v[4:5], v6, v[7:9], v[10:12]], s[12:15] a16",
+    ])
+
+
+def test_gfx12_image_fields_match_isa():
+    # VIMAGE: DIM[2:0], DMASK[25:22], SCOPE[51:50], TH[54:52], TFE[55]; VSAMPLE: UNRM[13]
+    w = _enc(lambda I: (I.image_store(vr(0, 3), [VReg(40), VReg(41), VReg(42)], _T8, 0xB, "2D_ARRAY", th="NT", scope="DEV"),
+                        I.image_sample(VReg(0), [VReg(4), VReg(5)], _T8, _S4, 0x1, "2D", unorm=1)))
+    a, b = w
+    assert a & 7 == 5 and (a >> 22) & 0xF == 0xB and (a >> 50) & 3 == 2 and (a >> 52) & 7 == 1, hex(a)
+    assert (b >> 13) & 1 == 1, hex(b)
+
+
+def test_gfx12_image_rejects_invalid():
+    bad = [
+        lambda I: I.image_load(VReg(0), [VReg(40), VReg(41)], sr(8, 4), 0x1, "2D"),          # 4-SGPR T#
+        lambda I: I.image_load(VReg(0), [VReg(i) for i in range(40, 46)], _T8, 0x1, "3D"),   # >5 fields
+        lambda I: I.image_sample(VReg(0), [VReg(i) for i in range(40, 45)], _T8, _S4, 0x1, "2D"),  # >4 fields
+        lambda I: I.image_atomic_add_uint(vr(0, 3), [VReg(40), VReg(41)], _T8, 0x7, "2D"),    # atomic dmask
+        lambda I: I.image_gather4(vr(0, 4), [VReg(40), VReg(41)], _T8, _S4, 0x3, "2D"),       # gather: 1 bit
+        lambda I: I.image_gather4_lz(vr(0, 2), [VReg(40), VReg(41)], _T8, _S4, 0x1, "2D", d16=1),  # OPEN
+        lambda I: I.image_load_pck(VReg(0), [VReg(40), VReg(41)], _T8, 0x1, "2D", d16=1),     # not on D16 list
+        lambda I: I.image_bvh_intersect_ray(vr(0, 4), vr(40, 11), sr(12, 4), a16=1),          # a16 -> 8 addrs
+        lambda I: I.image_atomic_add_uint(VReg(0), [VReg(40), VReg(41)], _T8, 0x1, "2D", ret=1, cascade=1),
+    ]
+    for f in bad:
+        with pytest.raises(AssertionError):
+            _emit(f)
+    for f in (lambda I: I.image_store(VReg(0), [VReg(40), VReg(41)], _T8, 0x1, "2D", unorm=1),  # no UNRM in VIMAGE
+              lambda I: I.image_sample(VReg(0), [VReg(4), VReg(5)], _T8, _S4, 0x1, "2D", lwe=1),  # lwe OPEN
+              lambda I: I.image_bvh_intersect_ray(vr(0, 4), vr(40, 11), sr(12, 4), th="NT")):
+        with pytest.raises(TypeError):
+            _emit(f)
+    assert not hasattr(RDNA4, "image_bvh8_intersect_ray")  # toolchain-blocked (llvm-mc 20)
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

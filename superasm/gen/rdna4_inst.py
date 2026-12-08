@@ -942,10 +942,6 @@ class Instructions(StrEnum):
     bvh_intersect_ray = "bvh_intersect_ray" #ENC_VIMAGE
     image_bvh64_intersect_ray = "image_bvh64_intersect_ray" #ENC_VIMAGE
     bvh64_intersect_ray = "bvh64_intersect_ray" #ENC_VIMAGE
-    image_bvh_dual_intersect_ray = "image_bvh_dual_intersect_ray" #ENC_VIMAGE
-    bvh_dual_intersect_ray = "bvh_dual_intersect_ray" #ENC_VIMAGE
-    image_bvh8_intersect_ray = "image_bvh8_intersect_ray" #ENC_VIMAGE
-    bvh8_intersect_ray = "bvh8_intersect_ray" #ENC_VIMAGE
     image_atomic_add_flt = "image_atomic_add_flt" #ENC_VIMAGE
     image_atomic_min_flt = "image_atomic_min_flt" #ENC_VIMAGE
     image_atomic_fmin = "image_atomic_fmin" #ENC_VIMAGE
