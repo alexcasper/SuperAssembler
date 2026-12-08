@@ -34,12 +34,10 @@ API usage:
       ``llvm-mc -mcpu=gfx1150 -filetype=obj`` on the first-pass gfx1150 encoding tables.
     - ``buffer_load_b128`` goes through the facade. It was escape 1 in the ops_rec trial
       (it bound to CDNA3 ``MUBUF_load_x1``) and has been fixed since rdna3.5 E1.
-    - Uses an explicit ``func.add_inst(...)`` escape hatch ONLY for the one thing the
-      rdna3.5 layer still cannot express (recorded in ``ESCAPE_LOG``):
-        ``buffer_store_b32`` with the gfx11 ``glc``/``slc``/``dlc`` cache-policy
-           modifiers — the generated gfx11 MUBUF signature is CDNA3-shaped
-           (``idxen/offen/offset12/sc0/nt/sc1/lds``) and exposes no ``glc``/``slc``/``dlc``
-           parameters, so the nontemporal writeback store must escape.
+    - The nontemporal writeback ``buffer_store_b32`` (glc/slc/dlc) also goes through the
+      facade now; it was escape 2, fixed by the typed rdna3.5 MUBUF signatures.
+      ``ESCAPE_LOG`` is kept and is expected to stay empty (the trial's verdict went
+      from 9 escapes to 1 after E1, then to 0).
 """
 
 from typing import Sequence
@@ -92,7 +90,7 @@ def buffer_load_b128(
     width suffix, so no escape is needed.
     """
     assert len(vdst) == 4 and len(srsrc) == 4
-    RDNA3_5(func).buffer_load_b128(vdst, vaddr, srsrc, soffset, offen=offen, offset12=offset12)
+    RDNA3_5(func).buffer_load_b128(vdst, vaddr, srsrc, soffset, offen=offen, offset=offset12)
 
 
 def buffer_store_b32_nt(
@@ -107,26 +105,15 @@ def buffer_store_b32_nt(
     slc: int | None = None,
     dlc: int | None = None,
 ) -> None:
-    """[ESCAPE #2: ENC_MUBUF] Store 32 bits of vdata with gfx11 glc/slc/dlc cache policy.
+    """[ENC_MUBUF] Store 32 bits of vdata with gfx11 glc/slc/dlc cache policy, through the facade.
 
-    Escaped because the generated gfx11 MUBUF signature is CDNA3-shaped and exposes
-    no ``glc``/``slc``/``dlc`` cache-policy modifiers (a plain
-    ``RDNA3_5.buffer_store_b32`` IS expressible through the facade).
+    Formerly ESCAPE #2. The facade's MUBUF signature was CDNA3-shaped
+    (sc0/nt/sc1). Since the rdna3.5 typed MUBUF signatures it takes
+    offen/idxen/offset/glc/slc/dlc directly, so no escape is needed.
     """
     assert len(srsrc) == 4
-    ESCAPE_LOG.append("buffer_store_b32 glc/slc/dlc (gfx11 cache-policy modifiers not in generated MUBUF signature)")
-    func.add_inst(
-        "buffer_store_b32",
-        to_opr(vdata),
-        to_opr(vaddr),
-        to_opr(srsrc),
-        to_opr(soffset),
-        to_offen_mod(offen),
-        to_offset12u_mod(offset12),
-        Mod("glc") if glc == 1 else None,
-        Mod("slc") if slc == 1 else None,
-        Mod("dlc") if dlc == 1 else None,
-    )
+    RDNA3_5(func).buffer_store_b32(vdata, vaddr, srsrc, soffset, offen=offen, offset=offset12,
+                                   glc=glc, slc=slc, dlc=dlc)
 
 
 def gfx11_finalize(instructions: list[Instruction], metadata: KernelMetadataMapV3, codeobject: CodeObjectV3) -> None:
