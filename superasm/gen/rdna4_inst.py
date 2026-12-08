@@ -520,6 +520,7 @@ class Instructions(StrEnum):
     ds_min_f32 = "ds_min_f32" #ENC_VDS
     ds_max_num_f32 = "ds_max_num_f32" #ENC_VDS
     ds_max_f32 = "ds_max_f32" #ENC_VDS
+    ds_nop = "ds_nop" #ENC_VDS
     ds_add_f32 = "ds_add_f32" #ENC_VDS
     ds_store_b8 = "ds_store_b8" #ENC_VDS
     ds_write_b8 = "ds_write_b8" #ENC_VDS
@@ -832,6 +833,8 @@ class Instructions(StrEnum):
     global_load_dword_addtid = "global_load_dword_addtid" #ENC_VGLOBAL
     global_store_addtid_b32 = "global_store_addtid_b32" #ENC_VGLOBAL
     global_store_dword_addtid = "global_store_dword_addtid" #ENC_VGLOBAL
+    global_inv = "global_inv" #ENC_VGLOBAL
+    global_wb = "global_wb" #ENC_VGLOBAL
     global_atomic_swap_b32 = "global_atomic_swap_b32" #ENC_VGLOBAL
     global_atomic_swap = "global_atomic_swap" #ENC_VGLOBAL
     global_atomic_cmpswap_b32 = "global_atomic_cmpswap_b32" #ENC_VGLOBAL
@@ -887,6 +890,7 @@ class Instructions(StrEnum):
     global_atomic_inc_x2 = "global_atomic_inc_x2" #ENC_VGLOBAL
     global_atomic_dec_u64 = "global_atomic_dec_u64" #ENC_VGLOBAL
     global_atomic_dec_x2 = "global_atomic_dec_x2" #ENC_VGLOBAL
+    global_wbinv = "global_wbinv" #ENC_VGLOBAL
     global_atomic_cond_sub_u32 = "global_atomic_cond_sub_u32" #ENC_VGLOBAL
     global_atomic_min_num_f32 = "global_atomic_min_num_f32" #ENC_VGLOBAL
     global_atomic_fmin = "global_atomic_fmin" #ENC_VGLOBAL

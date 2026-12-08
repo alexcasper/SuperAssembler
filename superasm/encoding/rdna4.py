@@ -238,8 +238,31 @@ def _typed_family(encoding_name: str, instruction: str):
     return _TYPED_PREFIXES.get(instruction.split("_", 1)[0])
 
 
+# Cache control (RDNA4 ISA 16.20 GLOBAL ops 43/44/79 and Table 16): no
+# operands; acts on the cache levels selected by SCOPE (CU=NOP, SE/DEV act on
+# CU$, SYS also acts on L2$). Wait counters per the ISA:
+#   global_inv   - LOAD_CNT  (s_wait_loadcnt)
+#   global_wb    - STORE_CNT (s_wait_storecnt)
+#   global_wbinv - STORE_CNT (s_wait_storecnt)
+# Only scope is offered. llvm-mc also accepts th:, but the ISA defines these
+# ops by SCOPE alone.
+def _vmem_cache_ctl(instruction: str, context: Function, scope: str | int | None = None):
+    sc = _scope_code(scope)
+    context.add_inst(instruction, Mod(f"scope:SCOPE_{_SCOPES[sc]}") if sc else None)
+
+
+def _ds_nop(instruction: str, context: Function):
+    context.add_inst(instruction)
+
+
+_NO_FIELD_OPS = {"global_inv": _vmem_cache_ctl, "global_wb": _vmem_cache_ctl, "global_wbinv": _vmem_cache_ctl,
+                 "ds_nop": _ds_nop}
+
+
 def _v_selector(encoding_name: str):
     def sel(instruction: str):
+        if instruction in _NO_FIELD_OPS:
+            return _NO_FIELD_OPS[instruction], instruction
         fields = RDNA4_V_FIELDS.get(instruction)
         if not fields:
             return None, instruction

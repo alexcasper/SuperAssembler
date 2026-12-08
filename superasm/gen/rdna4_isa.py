@@ -1565,6 +1565,9 @@ class RDNA4:
     def ds_max_f32(self, addr, data0): # Alias of ds_max_num_f32
         """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
         return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f32, context=self._function, addr=addr, data0=data0)
+    def ds_nop(self): 
+        """[ENC_VDS] Do nothing."""
+        return rdna4._ds_nop(instruction=Instructions.ds_nop, context=self._function)
     def ds_add_f32(self, addr, data0): 
         """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share."""
         return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_f32, context=self._function, addr=addr, data0=data0)
@@ -2501,6 +2504,12 @@ class RDNA4:
     def global_store_dword_addtid(self, vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_addtid_b32
         """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
         return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=self._function, vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+    def global_inv(self, scope: str | int | None = None): 
+        """[ENC_VGLOBAL] Invalidate cache lines based on the SCOPE field. Increments/decrements LOAD_CNT."""
+        return rdna4._vmem_cache_ctl(instruction=Instructions.global_inv, context=self._function, scope=scope)
+    def global_wb(self, scope: str | int | None = None): 
+        """[ENC_VGLOBAL] Write back dirty cache lines based on the SCOPE field. Increments/decrements STORE_CNT."""
+        return rdna4._vmem_cache_ctl(instruction=Instructions.global_wb, context=self._function, scope=scope)
     def global_atomic_swap_b32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
         return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
@@ -2666,6 +2675,9 @@ class RDNA4:
     def global_atomic_dec_x2(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u64
         """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
         return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+    def global_wbinv(self, scope: str | int | None = None): 
+        """[ENC_VGLOBAL] Write back and invalidate cache lines based on the SCOPE field. Increments/decrements STORE_CNT."""
+        return rdna4._vmem_cache_ctl(instruction=Instructions.global_wbinv, context=self._function, scope=scope)
     def global_atomic_cond_sub_u32(self, vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
         """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value in the data register from a location in the global aperture only if the memory value is greater than or equal to the data register value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
         return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=self._function, vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
@@ -7429,6 +7441,9 @@ def ds_max_num_f32(addr, data0):
 def ds_max_f32(addr, data0): # Alias of ds_max_num_f32
     """[ENC_VDS] Select the IEEE maximumNumber() of two single-precision float inputs, given two values stored in the data register and a location in a data share. Update the data share with the selected value."""
     return rdna4._vmem_addr_data0(instruction=Instructions.ds_max_f32, context=Context.get(), addr=addr, data0=data0)
+def ds_nop(): 
+    """[ENC_VDS] Do nothing."""
+    return rdna4._ds_nop(instruction=Instructions.ds_nop, context=Context.get())
 def ds_add_f32(addr, data0): 
     """[ENC_VDS] Add two single-precision float values stored in the data register and a location in a data share."""
     return rdna4._vmem_addr_data0(instruction=Instructions.ds_add_f32, context=Context.get(), addr=addr, data0=data0)
@@ -8365,6 +8380,12 @@ def global_store_addtid_b32(vsrc, saddr, offset = None, th = None, scope = None)
 def global_store_dword_addtid(vsrc, saddr, offset = None, th = None, scope = None): # Alias of global_store_addtid_b32
     """[ENC_VGLOBAL] Store 32 bits of data from a vector input register into the global aperture. The memory base address is provided as an immediate value and the lane ID is used as an offset."""
     return rdna4._vmem_vglobal_store_vsrc_saddr(instruction=Instructions.global_store_dword_addtid, context=Context.get(), vsrc=vsrc, saddr=saddr, offset=offset, th=th, scope=scope)
+def global_inv(scope: str | int | None = None): 
+    """[ENC_VGLOBAL] Invalidate cache lines based on the SCOPE field. Increments/decrements LOAD_CNT."""
+    return rdna4._vmem_cache_ctl(instruction=Instructions.global_inv, context=Context.get(), scope=scope)
+def global_wb(scope: str | int | None = None): 
+    """[ENC_VGLOBAL] Write back dirty cache lines based on the SCOPE field. Increments/decrements STORE_CNT."""
+    return rdna4._vmem_cache_ctl(instruction=Instructions.global_wb, context=Context.get(), scope=scope)
 def global_atomic_swap_b32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
     return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_swap_b32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
@@ -8530,6 +8551,9 @@ def global_atomic_dec_u64(vdst, vaddr, vsrc, saddr, offset = None, scope = None,
 def global_atomic_dec_x2(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): # Alias of global_atomic_dec_u64
     """[ENC_VGLOBAL] Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
     return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_dec_x2, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)
+def global_wbinv(scope: str | int | None = None): 
+    """[ENC_VGLOBAL] Write back and invalidate cache lines based on the SCOPE field. Increments/decrements STORE_CNT."""
+    return rdna4._vmem_cache_ctl(instruction=Instructions.global_wbinv, context=Context.get(), scope=scope)
 def global_atomic_cond_sub_u32(vdst, vaddr, vsrc, saddr, offset = None, scope = None, nt = None, cascade = None): 
     """[ENC_VGLOBAL] Subtract an unsigned 32-bit integer value in the data register from a location in the global aperture only if the memory value is greater than or equal to the data register value. Store the original value from global aperture into a vector register iff the temporal hint enables atomic return."""
     return rdna4._vmem_vglobal_atomic_vdst_vaddr_vsrc_saddr(instruction=Instructions.global_atomic_cond_sub_u32, context=Context.get(), vdst=vdst, vaddr=vaddr, vsrc=vsrc, saddr=saddr, offset=offset, scope=scope, nt=nt, cascade=cascade)

@@ -540,5 +540,24 @@ def test_rdna4_export():
     ])
 
 
+# gfx12 cache control (ISA 16.20 ops 43/44/79, Table 16) and ds_nop.
+def test_gfx12_cache_control_and_ds_nop():
+    def body(I):
+        I.global_inv()
+        I.global_inv(scope="DEV")
+        I.global_wb(scope="SYS")
+        I.global_wbinv(scope=1)
+        I.ds_nop()
+        I._function.set_lds_size(64)  # the finalizer requires an LDS allocation when DS ops are used
+    _check(body, ["global_inv", "global_inv scope:SCOPE_DEV", "global_wb scope:SCOPE_SYS",
+                  "global_wbinv scope:SCOPE_SE", "ds_nop"])
+    w = _enc(body)
+    assert [(x >> 50) & 3 for x in w[:4]] == [0, 2, 3, 1]
+    # OP is at [21:14] per the spec XML and llvm; the RDNA4 PDF Table 117 says [20:13] (erratum)
+    assert [(x >> 14) & 0xFF for x in w[:4]] == [43, 43, 44, 79]
+    with pytest.raises(TypeError):
+        _emit(lambda I: I.global_inv(th="NT"))
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
