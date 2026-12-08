@@ -140,12 +140,185 @@ def ENC_LDSDIR(instruction: str):
     return _not_impl(instruction)
 
 
-def ENC_MIMG(instruction: str) -> tuple[None, str]:
+# ── gfx11 MIMG: typed, modifier-aware image signatures (alex-approved) ──
+# Source: RDNA3.5 ISA 10 (Table 48, 10.1.1) and 15 (MIMG fields).
+# - dim: DIM[4:2] (ISA Table 48): 0 1D, 1 2D, 2 3D, 3 CUBE, 4 1D_ARRAY,
+#   5 2D_ARRAY, 6 2D_MSAA, 7 2D_MSAA_ARRAY. Given by name or 0-7, emitted
+#   as dim:SQ_RSRC_IMG_<name> (llvm's order matches the ISA).
+# - dmask: DMASK[11:8], 1-15. Data VGPRs = popcount(dmask) (halved, rounded
+#   up, with d16), +1 with tfe (ISA 10.1.1). gather4*/msaa_load return 4
+#   (2 with d16) and need a single-bit dmask. image_get_resinfo/get_lod follow
+#   dmask (llvm-mc agrees).
+# - unorm: UNRM must be 1 for stores and atomics (ISA). llvm-mc does NOT
+#   enforce this, so the facade does.
+# - d16: allowed only on the ISA's explicit list (IMAGE_SAMPLE*, IMAGE_GATHER4,
+#   IMAGE_MSAA_LOAD, IMAGE_LOAD, IMAGE_LOAD_MIP, IMAGE_STORE, IMAGE_STORE_MIP).
+#   llvm-mc also accepts d16 on gather4_* variants. The ISA lists only
+#   IMAGE_GATHER4 (no wildcard), so this is OPEN (sunny-geu) and not offered.
+# - lwe: NOT offered. ISA 10.1.1 says LWE (sampler ops) writes a status VGPR
+#   at DST+1, the same as TFE. llvm-mc 20 sizes the destination from
+#   dmask/d16/tfe only, so an lwe-only sample would declare a tuple one VGPR
+#   short of what the ISA says is written. This is OPEN (sunny-geu).
+# - r128: NOT offered. The ISA has an R128 bit, but llvm-mc 20 rejects gfx11
+#   images with a 4-SGPR T#. srsrc is 8 SGPRs and ssamp is 4.
+# - vaddr: a VGPR, a contiguous tuple, or (NSA) a list of up to 5 address
+#   components, each a VGPR or a contiguous group (ISA: VADDR plus ADDR1-4).
+#   A list of contiguous single VGPRs is emitted as a tuple. The address
+#   count per op/dim/a16 is checked by llvm-mc ("image address size").
+_MIMG_DIMS = ("1D", "2D", "3D", "CUBE", "1D_ARRAY", "2D_ARRAY", "2D_MSAA", "2D_MSAA_ARRAY")
+_MIMG_D16_OK = ("image_load", "image_load_mip", "image_store", "image_store_mip", "image_msaa_load", "image_gather4")
+
+
+class _NsaAddr(Opr):
+    def __init__(self, parts) -> None:
+        super().__init__()
+        self.parts = [to_opr(x) for x in parts]
+
+    def eval(self) -> str:
+        return "[" + ", ".join(p.eval() for p in self.parts) + "]"
+
+
+def _mimg_dim(dim) -> Mod:
+    name = _MIMG_DIMS[dim] if isinstance(dim, int) else str(dim).upper().removeprefix("SQ_RSRC_IMG_")
+    assert name in _MIMG_DIMS, f"dim must be one of {_MIMG_DIMS} or 0-7 (ISA Table 48)"
+    return Mod(f"dim:SQ_RSRC_IMG_{name}")
+
+
+def _mimg_vaddr(vaddr):
+    if isinstance(vaddr, VReg):
+        return vaddr
+    parts = list(vaddr)
+    flat_regs = all(isinstance(x, VReg) for x in parts)
+    if flat_regs and all(parts[k + 1].index == parts[k].index + 1 for k in range(len(parts) - 1)):
+        return to_opr(parts)  # contiguous: plain tuple, NSA=0
+    assert 1 <= len(parts) <= 5, "NSA address: at most 5 components (VADDR + ADDR1-4)"
+    return _NsaAddr(parts)
+
+
+def _mimg_data(instruction, vdata, dmask, d16, tfe, fixed4=False):
+    assert isinstance(dmask, int) and 1 <= dmask <= 15, "dmask is 4 bits, 1-15"
+    if fixed4:
+        assert bin(dmask).count("1") == 1, f"{instruction}: dmask must have exactly one bit set"
+        n = 2 if d16 else 4
+    else:
+        n = bin(dmask).count("1")
+        n = (n + 1) // 2 if d16 else n
+    n += 1 if tfe else 0
+    if n == 1 and isinstance(vdata, VReg):
+        return vdata
+    assert isinstance(vdata, (list, tuple)) and len(vdata) == n, f"{instruction}: data must be {n} VGPR(s) for dmask/d16/tfe"
+    return to_opr(vdata)
+
+
+def _mimg_mods(instruction, dmask, dim, unorm, glc, slc, dlc, a16, tfe, d16):
+    if d16:
+        base = instruction
+        assert base in _MIMG_D16_OK or base.startswith("image_sample"), f"{instruction}: d16 not allowed (ISA D16 opcode list)"
+    # llvm-mc 20 order: dmask dim unorm glc slc dlc a16 tfe d16
+    return [Mod(f"dmask:{dmask:#x}"), _mimg_dim(dim), Mod("unorm") if unorm else None,
+            Mod("glc") if glc else None, Mod("slc") if slc else None, Mod("dlc") if dlc else None,
+            Mod("a16") if a16 else None, Mod("tfe") if tfe else None, Mod("d16") if d16 else None]
+
+
+def _mimg_srsrc(srsrc):
+    assert isinstance(srsrc, (list, tuple)) and len(srsrc) == 8, "gfx11 image T# is 8 SGPRs (r128 is not assemblable)"
+    return to_opr(srsrc)
+
+
+# M1: no sampler: load/load_mip/load_pck(_sgn)/load_mip_pck(_sgn), msaa_load, get_resinfo
+def _mimg_load(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+               srsrc: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None, glc: int | None = None,
+               slc: int | None = None, dlc: int | None = None, a16: int | None = None, tfe: int | None = None,
+               d16: int | None = None):
+    fixed4 = instruction == "image_msaa_load"
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, d16, tfe, fixed4), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), *_mimg_mods(instruction, dmask, dim, unorm, glc, slc, dlc, a16, tfe, d16))
+    return vdata
+
+
+def _mimg_store(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+                srsrc: Sequence[SReg], dmask: int, dim: str | int, unorm: int = 1, glc: int | None = None,
+                slc: int | None = None, dlc: int | None = None, a16: int | None = None, d16: int | None = None):
+    assert unorm == 1, f"{instruction}: UNRM must be 1 for image stores (ISA)"
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, d16, None), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), *_mimg_mods(instruction, dmask, dim, 1, glc, slc, dlc, a16, None, d16))
+
+
+# M2 atomics. ISA 10 (image atomics): DMASK = the number of data DWORDs, and
+# only 0x1 (32-bit, non-cmpswap), 0x3 (32-bit cmpswap or 64-bit non-cmpswap)
+# or 0xf (64-bit cmpswap) are valid. llvm-mc accepts other masks; the facade
+# does not. GLC = return the pre-op value (overwrites vdata). UNRM must be 1.
+def _mimg_atomic(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+                 srsrc: Sequence[SReg], dmask: int, dim: str | int, unorm: int = 1, glc: int | None = None,
+                 slc: int | None = None, dlc: int | None = None, a16: int | None = None, tfe: int | None = None):
+    ok = (0x3, 0xF) if instruction == "image_atomic_cmpswap" else (0x1, 0x3)
+    assert dmask in ok, f"{instruction}: dmask must be one of {[hex(x) for x in ok]} (ISA image atomics)"
+    assert unorm == 1, f"{instruction}: UNRM must be 1 for image atomics (ISA)"
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, None, tfe), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), *_mimg_mods(instruction, dmask, dim, 1, glc, slc, dlc, a16, tfe, None))
+    return vdata
+
+
+# M3 sampler ops: image_sample*, image_gather4*, image_get_lod. Same as M1,
+# plus ssamp (the 4-SGPR S#). gather4* return 4 VGPRs (2 with d16) and need a
+# single-bit dmask (the component to gather). sample*/get_lod follow dmask.
+# d16 is offered on image_sample* and image_gather4 only, per the ISA D16
+# list (OPEN for the other gather4 variants; see the header).
+def _mimg_sample(instruction: str, context: Function, vdata: VReg | Sequence[VReg], vaddr: VReg | Sequence[VReg],
+                 srsrc: Sequence[SReg], ssamp: Sequence[SReg], dmask: int, dim: str | int, unorm: int | None = None,
+                 glc: int | None = None, slc: int | None = None, dlc: int | None = None, a16: int | None = None,
+                 tfe: int | None = None, d16: int | None = None):
+    assert isinstance(ssamp, (list, tuple)) and len(ssamp) == 4, "ssamp (S#) is 4 SGPRs"
+    fixed4 = instruction.startswith("image_gather4")
+    context.add_inst(instruction, _mimg_data(instruction, vdata, dmask, d16, tfe, fixed4), _mimg_vaddr(vaddr),
+                     _mimg_srsrc(srsrc), to_opr(ssamp),
+                     *_mimg_mods(instruction, dmask, dim, unorm, glc, slc, dlc, a16, tfe, d16))
+    return vdata
+
+
+# M4 ray tracing: image_bvh_intersect_ray / image_bvh64_intersect_ray. Per
+# RDNA3.5 ISA 10.9 (Table 53 and its restrictions): data is 4 VGPRs; the
+# T# is 4 SGPRs (R128=1); DMASK=0xf, UNRM=1, DIM=0, D16/LWE/TFE=0 are all
+# fixed, so llvm-mc sets them implicitly and the facade exposes none.
+# Address VGPRs: BVH 11 (8 with a16), BVH64 12 (9 with a16), either as one
+# contiguous tuple or as NSA groups such as [node, extent, origin[3],
+# dir[3], inv_dir[3]]. llvm-mc also rejects glc/slc/dlc here.
+def _mimg_bvh(instruction: str, context: Function, vdata: Sequence[VReg], vaddr: Sequence[VReg | Sequence[VReg]],
+              srsrc: Sequence[SReg], a16: int | None = None):
+    want = (12 if "bvh64" in instruction else 11) - (3 if a16 else 0)
+    got = sum(len(x) if isinstance(x, (list, tuple)) else 1 for x in vaddr)
+    assert got == want, f"{instruction}: {want} address VGPRs (ISA Table 53), got {got}"
+    assert isinstance(vdata, (list, tuple)) and len(vdata) == 4, "BVH returns 4 VGPRs"
+    assert isinstance(srsrc, (list, tuple)) and len(srsrc) == 4, "BVH T# is 4 SGPRs (R128=1)"
+    flat = [r for x in vaddr for r in (x if isinstance(x, (list, tuple)) else [x])]
+    contiguous = all(flat[k + 1].index == flat[k].index + 1 for k in range(len(flat) - 1))
+    addr = to_opr(flat) if contiguous else _mimg_vaddr(vaddr)
+    context.add_inst(instruction, to_opr(vdata), addr, to_opr(srsrc), Mod("a16") if a16 else None)
+    return vdata
+
+
+_MIMG_LOADS = ("image_load", "image_load_mip", "image_load_pck", "image_load_pck_sgn", "image_load_mip_pck",
+               "image_load_mip_pck_sgn", "image_msaa_load", "image_get_resinfo")
+_MIMG_STORES = ("image_store", "image_store_mip", "image_store_pck", "image_store_mip_pck")
+
+
+def ENC_MIMG(instruction: str):
+    if instruction in _MIMG_LOADS:
+        return _mimg_load, instruction
+    if instruction in _MIMG_STORES:
+        return _mimg_store, instruction
+    if instruction.startswith("image_atomic_"):
+        return _mimg_atomic, instruction
+    if instruction.startswith(("image_sample", "image_gather4")) or instruction == "image_get_lod":
+        return _mimg_sample, instruction
+    if instruction in ("image_bvh_intersect_ray", "image_bvh64_intersect_ray"):
+        return _mimg_bvh, instruction
     return _not_impl(instruction)
 
 
-def MIMG_NSA1(instruction: str) -> tuple[None, str]:
-    return _not_impl(instruction)
+MIMG_NSA1 = ENC_MIMG  # NSA is chosen per call from the vaddr shape; same encoder
+
+
 
 
 # gfx11 EXP: exp <target> vsrc0, vsrc1, vsrc2, vsrc3 [done] [row_en]
